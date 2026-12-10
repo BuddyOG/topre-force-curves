@@ -59,10 +59,10 @@ const dom=new JSDOM(viewerSource,{
       return Promise.reject(new Error("missing pinned review file"));
     };
     Object.defineProperty(w.HTMLCanvasElement.prototype,"clientWidth",{
-      configurable:true,get(){return 1000;}
+      configurable:true,get(){return this.closest(".chartcard")?.style.display==="none"?0:1000;}
     });
     Object.defineProperty(w.HTMLCanvasElement.prototype,"clientHeight",{
-      configurable:true,get(){return 625;}
+      configurable:true,get(){return this.closest(".chartcard")?.style.display==="none"?0:625;}
     });
     w.HTMLCanvasElement.prototype.getContext=function(){
       if(!this.__reviewContext)this.__reviewContext=canvasContext(this);
@@ -84,6 +84,46 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const build=w.eval("VIEWER_BUILD");
   const model=w.eval("PERCEPTION_MODEL");
   const rows=w.eval("VTESTS");
+  const {document}=w;
+  const runQuery=(prefix,value)=>{
+    const input=document.querySelector(prefix+" [data-query]");
+    input.value=value;input.dispatchEvent(new w.Event("input",{bubbles:true}));
+  };
+  const expectedR2=["Topre_R2_30g","Topre_R2_45g","Topre_R2_55g"];
+  runQuery("#sbFilters","Topre R2");
+  const sidebarRowKeys=[...document.querySelectorAll("#setlist .item:not(.family):not(.filter-hidden)")].map(b=>b.dataset.key).sort();
+  const sidebarMatches=JSON.stringify(sidebarRowKeys)===JSON.stringify(expectedR2)&&
+    document.querySelector("#sbFilters [data-count]").textContent==="3 of 68";
+  document.getElementById("subTests").click();
+  runQuery("#filtPanel"," topre*R2_ ");
+  const tableRowKeys=()=>[...document.querySelectorAll("#testsView tbody .addbtn")].map(b=>b.dataset.set);
+  const sharedNameSearch=sidebarMatches&&JSON.stringify(tableRowKeys().sort())===JSON.stringify(expectedR2)&&
+    document.querySelector("#filtPanel [data-count]").textContent==="3 of 68";
+  runQuery("#filtPanel","");
+  const sortRange=()=>document.querySelector('#testsView .thbtn[data-c="turnaround"]').click();
+  const expectedByRange=rows.filter(r=>r.k==="dome_baseline").sort((a,b)=>a.tl_min-b.tl_min||a.tl_max-b.tl_max);
+  const rangeByKey=new Map(expectedByRange.map(r=>[r.set,[r.tl_min,r.tl_max]]));
+  const rangesOnScreen=()=>JSON.stringify(tableRowKeys().map(key=>rangeByKey.get(key)));
+  const expectedRanges=expectedByRange.map(r=>[r.tl_min,r.tl_max]);
+  sortRange();const ascending=rangesOnScreen()===JSON.stringify(expectedRanges);
+  sortRange();const turnaroundSort=ascending&&rangesOnScreen()===JSON.stringify(expectedRanges.slice().reverse());
+  document.querySelector('#testsView .addbtn[data-set="Topre_R2_45g"]').click();
+  await delay(30);
+  paintedText.length=0;
+  document.getElementById("subComp").click();
+  const visibleChart=document.getElementById("chart");
+  const tableComparisonRepaints=visibleChart.width>0&&visibleChart.height>0&&paintedText.includes("Topre R2 45g");
+  w.eval("clearSelectionAll()");
+  document.getElementById("subParts").click();
+  const info=document.querySelector('#setlist [data-key="DynaCaps_Parts"] .pinfo');
+  info.dispatchEvent(new w.MouseEvent("mouseenter"));
+  const tipRows=[...document.querySelectorAll("#ptip tr")].map(row=>[...row.cells].map(c=>c.textContent));
+  const tipValues=Object.fromEntries(tipRows);
+  const assemblyTooltips=document.querySelectorAll("#setlist .pinfo").length===rows.filter(t=>t.k==="part_assembly").length&&
+    tipValues.DOME==="Topre 45g Aged"&&tipValues.SPRING==="DynaCaps Conical Springs";
+  info.dispatchEvent(new w.MouseEvent("mouseleave"));
+  document.getElementById("subComp").click();
+  w.eval('setTestsMenuOpen(true);testsSort={col:"n",dir:1};');
   const display2=value=>(Math.round((Number(value)+1e-10)*100)/100).toFixed(2);
   // A record id is a presentation identity, not permission to hide conflicting
   // scalar authority on another record bound to the same source set.
@@ -788,7 +828,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const expectedAxis=furthestWall<=4.0+1e-9?4.0:Math.ceil(furthestWall*2-1e-9)/2;
   const noRetiredCanvasValues=!paintedText.some(text=>/PRESS WORK|NORM\. DROP|COLLAPSE-TO-VALLEY|^VALLEY$|gf\s*@\s*\d/i.test(text));
   const out={
-    reviewBanner:build.mode==="review"&&build.bench_build==="fc-3.5-review.1"&&
+    sharedNameSearch,turnaroundSort,tableComparisonRepaints,assemblyTooltips,
+    reviewBanner:build.mode==="review"&&build.bench_build==="fc-3.5.1-review.1"&&
       dom.window.document.getElementById("reviewBanner").textContent.includes("complete frozen retest fleet")&&
       dom.window.document.getElementById("reviewBanner").textContent.includes("not deployed"),
     identitiesVisible:dom.window.document.getElementById("identityGrid").textContent.includes(build.data_identity),

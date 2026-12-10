@@ -10,7 +10,7 @@ adds prospective multi-rater validation only after that study is completed.
 - Preprint 2.1: <https://doi.org/10.5281/zenodo.22295223>
 - Research compendium: <https://doi.org/10.5281/zenodo.22167047>
 - Force Curve Bench scientific foundation cited by Preprint 2.1: `fc-3.4`;
-  current presentation release: `fc-3.5`
+  current presentation release: `fc-3.5.1`
 - EC Parts Builder: `lib-6.1`
 - Objective evidence: `metrics-v4.2`, frozen commit
   `6e86ac1955a0c566c7aae521705e51371992ba8a`, evidence identity
@@ -51,7 +51,8 @@ that would justify adding this endpoint-dependent term to Weight Index.
 
 1. **Complete:** freeze and timestamp the prospective protocol and analysis
    plan as `perception-validation-v1` before enrolling anyone.
-2. Collect the blinded randomized multi-rater data without changing the
+2. Review the [proposed pre-enrollment amendment](../prospective-study/v1.1/README.md)
+   before generating study schedules. Collect the blinded randomized multi-rater data without changing the
    released indices.
 3. Lock, hash, validate, and analyze the blinded data under the frozen plan.
 4. Release the code key and run the declared identity-linked analysis.

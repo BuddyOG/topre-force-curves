@@ -1,6 +1,6 @@
 # SOP: test and introduce a new dome
 
-SOP ID: `dome-testing-sop-v1`
+Procedure revision `dome-testing-sop-v1.1` (10 December 2026).
 
 Applies to: Force Curve Bench dome acquisitions and dataset additions
 
@@ -38,8 +38,9 @@ One person may perform both roles, but the gates remain separate.
    `Unknown` or null; do not infer them from a folder name.
 4. Make a new source folder outside the Git repository. Put only one dome
    specimen/cohort in it. Never mix files from different domes.
-5. Place the released `test-imp.exe` and its bundled documentation in that
-   source folder, or invoke that exact executable from another location.
+5. Copy the verified `test-imp.exe` into that cohort's source folder. The
+   importer reads the CSV files beside its executable. Open PowerShell in
+   this folder and use the local copy in step C.
 
 ## B. Acquire runs
 
@@ -56,16 +57,22 @@ One person may perform both roles, but the gates remain separate.
 ## C. Run the importer
 
 1. Verify the executable identity as shown in `IMPORTER_GUIDE.md`.
-2. From PowerShell, run:
+2. From the cohort folder, list the input files, count them, and run the importer:
 
    ```powershell
+   (Get-Location).Path
+   $runs = @(Get-ChildItem -File -Filter "DataLog_*.csv")
+   $runs.Name
+   $runs.Count
    .\test-imp.exe --github-root "D:\Documents\Projects\GitHub\topre-force-curves" "Proposed_Dome_Folder"
    ```
 
    Replace `Proposed_Dome_Folder` with the exact destination folder name. If
    the repository is elsewhere, replace the path. Always supply
    `--github-root`; do not rely on the importer's older default path.
-3. Read every per-file decision and the cohort decision.
+3. Check the printed source folder, dome name, CSV count and filenames
+   against the cohort you just listed. Cancel on any mismatch. Then review
+   each decision and the retained count.
 4. If the importer reports a failure, mixed population, or fewer than two
    retained runs, do not import or manually copy files. Follow
    `EXCEPTION_CHECKLIST.md`.

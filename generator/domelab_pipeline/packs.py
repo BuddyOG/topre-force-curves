@@ -138,14 +138,14 @@ VIEWER_BUILD_PROFILES = {
         "mode": "review",
         "presentation_role": "review_candidate",
         "release_eligible": False,
-        "bench_build": "fc-3.5-review.1",
+        "bench_build": "fc-3.5.1-review.1",
     },
     "release": {
         **_VIEWER_PROFILE_COMMON,
         "mode": "release",
         "presentation_role": "public_release",
         "release_eligible": True,
-        "bench_build": "fc-3.5",
+        "bench_build": "fc-3.5.1",
     },
 }
 
@@ -905,6 +905,11 @@ def build_all_packs(retained_by_set, records, dataset_manifest, exclusions,
     perception_by_id = {
         row["test_id"]: row for row in perception_pack["records"]
     }
+    with open(os.path.join(os.path.dirname(__file__), "config", "r8_crosswalk.json"),
+              encoding="utf-8") as crosswalk_file:
+        crosswalk = json.load(crosswalk_file)["records"]
+    part_names = {row["r8_id"]: row["part_name"] for row in crosswalk.values()
+                  if row.get("r8_id")}
     vtests = []
     for r in records:
         # Visual landmark spans are derived from the same retained per-run
@@ -955,6 +960,11 @@ def build_all_packs(retained_by_set, records, dataset_manifest, exclusions,
             "ss": audit_mean("steepest_drop_start_mm"),
             "se": audit_mean("steepest_drop_end_mm"),
         })
+        if r.get("kind") == "part_assembly":
+            base["assembly"] = {}
+            for field in ("slider", "silencing_ring", "housing", "dome", "conical_spring"):
+                part_id = r.get(field)
+                base["assembly"][field] = part_names.get(part_id, part_id)
         for kk, (mk, rnd) in VIEWER_METRIC.items():
             base[kk] = rnd(r[mk])
         perceptual = perception_by_id.get(r.get("test_id"))
@@ -981,14 +991,10 @@ def build_all_packs(retained_by_set, records, dataset_manifest, exclusions,
         # a compact evidence reference. No plural translation, no defaults.
         import hashlib as _hl
         import json as _json2
-        _xw = _json2.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                            "config", "r8_crosswalk.json"),
-                               encoding="utf-8"))["records"]
-        _pname = {e["r8_id"]: e["part_name"] for e in _xw.values() if e.get("r8_id")}
         def _nm(pid):
             if not pid:
                 return "no ring"
-            return _pname.get(pid, pid)
+            return part_names.get(pid, pid)
         def _cfg_label(r):
             core = (f"{_nm(r.get('slider'))} + {_nm(r.get('housing'))} + "
                     f"{_nm(r.get('conical_spring'))} + "

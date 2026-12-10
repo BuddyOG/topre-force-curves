@@ -72,6 +72,20 @@ the accepted starting point. A final human phone-width spot check is still a
 useful deployment check, but this tooling limitation did not expose a viewer
 failure.
 
+## Force Curve Library fc-3.5.1 acceptance — 2026-12-10
+
+Chrome at 1366 × 900 drew a 1018 × 636 canvas on returning from Tests → Compare
+to Domes. The three Topre R2 rows appeared with a 3-of-68 count and in the
+Tests table. The turnaround order in both directions matched the numeric
+endpoints across 68 rows. All eight assembly tooltips used the recorded dome.
+The DynaCaps Parts tooltip identified the DynaCaps conical spring.
+
+The Topre R2 45g PNG included all 35 text labels and values recorded in the
+screen render, plus its watermark and export footers. A separate check exercised
+all five chart modes, filtering, and export on desktop. The NiZ Purple 60g export
+measured 2952 × 1966 pixels. At a 390 px phone viewport the page width was
+390 px. Chrome reported zero page or console errors in that run.
+
 ## Force Curve Bench fc-3.5 acceptance — 2026-09-04
 
 This section records the viewer-only `fc-3.5` acceptance. The frozen

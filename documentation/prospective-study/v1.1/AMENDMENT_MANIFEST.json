@@ -1,0 +1,17 @@
+{
+  "study_id": "perception-validation-v1.1",
+  "status": "proposed",
+  "date_prepared": "2026-12-10",
+  "base_protocol_tag": "perception-validation-v1",
+  "base_protocol_commit": "191f3985aca79663fd21219e46bb2c46a055a9f9",
+  "sha256": {
+    "documentation/prospective-study/v1.1/README.md": "e95d00d2109f763fe360c652c0f416c77bf4245cc247ffb21b20967b1c7ffe2c",
+    "documentation/prospective-study/v1.1/make_schedules.py": "29dff22a0c8992a358b65862ce433069fc7c39161c4105c7f0a1e9bb0f48f0e6",
+    "documentation/prospective-study/v1.1/primary_analysis.py": "66296bad24501f4bbfe4083668665ba31cafb0c999b2ef030ce4390a55ec4314",
+    "generator/tests/test_prospective_amendment.py": "97d4759e1b00b0ff69dd3e80c40d257dedf671e8a2537ddca79b034fe96d2f5e",
+    "documentation/prospective-study/FROZEN_PROTOCOL_MANIFEST.json": "bf57271e345d768b1e7c1b077bf37d80faf833c4bc30f95833cc97cf4289ec6a",
+    "documentation/prospective-study/generate_schedules.py": "dc021b5875a8587c1c6a1bc7ba7b4982f90152f874290849c1a968b6957b5bce",
+    "generated/packs/perception_scores.json": "0756e49091dfc725574b4e75f5a2b0a8dc5d2bcee277dfea3ce33c2fa1e6cb0b",
+    "documentation/subjective-pilot/grid_mapping.json": "9eeb2cb75b3572b410aca23f55a89c54d40b1533ba6e1117697c932b43aabb2e"
+  }
+}

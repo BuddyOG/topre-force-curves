@@ -10,19 +10,14 @@ Force Curve Bench fc-3.5 update: 2026-09-04
 
 Repository: <https://github.com/BuddyOG/topre-force-curves>
 
-This record identifies the public Dome Lab system after the Force Curve Bench,
-EC Parts Builder, storefront pages, and Preprint 2.1 were released, including
-the subsequent EC Parts Builder lib-6.1 and Force Curve Bench fc-3.5 updates.
-It does not replace the
-tool-specific manifests or the frozen research record.
+The December maintenance build is `fc-3.5.1`. The Force Curve Library is the
+customer-facing tool. The repository also preserves separate EC Parts Builder
+artifacts and the research record for Preprint 2.1.
 
 ## Public entry points
 
-- [Dome Lab](https://unrealkeyboards.com/pages/dome-lab) — public hub.
-- [Force Curve Bench](https://unrealkeyboards.com/pages/topre-force-curve-library)
-  — Shopify presentation of `fc-3.5`.
-- [EC Parts Builder](https://unrealkeyboards.com/pages/topre-ec-parts-library-builder)
-  — Shopify presentation of `lib-6.1`.
+- [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
+  — the storefront tool, powered by Force Curve Bench.
 - [Beyond Snap Ratio](https://unrealkeyboards.com/pages/beyond-snap-ratio) —
   preprint overview and download links.
 - [Topre & EC Dome Force Curves](https://unrealkeyboards.com/blogs/topre-mods/topre-dome-force-curves)
@@ -37,20 +32,20 @@ The standalone tools remain available at:
 
 | Artifact | Public identity |
 |---|---|
-| Force Curve Bench | `fc-3.5`; Git tag `fc-3.5` |
+| Force Curve Bench | `fc-3.5.1`; Git tag `fc-3.5.1` |
 | EC Parts Builder | `lib-6.1`; Git tag `ec-parts-lib-6.1` |
 | Previous EC Parts Builder | `lib-6.0`; Git tag `ec-parts-lib-6.0`; release commit `134e0c2` |
 | Frozen raw-source commit | `6e86ac1955a0c566c7aae521705e51371992ba8a` |
 | Canonical evidence identity | `7aa8588b50856816b7fce90dd6e743c26c6f16926071123291cb054352b6cd4a` |
 | Measurement method | `metrics-v4.2` |
 | Intake authority | `intake-qc-v1.4`, implementation-parity bound to `test-imp 1.1.4` |
-| Dome testing SOP | `dome-testing-sop-v1`; frozen operator intake and new-dome release gates |
+| Dome testing SOP | `dome-testing-sop-v1.1`, included in the viewer maintenance package |
 | Perception-index model | `perception-rank-v1` |
 | Active site authority | `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` |
 | Protected predecessor authority | `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json` |
 
 `SITE_RELEASE_MANIFEST.json` inventories every released repository path and
-its SHA-256 digest. `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.json` records
+its SHA-256 digest. `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json` records
 the current viewer overlay. The original Force Curve Bench manifest remains in
 the site package as the immutable fc-3.4 predecessor record.
 
@@ -91,7 +86,7 @@ documentation, raw data, or third-party material.
 
 ## Storefront release and rollback boundary
 
-The public Shopify navigation exposes Dome Lab and its released pages. The
+At the August release, the
 pre-release review page, review article, review theme, and pre-Dome-Lab menu
 backup were retained in Shopify on publication day. They are rollback assets,
 not public release authorities, and should remain retained through at least

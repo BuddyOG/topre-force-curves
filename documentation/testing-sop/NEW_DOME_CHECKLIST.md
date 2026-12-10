@@ -10,6 +10,8 @@ Use one copy for each proposed dome cohort.
 - [ ] I kept every complete candidate run for importer review.
 - [ ] `test-imp.exe --version` reports 1.1.4 / metrics-v4.2 / intake-qc-v1.4.
 - [ ] The executable SHA-256 matches `IMPORTER_GUIDE.md`.
+- [ ] I placed that executable beside this cohort's CSVs. Before confirming,
+  I matched the printed source path, dome name, file count and filenames to my acquisition.
 - [ ] I ran the importer with the current repository supplied through
   `--github-root`.
 - [ ] The importer retained at least two matching runs.

@@ -1,29 +1,48 @@
 # Verifying the published site
 
-The repository publishes Force Curve Bench `fc-3.5` and EC Parts Builder
-`lib-6.1`. The Force Curve Bench canonical viewer URL is
-[https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/),
-and its release tag is `fc-3.5`. The builder is published at
-`dome-lab-parts.html` and is bound to tag `ec-parts-lib-6.1`.
+The [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
+uses viewer build `fc-3.5.1`. The package includes the separate `lib-6.1` builder artifact.
 
 `SITE_RELEASE_MANIFEST.json` and the published `SHA256SUMS` are the active
-combined-site authority. `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.json`
+combined-site authority. `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`
 records the current viewer overlay. `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json`
 remains the immutable historical record for fc-3.4.
 
-## Current fc-3.5 package verification
+## Verify the fc-3.5.1 download
+
+Extract the source archive to an empty folder. Activate a Python environment
+located outside the extraction so its files stay outside the release inventory.
+From the folder containing `index.html`, install the generator dependencies
+and run the verifier:
+
+```text
+python -m pip install -r generator/requirements-lock.txt
+python -B generator/tools/build_force_curve_patch.py verify .
+```
+
+For a fresh build, check out the patch with a clean extraction of tag
+`fc-3.5` in a separate directory. With the generator dependencies installed
+as described above, give the builder that directory and a fresh output path:
+
+```text
+python -B generator/tools/build_force_curve_patch.py build --base-release PATH_TO_EXTRACTED_FC35 --release-source . --output NEW_PACKAGE_PATH
+python -B generator/tools/build_force_curve_patch.py verify NEW_PACKAGE_PATH
+```
+
+## Verify an archived fc-3.5 release
 
 From an extracted fc-3.5 package root, run:
 
 ```text
-python generator/tools/build_force_curve_release.py verify .
+python -B generator/tools/build_force_curve_release.py verify .
 ```
 
 The verifier checks the full active inventory and checksums, exact parity
 between root `index.html` and `generated/packs/viewer.staged.html`, the
 `fc-3.5` release identity, raw/canonical-evidence continuity, and byte identity
 of both published `lib-6.1` entrypoints. It also keeps the historical fc-3.4
-manifest unchanged. This is the current Tier 1 verifier.
+manifest unchanged. This command is specific to the archived fc-3.5 package;
+use the patch verifier above for fc-3.5.1.
 
 Verification and reproduction answer different questions:
 
@@ -43,7 +62,7 @@ evidence epoch nor regenerates a public package.
 From an extracted lib-6.1 package root, run:
 
 ```text
-python generator/tools/build_parts_library_release.py verify .
+python -B generator/tools/build_parts_library_release.py verify .
 ```
 
 On systems where the command is named `python3`, substitute `python3`. The
@@ -67,8 +86,8 @@ prove that an extracted copy is the tree served by GitHub Pages.
 ## Current Force Curve Bench release identities
 
 ```text
-Public build:      fc-3.5
-Release tag:       fc-3.5
+Public build:      fc-3.5.1
+Release tag:       fc-3.5.1
 Canonical viewer: https://buddyog.github.io/topre-force-curves/
 Raw-source commit: 6e86ac1955a0c566c7aae521705e51371992ba8a
 Raw-source tree:   e43d25a3fed8c5177467bba96a5abbdd5a3442b0
@@ -79,7 +98,7 @@ Importer parity:   test-imp 1.1.4
 ```
 
 The 40-character commit is the immutable raw-data source, not the viewer's
-publication commit. Git tag `fc-3.5` identifies the current publication
+publication commit. Git tag `fc-3.5.1` identifies the current publication
 commit. The publication tree intentionally differs
 from the frozen raw-source tree because it replaces the prior `index.html` and
 `README.md` and adds the versioned release material; that does not change the
@@ -196,7 +215,7 @@ python canonical-evidence/tools/verify_canonical_epoch.py
 
 ### Manual checksum inspection
 
-For the current public release, use the fc-3.5 release verifier and compare
+For the current public release, use the fc-3.5.1 patch verifier and compare
 against `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS`. Use the fc-3.4 verifier
 with `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json` when auditing the protected
 predecessor independently.
@@ -220,7 +239,7 @@ grep -E '  (index\.html|dome-lab-parts\.html|SITE_RELEASE_MANIFEST\.json)$' SHA2
 Do not substitute a review-build hash for the values recorded by the public
 release package.
 
-## Tier 2: reproduce the fc-3.5 viewer and site overlay
+## Historical Tier 2: reproduce the fc-3.5 viewer and site overlay
 
 Generate the release-profile staging tree from one self-consistent extracted
 package, then use the fc-3.5 overlay builder to combine its viewer-owned output

@@ -1,15 +1,13 @@
 # Unreal Keyboards tool documentation
 
-> Force Curve Bench `fc-3.5` and EC Parts Builder `lib-6.1` are published from
-> this repository. `SITE_RELEASE_MANIFEST.json` and its `SHA256SUMS` inventory
-> are the active multi-tool site authority.
+The [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
+uses Force Curve Bench `fc-3.5.1`. The documentation also covers the repository's
+EC Parts Builder development build. The site inventory is in
+`SITE_RELEASE_MANIFEST.json` and `SHA256SUMS`.
 
 The canonical Force Curve Bench is
 <https://buddyog.github.io/topre-force-curves/> and its release tag is
-`fc-3.5`. `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json` remains the immutable
-historical `fc-3.4` predecessor record. The EC Parts Builder is published at
-<https://buddyog.github.io/topre-force-curves/dome-lab-parts.html> and is bound
-to tag `ec-parts-lib-6.1` by the active site manifest.
+`fc-3.5.1`. The component manifest is `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`.
 
 ## Documentation set
 
@@ -27,7 +25,8 @@ to tag `ec-parts-lib-6.1` by the active site manifest.
 - [Subjective pilot](subjective-pilot/README.md) — sealed pilot bundle with 75
   session-by-dome observation rows, each containing one weight and one
   tactility score (150 numeric ratings total).
-- [fc-3.5 release notes](RELEASE_NOTES_fc-3.5.md) — current Force Curve Bench
+- [fc-3.5.1 release notes](RELEASE_NOTES_fc-3.5.1.md) — Library maintenance and operator guidance.
+- [fc-3.5 release notes](RELEASE_NOTES_fc-3.5.md) — earlier Force Curve Bench
   presentation, interaction, verification, and continuity record.
 - [fc-3.4 release notes](RELEASE_NOTES_fc-3.4.md) — historical predecessor.
 - [Beyond Snap Ratio Preprint 2.1 clarification notes](RELEASE_NOTES_beyond-snap-ratio-v2.1.md)

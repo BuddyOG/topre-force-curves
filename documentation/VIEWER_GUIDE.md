@@ -1,11 +1,11 @@
 # Force Curve Bench Viewer Guide
 
-> **fc-3.5 status:** Control names and workflows in this guide match the
+> **fc-3.5.1:** Control names and workflows in this guide match the
 > generator-integrated public viewer. The canonical viewer is
 > [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/),
-> and the release tag is `fc-3.5`. Exact current-package hashes are recorded in
+> and the release tag is `fc-3.5.1`. Exact current-package hashes are recorded in
 > `SITE_RELEASE_MANIFEST.json`, `SHA256SUMS`, and
-> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.json`; the latter records the
+> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`; the latter records the
 > viewer-specific release boundary.
 
 This guide explains how to select tests, compare curves and measurements, use

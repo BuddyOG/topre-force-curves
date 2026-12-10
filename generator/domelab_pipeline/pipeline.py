@@ -797,7 +797,7 @@ def compute_intake_decision_manifest(cache_root, commit, artifact_role=intake_po
     runs_by_set = {
         set_name: [
             process_run(
-                os.path.join(cache_root, raw_run["path"]),
+                os.path.join(cache_root, *PurePosixPath(raw_run["path"]).parts),
                 commit,
                 rel_path=raw_run["path"],
             )
@@ -904,7 +904,7 @@ def generate(cache_root, commit, outdir, write=True, viewer_html=None, picker_ht
         manifest_by_set_pre.setdefault(t["set"], []).append(t)
     runs_by_set = {}
     for sname in sorted(manifest_by_set_pre):
-        runs_by_set[sname] = [process_run(os.path.join(cache_root, r["path"]), commit, rel_path=r["path"])
+        runs_by_set[sname] = [process_run(os.path.join(cache_root, *PurePosixPath(r["path"]).parts), commit, rel_path=r["path"])
                               for r in manifest_by_set_pre[sname][0]["expected_runs"]]
         for run in runs_by_set[sname]:
             spec = manifest_run_specs[run["rel_path"]]

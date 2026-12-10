@@ -1,20 +1,10 @@
 # Unreal Keyboards EC research tools
 
-> **Current publication:** Force Curve Bench `fc-3.5` and EC Parts Builder
-> `lib-6.1` are published from this repository. The active multi-tool site
-> authority is `SITE_RELEASE_MANIFEST.json` with its `SHA256SUMS` inventory.
-
-The corresponding Shopify pages present the Unreal Keyboards tools separately:
-
-- [Dome Lab](https://unrealkeyboards.com/pages/dome-lab)
-- [Force Curve Bench](https://unrealkeyboards.com/pages/topre-force-curve-library)
-- [EC Parts Builder](https://unrealkeyboards.com/pages/topre-ec-parts-library-builder)
-- [Beyond Snap Ratio](https://unrealkeyboards.com/pages/beyond-snap-ratio)
-- [Topre & EC Dome Force Curves article](https://unrealkeyboards.com/blogs/topre-mods/topre-dome-force-curves)
-
-Shopify owns the Dome Lab landing page, header, and navigation. Force Curve
-Bench and EC Parts Builder are embedded independently. The EC Parts Builder
-itself contains no Dome Lab home, tabs for other tools, or cross-tool links.
+The [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
+is the customer-facing tool. This repository contains its viewer, Force Curve
+Bench `fc-3.5.1`, the measurement evidence, and the separate EC Parts Builder
+development artifacts. `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` identify
+the files that belong to this version.
 
 ## Force Curve Bench
 
@@ -36,7 +26,7 @@ result.
 |---|---|
 | Canonical public viewer | [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/) |
 | Generator integration and regeneration parity | Complete |
-| Force Curve release tag | `fc-3.5` |
+| Force Curve release tag | `fc-3.5.1` |
 | EC Parts Builder release | `lib-6.1`; tag `ec-parts-lib-6.1`; `release_eligible: true` |
 | EC Parts Builder prepublication record | `lib-6.1-review.1`; completed and superseded by `lib-6.1` |
 | Current public package authority | `SITE_RELEASE_MANIFEST.json` and its `SHA256SUMS` |
@@ -75,7 +65,7 @@ scientific evidence.
 
 ## EC Parts Builder
 
-The published `lib-6.1` build is one row-based assembly tool. Its catalog feeds
+The repository's `lib-6.1` build is one row-based assembly tool. Its catalog feeds
 contextual part choosers rather than a separate library page. It exposes 11
 component rows, including a top-level 2u stabilizer assembly and an
 independently selectable 2u silencing ring. It has 28 keyboard starters, 4
@@ -296,7 +286,8 @@ tolerances, formal instrument-uncertainty bounds, or perceptual thresholds.
   font credits and SIL Open Font License 1.1 terms.
 - [Subjective pilot](documentation/subjective-pilot/README.md) — protocol,
   source identity, observations, summaries, correlations, and limitations.
-- [fc-3.5 release notes](documentation/RELEASE_NOTES_fc-3.5.md) — current
+- [fc-3.5.1 release notes](documentation/RELEASE_NOTES_fc-3.5.1.md) — viewer fixes, verification and operator guidance.
+- [fc-3.5 release notes](documentation/RELEASE_NOTES_fc-3.5.md) — earlier
   viewer presentation, comparison, filtering, export, and continuity changes.
 - [fc-3.4 release notes](documentation/RELEASE_NOTES_fc-3.4.md) — historical
   predecessor viewer and publication identity.

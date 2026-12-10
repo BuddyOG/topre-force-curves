@@ -20,6 +20,11 @@ const dom=new JSDOM(viewerSource,{runScripts:'dangerously',url:'https://x.test/'
  beforeParse(w){w.requestAnimationFrame=cb=>setTimeout(cb,16);w.cancelAnimationFrame=clearTimeout;
   w.fetch=()=>Promise.reject(new Error('offline'));
   w.addEventListener('error',e=>pageErrors.push(String((e.error&&e.error.message)||e.message)));
+  // jsdom has no layout engine. Supply the visible chart's CSS dimensions.
+  Object.defineProperties(w.HTMLCanvasElement.prototype,{
+    clientWidth:{get(){return 900;}},
+    clientHeight:{get(){return 500;}}
+  });
   w.HTMLCanvasElement.prototype.getContext=()=>new Proxy({},{get:(t,k)=>{
     if(k==='canvas')return {width:900,height:500};
     return (...a)=>{paints++;return {width:10};};},set:()=>true});}});
@@ -32,6 +37,7 @@ setTimeout(()=>{const w=dom.window;
  const testId=primary.id;
  const s=w.eval(`sets.get(${JSON.stringify(setKey)})`);
  if(!s||!s.btn){console.error('set button missing for',setKey);process.exit(2);}
+ paints=0;
  s.btn.click();
  setTimeout(()=>{
    const d=w.eval(`sets.get(${JSON.stringify(setKey)}).data`);

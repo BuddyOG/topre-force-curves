@@ -843,14 +843,13 @@ const RENAME_DISPLAY={"Topre Slider Black":"Topre Slider","Topre Slider Silenced
 const PARTS_ORDER=["topre slider","topre silent (realforce) slider","topre silent (type-s) slider",
  "topre slider + 0.3 mm silencing ring","topre slider + 0.5 mm silencing ring","dynacaps parts",
  "dynacaps slider + 0.3 mm poron","dynacaps slider + 0.5 mm silicone"];
-const PART_INFO={
- "Topre Slider":[["SLIDER","Topre"],["SILENCING RING","None"],["HOUSING","Topre"],["DOME","Topre 55g"],["SPRING","Topre"]],
- "Topre Slider + 0.3 mm Silencing Ring":[["SLIDER","Topre"],["SILENCING RING","0.3 mm Poron"],["HOUSING","Topre"],["DOME","Topre 55g"],["SPRING","Topre"]],
- "Topre Slider + 0.5 mm Silencing Ring":[["SLIDER","Topre"],["SILENCING RING","0.5 mm Poron"],["HOUSING","Topre"],["DOME","Topre 55g"],["SPRING","Topre"]],
- "DynaCaps Parts":[["SLIDER","DynaCaps Slider"],["SILENCING RING","DynaCaps 0.5 mm"],["HOUSING","DynaCaps Housing"],["DOME","Topre 55g"],["SPRING","Topre"]],
- "DynaCaps Slider + 0.3 mm Poron":[["SLIDER","DynaCaps Slider"],["SILENCING RING","0.3 mm Poron"],["HOUSING","Topre"],["DOME","Topre 55g"],["SPRING","Topre"]],
- "DynaCaps Slider + 0.5 mm Silicone":[["SLIDER","DynaCaps Slider"],["SILENCING RING","DynaCaps 0.5 mm Silicone"],["HOUSING","Topre"],["DOME","Topre 55g"],["SPRING","Topre"]]};
-function partInfoFor(name){ for(const k in PART_INFO) if(k.toLowerCase()===name.toLowerCase()) return PART_INFO[k]; return null; }
+function partInfoFor(record){
+  const assembly=record?.assembly;
+  if(!assembly)return null;
+  return [["SLIDER",assembly.slider??"Not recorded"],["SILENCING RING",assembly.silencing_ring??"None"],
+    ["HOUSING",assembly.housing??"Not recorded"],["DOME",assembly.dome??"Not recorded"],
+    ["SPRING",assembly.conical_spring??"Not recorded"]];
+}
 function domeGroupKey(key){ const m=key.match(/^(.*)_(\d{2,})$/); return m?m[1]:null; }
 let benchKind="dome_baseline";
 function defRec(key){return RECORD_BY_ID.get(defaultRecordId(key))||VTESTS.find(t=>t.set===key)||null;}
@@ -865,7 +864,7 @@ function brandOf(key){
 function mfrOf(key){const rec=defRec(key);return (rec&&rec.mfr)||"";}
 function styOf(key){const rec=defRec(key);return (rec&&rec.sty)||"";}
 /* The Domes, Parts, and Tests views share one filter model and renderer. */
-function setPassesMetrics(key){const rec=defRec(key);return !rec||recordPassFilters(rec,FILTER_STATES[benchKind],benchKind,false);}
+function setPassesFilters(key){const rec=defRec(key);return !!rec&&recordPassFilters(rec,FILTER_STATES[benchKind]);}
 function renderSbFilters(){
   const el=document.getElementById("sbFilters"); if(!el)return;
   el.style.display="";
@@ -980,7 +979,7 @@ function buildSidebar(kind){
       }
       return;
     }
-    const pi=partInfoFor(s.name);
+    const pi=partInfoFor(defRec(s.key));
     b.innerHTML=`<span class="box"></span><span class="lbl">${esc(s.name)}</span>${pi?`<span class="pinfo">&#187;&#187;</span>`:""}<span class="n">n=${s.files.length}</span>`;
     b.addEventListener("click",e=>{ if(e.target.classList.contains("pinfo"))return; toggleSet(s.key); });
     if(pi){
@@ -2313,6 +2312,7 @@ function paint(){
   syncModeToggle();
   const dpr=window.devicePixelRatio||1;
   const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(w<=0||h<=0)return;
   if(canvas.width!==w*dpr||canvas.height!==h*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
@@ -2624,29 +2624,19 @@ function renderReadout(){
 }
 
 function applyFilter(){
-  const state=FILTER_STATES[benchKind],q=state.q.trim().toLowerCase();
-  let rx=null;
-  if(q.includes("*")){
-    try{rx=new RegExp(q.split("*").map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join(".*"),"i");}catch(e){}
-  }
+  const state=FILTER_STATES[benchKind];
   const filterActive=filtersActive(state);
   if(filterActive)setTestsMenuOpen(true,benchKind);
-  const nameMatches=name=>!q||(rx?rx.test(name):name.includes(q));
   document.getElementById("setlist").classList.toggle("flat-results",filterActive);
   document.querySelectorAll("#sidebar .grp").forEach(grp=>{
     let vis=0;
     grp.querySelectorAll(".item:not(.sub)").forEach(b=>{
       const s=sets.get(b.dataset.key)||{name:""};
-      const name=(s.name||"").toLowerCase();
       if(s.isParent){
-        const parentNameOK=nameMatches(name);
         const kids=s.group.map(k=>sets.get(k)).filter(Boolean);
         let childVisible=0;
         for(const kid of kids){
-          const childName=(kid.name||kid.key||"").toLowerCase();
-          const childNameOK=!q||parentNameOK||nameMatches(childName);
-          const childMetricOK=setPassesMetrics(kid.key);
-          const childShow=(childNameOK&&childMetricOK)||selected.includes(kid.key);
+          const childShow=setPassesFilters(kid.key)||selected.includes(kid.key);
           if(kid.btn)kid.btn.classList.toggle("filter-hidden",!childShow);
           if(childShow)childVisible++;
         }
@@ -2663,8 +2653,7 @@ function applyFilter(){
           for(const kid of kids)if(kid.btn)kid.btn.style.display="none";
         }
       }else{
-        const nameOK=nameMatches(name),mOK=setPassesMetrics(b.dataset.key);
-        const show=(nameOK&&mOK)||selected.includes(b.dataset.key);
+        const show=setPassesFilters(b.dataset.key)||selected.includes(b.dataset.key);
         b.classList.toggle("filter-hidden",!show);if(show)vis++;
       }
     });
@@ -2842,8 +2831,24 @@ const FILTER_STATES={
   dome_baseline:{q:"",open:false,testsOpen:true,R:{}},
   part_assembly:{q:"",open:false,testsOpen:true,R:{}}
 };
-function recordPassFilters(t,state,kind,includeQuery=true){
-  if(includeQuery&&state.q&&!(t.n||"").toLowerCase().includes(state.q.toLowerCase()))return false;
+function recordPassFilters(t,state){
+  const normalize=value=>fmtName(value??"").trim().toLowerCase().replace(/\s+/g," ");
+  const query=normalize(state.q);
+  if(query){
+    const set=sets.get(t.set);
+    const names=[t.n,t.set,set?.name,set?.fam];
+    const pieces=query.split("*");
+    const matches=name=>{
+      let remaining=normalize(name);
+      for(const piece of pieces){
+        const position=remaining.indexOf(piece);
+        if(position<0)return false;
+        remaining=remaining.slice(position+piece.length);
+      }
+      return true;
+    };
+    if(!names.some(matches))return false;
+  }
   for(const k in state.R){
     const [lo,hi]=state.R[k], v=t[k];
     if(lo!=null&&(v==null||+v<lo))return false;
@@ -2863,7 +2868,7 @@ function setTestsMenuOpen(open,kind=benchKind){
 function renderSharedFilters(el,kind,prefix,onChange){
   const state=FILTER_STATES[kind],rows=VTESTS.filter(t=>t.k===kind);
   const ranges=kind==="dome_baseline"?TF_RANGES_DOME:TF_RANGES_PART;
-  const count=rows.filter(t=>recordPassFilters(t,state,kind)).length;
+  const count=rows.filter(t=>recordPassFilters(t,state)).length;
   const bodyId=`${prefix}-filter-body`;
   let h=`<div class="side-disclosure"><button class="sbtoggle side-disclosure-toggle" data-filters-toggle type="button" aria-expanded="${state.open}" aria-controls="${bodyId}"><span class="caret" aria-hidden="true">${state.open?"\u25be":"\u25b8"}</span><span>Filters</span><span class="menu-count" data-count>${count} of ${rows.length}</span></button>`;
   h+=`<div class="side-disclosure-body" id="${bodyId}"${state.open?"":" hidden"}>`;
@@ -2875,7 +2880,7 @@ function renderSharedFilters(el,kind,prefix,onChange){
         <input type="number" data-r="${k}" data-e="0" placeholder="min" value="${r[0]??""}">
         <input type="number" data-r="${k}" data-e="1" placeholder="max" value="${r[1]??""}"></div>`;}).join("")+`</div></div></div>`;
   el.innerHTML=h;
-  const updateCount=()=>{const n=rows.filter(t=>recordPassFilters(t,state,kind)).length;
+  const updateCount=()=>{const n=rows.filter(t=>recordPassFilters(t,state)).length;
     el.querySelector("[data-count]").textContent=`${n} of ${rows.length}`;};
   el.querySelector("[data-query]").addEventListener("input",e=>{state.q=e.target.value;updateCount();onChange();});
   el.querySelector("[data-reset]").addEventListener("click",()=>{resetFilters(kind);renderSharedFilters(el,kind,prefix,onChange);onChange();});
@@ -2891,7 +2896,7 @@ function renderSharedFilters(el,kind,prefix,onChange){
     if(r[0]==null&&r[1]==null)delete state.R[k];
     updateCount();onChange();}));
 }
-function tfPass(t){return recordPassFilters(t,FILTER_STATES[testsKind],testsKind);}
+function tfPass(t){return recordPassFilters(t,FILTER_STATES[testsKind]);}
 function renderFilters(){
   renderSharedFilters(document.getElementById("filtPanel"),testsKind,"tf",()=>{
     renderTests();if(benchKind===testsKind){renderSbFilters();applyFilter();}
@@ -2906,6 +2911,11 @@ function renderTests(){
   let rows=VTESTS.filter(t=>t.k===testsKind&&tfPass(t));
   const c=cols.find(c=>c[0]===testsSort.col)||cols[0];
   rows.sort((a,b)=>{let va=a[c[0]],vb=b[c[0]];
+    if(c[0]==="turnaround"){
+      const hasA=isNum(a.tl_min)&&isNum(a.tl_max),hasB=isNum(b.tl_min)&&isNum(b.tl_max);
+      if(!hasA||!hasB)return Number(hasB)-Number(hasA);
+      return ((a.tl_min-b.tl_min)||(a.tl_max-b.tl_max))*testsSort.dir;
+    }
     if(c[2]){va=va==null?-Infinity:+va;vb=vb==null?-Infinity:+vb;return (va-vb)*testsSort.dir;}
     return String(va??"").localeCompare(String(vb??""))*testsSort.dir;});
   let h=`<div class="t-filters">
@@ -2992,7 +3002,6 @@ function showSub(which){
       if(selected.length&&kindOf(selected[0],s0&&s0.record_id)!==targetKind)clearSelectionAll();
       benchKind=targetKind;
       buildSidebar(benchKind);
-      render();
     }else{
       /* The Tests tab shares filter state with this bench. Rebuild the two
          disclosures when returning so their controls cannot drift apart. */
@@ -3013,7 +3022,8 @@ function showSub(which){
     const el=document.querySelector(sel);
     if(el)el.style.display=bench?"":"none";
   }
-  if(which==="tests")renderTests();
+  if(bench)render();
+  else renderTests();
 }
 document.getElementById("subComp").addEventListener("click",()=>showSub("comp"));
 document.getElementById("subParts").addEventListener("click",()=>showSub("parts"));

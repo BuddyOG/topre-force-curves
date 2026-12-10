@@ -1,7 +1,7 @@
 # Operator guide: `test-imp.exe 1.1.4`
 
 This guide documents the released Windows importer used by
-`dome-testing-sop-v1`. It supplements, but does not rewrite, the immutable
+`dome-testing-sop-v1.1`. It supplements the immutable
 release ZIP. The ZIP's bundled README contains an older default repository
 location. On this workstation, always provide `--github-root` explicitly.
 
@@ -37,6 +37,9 @@ The hash must exactly match the executable SHA-256 above.
 
 - Work from one source folder outside the repository.
 - Include only one dome cohort's `DataLog_*.csv` files.
+- Copy the verified executable into the same folder. Version 1.1.4 reads
+  its input from the directory containing the executable. A working
+  directory or destination name on its own cannot select the input cohort.
 - Keep the original source folder after import.
 - Never combine two dome specimens to obtain the two-run minimum.
 
@@ -48,12 +51,12 @@ For this workstation:
 .\test-imp.exe --github-root "D:\Documents\Projects\GitHub\topre-force-curves" "Proposed_Dome_Folder"
 ```
 
-The final quoted value is the new folder name to create under the repository
-root. The importer must refuse an existing destination.
+The final quoted value names the destination under the repository root.
+Before approving, match the source path, CSV count, individual filenames
+and dome name on screen to this acquisition. Cancel if any differ.
 
-Use `--help` to display supported arguments. `--yes` may approve an ordinary
-import is not part of this SOP: physical intake is performed interactively so
-the operator must see and resolve every cohort decision and RAMP-review prompt.
+Use `--help` to display supported arguments. Run physical intake interactively
+so the operator can confirm the cohort and review any RAMP prompt.
 Do not build automation around options that are not displayed by the released
 executable's `--help` contract.
 

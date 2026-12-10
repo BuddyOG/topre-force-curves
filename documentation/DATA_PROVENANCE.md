@@ -1,10 +1,10 @@
 # Force Curve Bench data and provenance
 
-> Provenance documentation for Force Curve Bench `fc-3.5`. The canonical viewer is
+> Provenance documentation for Force Curve Bench `fc-3.5.1`. The canonical viewer is
 > [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/)
-> and the release tag is `fc-3.5`. Exact current-package hashes are recorded by
+> and the release tag is `fc-3.5.1`. Exact current-package hashes are recorded by
 > `SITE_RELEASE_MANIFEST.json`, `SHA256SUMS`, and
-> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.json`.
+> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`.
 > `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json` remains the immutable
 > historical `fc-3.4` record. EC Parts Builder
 > `lib-6.1` is published from tag `ec-parts-lib-6.1`. The active
@@ -132,7 +132,7 @@ raw CSV paths, and the canonical-evidence tree byte-identical to fc-3.4. The
 historical `ec-parts-lib-6.0` tag retains its 338-edge consumer projection and
 3,403-edge audit record.
 
-### Current fc-3.5 Force Curve Bench overlay
+### September fc-3.5 Force Curve Bench overlay
 
 The `fc-3.5` release replaces the root Force Curve Bench and its declared
 viewer-generated/supporting files on top of the `lib-6.1` combined site. It

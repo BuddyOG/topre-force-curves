@@ -59,11 +59,11 @@ def test_release_profile_changes_only_presentation_identity(
     assert review_build["mode"] == "review"
     assert review_build["presentation_role"] == "review_candidate"
     assert review_build["release_eligible"] is False
-    assert review_build["bench_build"] == "fc-3.5-review.1"
+    assert review_build["bench_build"] == "fc-3.5.1-review.1"
     assert release_build["mode"] == "release"
     assert release_build["presentation_role"] == "public_release"
     assert release_build["release_eligible"] is True
-    assert release_build["bench_build"] == "fc-3.5"
+    assert release_build["bench_build"] == "fc-3.5.1"
     for key in VIEWER_BUILD_PROFILES["review"]:
         if key not in {"mode", "presentation_role", "release_eligible", "bench_build"}:
             assert release_build[key] == review_build[key]
@@ -210,7 +210,7 @@ def test_viewer_is_generated_fleet_only_and_commit_pinned(review_candidate, comm
     assert build["unique_acquisition_count"] == 180
     assert build["independent_measurement_cohort_count"] == 75
     assert build["shared_evidence_alias_group_count"] == 1
-    assert build["bench_build"] == "fc-3.5-review.1"
+    assert build["bench_build"] == "fc-3.5.1-review.1"
     assert build["perception_score_version"] == "perception-rank-v1"
     assert len(build["data_identity"]) == 64
     assert "api.github.com/repos" not in html

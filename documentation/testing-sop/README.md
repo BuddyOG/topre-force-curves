@@ -1,8 +1,8 @@
 # Dome testing and new-dome intake
 
-SOP ID: `dome-testing-sop-v1`
-
-Status: frozen operating procedure
+Current procedure: `dome-testing-sop-v1.1`, included with `fc-3.5.1`.
+The [original v1 freeze](https://github.com/BuddyOG/topre-force-curves/tree/dome-testing-sop-v1/documentation/testing-sop)
+records the August procedure. The December revision corrects input-folder selection.
 
 Importer: `test-imp.exe 1.1.4 (metrics-v4.2; intake-qc-v1.4)`
 
@@ -18,7 +18,8 @@ The operator does only this:
 
 1. Confirm the existing rig is unchanged and identify the dome.
 2. Put only that dome's new `DataLog_*.csv` files beside the released importer.
-3. Run the importer with the repository path stated explicitly.
+3. Run the copy beside those CSVs with the repository path stated explicitly.
+   Before confirming, match its source path, dome name, file count and filenames to the acquisition.
 4. Do not override failures, mix domes, or release fewer than two retained
    runs.
 5. After a successful import, complete one handoff row and stop. Repository
@@ -38,8 +39,8 @@ command and decision meanings. If anything unusual happens, stop and use
 - `NEW_DOME_CHECKLIST.md`: one-page operator-to-release gate checklist;
 - `EXCEPTION_CHECKLIST.md`: required response to failures and ambiguous cases;
 - `new_dome_change_record.csv.template`: one row per proposed dome cohort;
-- `FROZEN_SOP_MANIFEST.json`: hashes binding this SOP to its importer, policy,
-  method, and release authorities.
+- `FROZEN_SOP_MANIFEST.json`: historical hashes for tag `dome-testing-sop-v1`.
+  The release-root `SHA256SUMS` covers the v1.1 instructions.
 
 ## Authority order
 

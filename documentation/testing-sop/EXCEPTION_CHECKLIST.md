@@ -6,6 +6,7 @@ copying or deleting repository CSVs.
 
 | Situation | Required action | Release consequence |
 | --- | --- | --- |
+| Source path, dome name, CSV count or filenames differ from this acquisition | Cancel. Check the files beside the executable and rerun the verified local copy from the correct cohort folder. | Withhold the import until all four match |
 | Executable version or hash differs | Stop; obtain the frozen 1.1.4 authority package | No import |
 | Rig, logger, calibration, mounting, preload, speed procedure, or firmware changed | Stop and document the change for method review | Not an ordinary same-method addition |
 | CSVs from different domes may be mixed | Separate only by confirmed physical provenance; otherwise reacquire | No combined cohort |
