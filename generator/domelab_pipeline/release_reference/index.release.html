@@ -1,47 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Topre Force Curve Bench — Unreal Keyboards</title>
+<title>Topre Force Curve Library — Unreal Keyboards</title>
 <meta name="description" content="Interactive force-curve bench for Topre and EC domes: measured collapse, drop, and the Weight and Tactility Indices from Unreal Keyboards.">
-<meta property="og:title" content="Topre Force Curve Bench — Unreal Keyboards">
+<meta property="og:title" content="Topre Force Curve Library — Unreal Keyboards">
 <meta property="og:description" content="Measured force curves with Weight and Tactility Indices for Topre and EC domes.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://buddyog.github.io/topre-force-curves/">
 <meta property="og:url" content="https://buddyog.github.io/topre-force-curves/">
-<meta property="og:image" content="https://buddyog.github.io/topre-force-curves/assets/force-curve-bench-fc-3.5-og.png">
-<meta property="og:image:width" content="2968">
-<meta property="og:image:height" content="1928">
-<meta property="og:image:alt" content="Force Curve Bench comparison of Topre R1 45g and three Sony BKE Brown domes.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23AC53FF'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%230E1012'%3EUK%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://buddyog.github.io/topre-force-curves/assets/force-curve-library-fc-3.5.2.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Topre and Sony BKE press curves in the Unreal Keyboards Force Curve Library.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-105%20-230%201255%201180%22%3E%3Crect%20x%3D%22-105%22%20y%3D%22-230%22%20width%3D%221255%22%20height%3D%221180%22%20rx%3D%22220%22%20fill%3D%22%23f5f4f1%22%2F%3E%3Cpath%20id%3D%22joined-UN%22%20d%3D%22M0%2035%20Q0%2024%207%2017%20Q14%2010%2025%2010%20H155%20Q166%2010%20173%2017%20Q180%2024%20180%2035%20V445.75%20A78.25%2078.25%200%200%200%20211.3%20508.35%20A158.25%20158.25%200%200%200%20401.2%20508.35%20A78.25%2078.25%200%200%200%20432.5%20445.75%20V274.25%20A258.25%20258.25%200%200%201%20535.8%2067.65%20A338.25%20338.25%200%200%201%20941.7%2067.65%20A258.25%20258.25%200%200%201%201045%20274.25%20V685%20Q1045%20696%201038%20703%20Q1031%20710%201020%20710%20H890%20Q879%20710%20872%20703%20Q865%20696%20865%20685%20V274.25%20A78.25%2078.25%200%200%200%20833.7%20211.65%20A158.25%20158.25%200%200%200%20643.8%20211.65%20A78.25%2078.25%200%200%200%20612.5%20274.25%20V445.75%20A258.25%20258.25%200%200%201%20509.2%20652.35%20A338.25%20338.25%200%200%201%20103.3%20652.35%20A258.25%20258.25%200%200%201%200%20445.75%20Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(data:font/woff2;base64,@@INTER_LATIN_WOFF2@@) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,@@IBM_PLEX_MONO_500_LATIN_WOFF2@@) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,@@IBM_PLEX_MONO_600_LATIN_WOFF2@@) format('woff2')}
-:root{
-  --content-w:1092px;  /* right edge of the GUI column — widen when tools are added beside the graph */
-  --paper:#0E1012; --panel:#16181B; --ink:#ECEDEF; --muted:#9AA3AD;
-  --line:#2A2F35; --grid-minor:#1E2226; --grid-major:#2A2F35;
-  --accent:#AC53FF; --accent-ink:#C08CFF;
-  --weight:#FF7EB6; --weight-soft:rgba(255,126,182,.10);
-  --tactility:#33B1FF; --tactility-soft:rgba(51,177,255,.10);
-  --separate:#BE95FF; --separate-soft:rgba(190,149,255,.10);
-  --tt-bg:#22262B; --tt-fg:#ECEDEF; --tt-mut:#9AA3AD; --tt-line:#3A4046;
-  --err:#FF8A70; --tint:rgba(172,83,255,.08);
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-}
-:root[data-theme="light"]{
-  --paper:#F4F6F5; --panel:#FFFFFF; --ink:#1C2422; --muted:#68766F;
-  --line:#D9E0DD; --grid-minor:#EDF1EF; --grid-major:#DCE3E0;
-  --accent:#7A52B8; --accent-ink:#5B3A94;
-  --weight:#8A285D; --weight-soft:rgba(138,40,93,.08);
-  --tactility:#006876; --tactility-soft:rgba(0,104,118,.08);
-  --separate:#5B3A94; --separate-soft:rgba(91,58,148,.08);
-  --tt-bg:#1C2422; --tt-fg:#F2F5F4; --tt-mut:#AEBBB5; --tt-line:#3A4642;
-  --err:#A8402C; --tint:rgba(122,82,184,.07);
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px}
 a{color:var(--accent-ink)}
@@ -82,7 +59,7 @@ main>*{max-width:var(--content-w);margin-left:auto;margin-right:auto}
 .item .n{display:none}
 .chartwrap{position:relative}
 canvas{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
-.tooltip{position:absolute;pointer-events:none;background:var(--tt-bg);color:var(--tt-fg);border:1px solid var(--tt-line);border-radius:7px;padding:8px 10px;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:11.5px;line-height:1.55;display:none;z-index:5;box-sizing:border-box;max-width:min(300px,calc(100% - 16px));box-shadow:0 4px 14px rgba(20,30,26,.25)}
+.tooltip{position:absolute;pointer-events:none;background:var(--tt-bg);color:var(--tt-fg);border:1px solid var(--tt-line);border-radius:7px;padding:8px 10px;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:11.5px;line-height:1.55;display:none;z-index:5;box-sizing:border-box;max-width:min(300px,calc(100% - 16px));box-shadow:none}
 .tooltip .tx{color:var(--tt-mut);border-bottom:1px solid var(--tt-line);padding-bottom:3px;margin-bottom:4px}
 .tooltip .row{display:flex;gap:8px;align-items:center}
 .tooltip .dot{width:8px;height:8px;border-radius:2px;flex:none}
@@ -111,9 +88,14 @@ td button.rm:hover{background:var(--paper);color:var(--ink)}
 .empty b{color:var(--ink);font-weight:600}
 .note{margin:14px 4px 0;font-size:12px;color:var(--muted);line-height:1.6;max-width:860px}
 .status{font-family:var(--sans);font-size:11px;color:var(--muted);padding:8px}
-#ptip{position:absolute;display:none;z-index:99;background:var(--panel);border:1px solid var(--accent);border-radius:9px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+#ptip{position:absolute;display:none;z-index:99;background:var(--panel);border:1px solid var(--accent);border-radius:9px;padding:10px 12px;box-shadow:none}
 #ptip .pt-t{font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:5px}
 #ptip td{font-size:12.5px;padding:1.5px 0}
+/* A narrow viewport can put the read-only tooltip over its own trigger. */
+#ptip{max-width:min(390px,calc(100vw - 16px));overflow-wrap:anywhere;pointer-events:none}
+#ptip td:last-child{white-space:normal}
+.assembly-caution{color:var(--muted);font-size:12px;line-height:1.45;margin:10px 4px 0}
+.assembly-flag{display:block;white-space:normal;width:fit-content;max-width:265px;font-size:11px;color:var(--muted);line-height:1.4}
 #ptip td:first-child{font-family:var(--sans);font-size:10.5px;color:var(--muted);padding-right:14px}
 .item .pinfo{font-family:var(--sans);color:var(--muted);letter-spacing:-1px;margin-left:6px}
 .item .pinfo:hover{color:var(--accent-ink)}
@@ -126,12 +108,13 @@ td button.rm:hover{background:var(--paper);color:var(--ink)}
 @media (max-width:840px){
   .app{grid-template-columns:1fr}
   aside{border-right:0;border-bottom:1px solid var(--line);max-height:200px;padding:12px 12px 10px;display:flex;flex-direction:column;overflow:hidden}
-  #selPanel{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+  #selPanel{min-height:0;flex:1;overflow:auto}
   #filtPanel{overflow:auto;min-height:0;flex:1}
-  #setlist{overflow:auto;min-height:0;flex:1}
+  #setlist{overflow:visible;min-height:0}
   main{padding:14px 12px 40px}
   .segbtn{padding:7px 9px;font-size:11.5px}
   table{display:block;overflow-x:auto}
+  .tblwrap .ptable{display:table;overflow:visible}
 }
 @media (prefers-reduced-motion:no-preference){
   .item,.item .box{transition:background .12s}
@@ -139,28 +122,28 @@ td button.rm:hover{background:var(--paper);color:var(--ink)}
 
 /* ---- fc-3.0 shell ---- */
 .brandbar{display:flex;align-items:baseline;gap:14px;padding:14px 18px 6px}
-.brand{font-family:var(--mono);font-weight:800;font-size:22px;letter-spacing:.14em;color:var(--accent,#AC53FF);text-decoration:none}
+.brand{font-family:var(--mono);font-weight:800;font-size:22px;letter-spacing:.14em;color:var(--accent);text-decoration:none}
 .powered{font-size:13px;color:var(--muted)}
 .powered a{color:var(--ink)}
 .brandbar,.xtabs{width:min(100%,calc(252px + var(--content-w)));margin-left:auto;margin-right:auto}
 .xtabs{display:flex;gap:4px;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);max-width:none}
 .xtab{font-size:14.5px;padding:9px 13px;color:var(--muted);text-decoration:none;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent}
-.xtab.on{color:var(--ink);border-bottom-color:var(--accent,#AC53FF)}
+.xtab.on{color:var(--ink);border-bottom-color:var(--accent)}
 .chartwrap{max-width:1060px;margin:0 auto;aspect-ratio:16/10;min-height:520px}
 canvas#chart{width:100%;height:100%;max-height:none}
 .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .foot .src{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .ptable{width:auto;min-width:60%;border-collapse:collapse;font-size:14.5px}
 .ptable th{text-align:left;font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.07em;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);cursor:pointer;user-select:none;white-space:nowrap}
-.ptable th.s-on{color:var(--accent,#AC53FF)}
+.ptable th.s-on{color:var(--accent)}
 .ptable td{padding:9px 10px;border-bottom:1px solid var(--line)}
 .num{text-align:left;font-variant-numeric:tabular-nums}
 .tblwrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px}
 .t-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .t-filters input[type=text]{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font-size:14px;min-width:240px}
 .kindbtn{font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);cursor:pointer}
-.kindbtn.on{border-color:var(--accent,#AC53FF);color:var(--accent,#AC53FF)}
-.addbtn{background:var(--accent,#AC53FF);border:none;color:#fff;font-weight:600;font-size:13px;border-radius:8px;padding:6px 12px;cursor:pointer}
+.kindbtn.on{border-color:var(--accent);color:var(--accent)}
+.addbtn{background:var(--accent);border:none;color:#fff;font-weight:600;font-size:13px;border-radius:8px;padding:6px 12px;cursor:pointer}
 .sortable:hover{color:var(--ink)}
 /* parity with lib-5.0 house style */
 .ptable{width:auto;min-width:60%}
@@ -186,7 +169,7 @@ canvas#chart{width:100%;height:100%;max-height:none}
   font-size:12.5px;line-height:1.5;pointer-events:none;z-index:9}
 .seg{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;max-width:100%}
 .segbtn{font:600 12.5px var(--sans);padding:7px 13px;background:transparent;color:var(--muted);border:0;cursor:pointer}
-.segbtn.on{background:var(--accent-soft,rgba(122,92,255,.16));color:var(--ink)}
+.segbtn.on{background:var(--accent-soft,var(--panel));color:var(--ink)}
 .segbtn[data-m="profileWeight"].on{color:var(--weight);background:var(--weight-soft)}
 .segbtn[data-m="profileTactility"].on{color:var(--tactility);background:var(--tactility-soft)}
 .segbtn[data-m="profileTravel"].on{color:var(--separate);background:var(--separate-soft)}
@@ -227,11 +210,11 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
 .displaymenu.disabled{opacity:.42}
 .displaymenu.disabled summary{cursor:not-allowed}
 .displaypop{position:absolute;right:0;top:calc(100% + 7px);z-index:20;width:226px;padding:10px;
-  border:1px solid var(--tt-line);border-radius:9px;background:var(--tt-bg);color:var(--tt-fg);box-shadow:0 8px 24px rgba(0,0,0,.32)}
+  border:1px solid var(--tt-line);border-radius:9px;background:var(--tt-bg);color:var(--tt-fg);box-shadow:none}
 .displaypop h3{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--tt-mut);margin:0 0 7px}
 .displaysection+.displaysection{border-top:1px solid var(--tt-line);margin-top:7px;padding-top:9px}
 .displayopt{display:flex;align-items:center;gap:9px;padding:7px 6px;border-radius:6px;font-size:12.5px;cursor:pointer}
-.displayopt:hover{background:rgba(255,255,255,.06)}
+.displayopt:hover{background:var(--paper)}
 .displayopt input{accent-color:var(--accent);width:14px;height:14px}
 .displaynote{font-size:10.5px;line-height:1.4;color:var(--tt-mut);padding:6px 6px 1px;border-top:1px solid var(--tt-line);margin-top:5px}
 .review-banner{padding:9px 18px;border-bottom:1px solid var(--line);background:var(--tint);
@@ -245,7 +228,7 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
 .identity-grid dd{font-family:var(--mono);overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);background:var(--tt-bg);color:var(--tt-fg);border:1px solid var(--tt-line);border-radius:8px;padding:9px 14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:60;max-width:min(92vw,560px);text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.review-banner.fatal{background:rgba(255,138,112,.14);color:var(--err)}
+.review-banner.fatal{background:var(--panel);color:var(--err)}
 .review-banner.fatal b{color:var(--err)}
 .review-banner.fatal .xbtn{margin-left:10px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -285,30 +268,344 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
 @media (max-width:840px){.chartwrap,body.comparison-chart .chartwrap{width:100%;aspect-ratio:auto;height:560px;min-height:0}}
 @media (max-width:640px){.statsout{grid-template-columns:1fr}.statsout .family-separate{grid-column:auto}.toolbar{gap:8px}.compareActions{width:100%}}
 @media (max-width:520px){.chartwrap,body.comparison-chart .chartwrap{height:520px}}
+:root,:root[data-theme=light]{
+  color-scheme:light;--paper:#f5f4f1;--panel:#fff;--ink:#242525;--muted:#5d5f5d;--accent:#ad3b12;
+  --line:#deddd8;--control:#83847e;--tint:#f8ede7;--shadow:0 3px 14px #25211b0a,0 1px 3px #25211b06;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--paper:#1c1d1d;--panel:#262727;--ink:#f7f6f2;--muted:#c4c4be;--accent:#ffab81;
+  --line:#454644;--control:#929590;--tint:#403027;--shadow:0 3px 16px #0002;
+}
+:root[data-theme]{
+  --err:var(--accent);--weight:var(--accent);--tactility:var(--accent);--separate:var(--accent);
+  --weight-soft:var(--paper);--tactility-soft:var(--paper);--separate-soft:var(--paper);
+  --grid-minor:var(--paper);--grid-major:var(--line);--focus:var(--accent);
+  --accent-ink:var(--accent);--inverse:var(--panel);
+  --tt-bg:var(--panel);--tt-fg:var(--ink);--tt-mut:var(--muted);--tt-line:var(--line);
+  --sans:Inter,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --content-w:100%;--page-width:1520px;--nav:560 14px/20px var(--sans);--caption:470 14px/20px var(--sans);
+  --action:570 14px/21px var(--sans);--body:440 16px/24px var(--sans);
+}
+
+[hidden],body.browsing :is(#readings,#sourceNote,#exportInfo,#problems,#btnExport),body.browsing .readout{display:none!important}
+html,body{font:var(--body);font-variant-numeric:tabular-nums}
+body{display:flow-root;max-width:var(--page-width);margin:auto;padding:0 clamp(12px,3vw,42px) 24px}
+a{text-underline-offset:3px;text-decoration:underline}a:hover{text-decoration-thickness:2px}
+:focus-visible,button:focus-visible,.grp h2:focus-visible,.thbtn:focus-visible,.filter:focus-visible,.xbtn:focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px!important;box-shadow:0 0 0 2px var(--paper);position:relative;z-index:8}
+main:focus{outline:0}
+.skip{position:absolute;top:-100px}.skip:focus{position:fixed;top:6px;z-index:30;background:var(--panel);padding:12px}
+.mast{padding:26px 0 16px;align-items:center;gap:14px;border:0}
+.title{flex:1 1 420px}.title h1{font:700 32px/40px var(--sans);letter-spacing:-.01em}
+.title p{color:var(--muted);margin-top:4px}
+.embedded .mast{padding:14px 0 10px}.embedded .title h1{font:600 22px/28px var(--sans)}.embedded .title p{display:none}
+.tools,.controlrow,.subhead,.notices>div:not(:empty),#keyList{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xbtn,.kindbtn,.addbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:var(--action);border-radius:8px;border:1px solid var(--control);background:transparent;color:var(--ink);min-height:44px;padding:9px 14px;cursor:pointer}
+.xbtn:hover,.kindbtn:hover,.addbtn:hover{background:var(--tint);color:var(--ink);border-color:var(--accent)}
+.xbtn.primary,.kindbtn.on,.addbtn{background:var(--accent);color:var(--inverse);border-color:var(--accent)}
+button:disabled,.xbtn:disabled{background:var(--panel);color:var(--muted);border-color:var(--line);cursor:not-allowed;opacity:1}
+button:not(:disabled):active{transform:translateY(1px)}
+.xtabs{max-width:none;width:100%;padding:0;gap:20px;flex-wrap:wrap}
+.xtab{font:var(--nav);padding:12px 4px;border-bottom-width:3px}
+.xtab:hover,.xtab.on{color:var(--accent)}
+.subhead{justify-content:space-between;color:var(--muted);font:var(--caption);padding:12px 0 18px}
+.notices>div:not(:empty),#restore,#problems{font:var(--caption);background:var(--panel);padding:10px;margin-bottom:8px;border-left:3px solid var(--accent)}
+#restore,#problems{border-left-color:var(--err);overflow-wrap:anywhere}
+#share{width:100%;font:400 14px/20px var(--mono);padding:10px;word-break:break-all}
+.app{grid-template-columns:282px minmax(0,1fr);gap:22px;width:100%;min-height:0;align-items:start}
+aside,.chartcard,.statsout,.tblwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+aside{padding:6px 14px 12px;min-width:0}
+.sbf{margin-bottom:4px;padding-bottom:4px}
+#sidebar .sbtoggle{display:flex;align-items:center;gap:8px;width:100%;color:var(--ink);font:var(--action);text-transform:none;letter-spacing:0;min-height:46px}
+#sidebar .menu-count,.status{margin-left:auto;color:var(--muted);font:var(--caption)}
+.grp{margin-bottom:0}.grp h2,.grp .subgrp h2{font:var(--nav);letter-spacing:0;text-transform:none;padding:10px 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:42px;color:var(--ink)}
+.grp h2:hover,.item:hover{color:var(--accent)}
+.grp h2 span,.grp h2 small{font:var(--caption);color:var(--muted)}
+.item,.item .lbl,#setlist.flat-results .item{font:var(--caption);letter-spacing:0}
+.item{min-height:40px}.item.on{background:var(--tint);font-weight:600}.item.on .box:after{background:var(--accent);content:"✓";color:var(--inverse);text-align:center;font:700 14px/16px Arial}
+.item .box{width:17px;height:17px;border:1px solid var(--control)}
+#sidebar .frange input,#sidebar .filter{font:var(--body);border-color:var(--control);padding:6px}
+#sidebar .frange input{width:66px;min-width:0}
+#sidebar .frange label,#sidebar #sbFilters h3,#sidebar #filtPanel h3{font:var(--caption);letter-spacing:0;overflow-wrap:anywhere}
+.resultActions:not(:empty){padding:6px 0;overflow-wrap:anywhere}
+.removeFilter,.textbtn,.members{color:var(--accent);background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;font:var(--nav);cursor:pointer;min-height:36px;overflow-wrap:anywhere;max-width:100%}
+.grp.closed .members,.subgrp.closed .members,.flat-results .members{display:none}.members{padding-left:16px}
+main{padding:0;max-width:100%}.toolbar{padding:0 0 12px;gap:12px;width:100%}
+.seg{border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible;gap:0 6px;width:100%}
+#modeToggle .segbtn{font:var(--nav);padding:10px 11px;min-height:44px;border-radius:6px 6px 0 0;border-bottom:3px solid transparent}
+#modeToggle .segbtn.on{color:var(--accent);background:var(--tint);border-bottom-color:var(--accent)}
+#modeToggle .segbtn:not(.on):hover{color:var(--ink);border-bottom-color:var(--control)}
+.controlrow{width:100%;gap:8px;font:var(--caption);color:var(--muted)}
+.controlrow .xbtn,.addbtn{font:var(--nav);min-height:40px;padding:8px 12px}
+.compareActions,.compareActions.on{display:flex;flex-wrap:wrap;width:auto;margin-left:auto}
+.displaymenu{margin-left:0}.displaypop{width:min(285px,86vw);padding:16px}
+.displayopt,.displaypop h3,.displaynote,.tooltip,#descTip{font:var(--caption);text-transform:none;letter-spacing:0}
+.displayopt{min-height:44px}.displayopt input{width:18px;height:18px}
+.chartcard{padding:12px 12px 4px}
+.chartwrap,body.comparison-chart .chartwrap{width:100%;max-width:none;min-height:0;aspect-ratio:auto;height:610px}
+body.comparison-chart .chartwrap{height:640px}
+#readings{margin:14px 0}#guide,#sourceNote .review-banner,#exportInfo,.t-note,.fbar .t-note,.foot,.licence{color:var(--muted);font:var(--caption)}
+#sourceNote .review-banner{padding:0;border:0;background:none}
+#exportInfo{margin:4px 0 16px}
+#keyList:not(:empty){margin:14px 0;gap:8px}
+#keyList button{display:inline-flex;align-items:center;gap:8px;font:var(--nav);color:var(--ink);background:var(--panel);padding:7px 10px;border:1px solid var(--control);border-radius:8px;cursor:pointer;text-align:left;min-height:44px}
+.badge{border:2px solid var(--trace);border-radius:50%;display:inline-grid;place-items:center;width:24px;height:24px;flex:none}
+#keyList button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}#keyList button[aria-pressed=true]:after{content:"✓"}
+#inspect,#cursorLine{margin:8px 0}summary{font:var(--action);cursor:pointer;color:var(--accent);padding:10px 0;min-height:44px}
+#pointTools label{display:flex;justify-content:space-between;flex-wrap:wrap}#point{width:100%;height:42px;accent-color:var(--accent)}
+#pointHelp{color:var(--muted);font:var(--caption);margin-bottom:12px}
+#pointTable table{width:100%;table-layout:fixed;display:table}
+#pointTable th,#pointTable td{padding:8px;white-space:normal;overflow-wrap:anywhere;text-align:left;font:var(--caption);border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0}
+#pointTable th:first-child{width:38%}#pointTable small{display:block;color:var(--muted);font:var(--caption)}
+.readout h2,.reference h2,.identity h2,.method h2{font:600 20px/26px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin:16px 0}
+.reference{border-block:1px solid var(--line);padding:8px 0;margin-top:20px}
+.method p,.method{font:var(--body);max-width:82ch;margin:12px 0}
+.identity-grid,.foot .src,.licence pre{font:400 14px/20px var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+.identity-grid dt{font:var(--caption)}.foot{margin-top:16px;gap:12px;overflow-wrap:anywhere}
+.licence summary{font:var(--nav)}.licence pre{white-space:pre-wrap}
+.statsout .so-head,.statsout .so-l,.statsout .so-v,.statsout .so-head .so-v{font:var(--nav);text-transform:none;letter-spacing:0}
+.statsout .so-head,.statsout .so-row{gap:8px;align-items:baseline;display:flex;flex-wrap:wrap;justify-content:space-between}
+.tblwrap{display:block!important;width:100%;max-height:580px!important;min-width:0;overflow:auto}
+.tblwrap table.ptable{min-width:100%;overflow:visible;border-collapse:separate;border-spacing:0}
+.ptable th,.ptable td{font:var(--caption);letter-spacing:0;text-transform:none;padding:8px 12px}
+.ptable thead th{z-index:2;font:var(--nav)}
+.ptable .rowhead{position:sticky;top:auto;left:0;z-index:1;background:var(--panel);font:var(--nav);cursor:auto;user-select:text;color:var(--ink);border-right:1px solid var(--line);max-width:220px;white-space:normal!important;min-width:168px;overflow-wrap:anywhere}
+.ptable tr.hl>.rowhead{background:var(--tint)}.ptable thead th:first-child{left:0;z-index:3;border-right:1px solid var(--line)}
+.thbtn{min-height:32px}.fbar{flex-wrap:wrap}.t-note{max-width:none}
+@media(max-width:1080px){
+  .app{grid-template-columns:254px minmax(0,1fr);gap:14px}
+  .title h1{font:700 26px/32px var(--sans);letter-spacing:0}
+  .statsout{grid-template-columns:1fr}
+}
+@media(max-width:960px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{max-height:none;overflow:visible;display:block}
+  #selPanel,#filtPanel{overflow:visible}
+  #testsMenuBody{max-height:225px;overflow:auto;padding:4px}
+  .grp h2{min-height:44px}.item{min-height:44px}
+  #sbFilters .fgrp,#filtPanel .fgrp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr));gap:4px 14px}
+  #sidebar h3{grid-column:1/-1}.mast{padding-top:14px}
+  .chartwrap{height:540px}.subhead{padding-bottom:10px}
+}
+@media(max-width:650px){
+  .tools{width:100%;gap:6px}.tools .xbtn{flex:1 1 auto;padding:8px;font-size:14px}
+  .subhead{gap:4px}.chartcard{padding:6px 3px}
+  .seg{gap:4px}#modeToggle .segbtn{flex:auto;padding:8px 6px}
+  .compareActions,.compareActions.on{margin:0}
+  .displaymenu{margin-left:auto}
+  .identity-grid{grid-template-columns:minmax(0,1fr)}
+  .ptable .rowhead{min-width:110px;max-width:132px}
+  .ptable td,.ptable th{padding:8px}
+  .statsout{padding:8px;grid-template-columns:minmax(0,1fr)}
+  .chartwrap{height:500px}.displaypop{max-width:calc(100vw - 32px)}
+  .tooltip .row{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .tools svg{display:none}.tools .xbtn{padding:6px}
+  #sidebar .frange input{width:58px}
+  .controlrow{justify-content:space-between}
+  .displaymenu{position:static}.controlrow{position:relative}
+  .chartwrap{height:464px}
+}
+.xtabs,.seg{border-bottom-color:var(--panel)}
+.sbf,.reference{border-color:var(--panel)}
+.grp h2:hover,.item:hover,.item.on,.filter,.displayopt:hover{background:var(--paper)}
+.item.on{box-shadow:inset 3px 0 var(--accent)}
+.xbtn:disabled{border:1px dashed var(--ink);text-decoration:none}
+.filter,#sidebar .filter,#sidebar .frange input{background:var(--panel)}
+.ptable .rowhead,.ptable thead th,.tooltip,#descTip{border-color:var(--ink)}
+.ptable tr.hl>*{color:var(--accent);text-decoration:underline}
+.statsout .family-tactility{border-top-style:dashed}
+.statsout .family-separate{border-top-style:dotted}
+.segbtn.on,.xtab.on{text-decoration:none}
+.badge{border-radius:var(--shape,50%)}
+.tools .primary:hover:not(:disabled),.addbtn:hover{text-decoration:underline}
+.member-no,.identity-grid dt{color:var(--ink)}
+.item,.item .lbl,.grp h2,.tooltip,.so-l,.so-v{opacity:1}
+#keyList button[aria-pressed=true]{outline:1px solid var(--accent)}
+.badge{display:inline-block;white-space:nowrap;border:0;width:auto;height:auto;font:700 16px/20px var(--sans);color:var(--ink)}
+.traceId{margin-left:auto}
+#lookup{width:110px;padding:6px 8px;border:1px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink);font:var(--body)}
+.grp h2.sub,.item.sub .lbl{opacity:1}
+.xbtn[aria-disabled=true]{opacity:1}
+.item:focus-visible,.thbtn:focus-visible,.kindbtn:focus-visible,.addbtn:focus-visible{outline-offset:2px!important}
+.method p{font:var(--body)}
+.item .n{font:var(--caption)}
+.controlrow .xbtn,.tools .xbtn,.addbtn,.foot a{font:var(--action)}
+.xbtn:not(.primary):not(:disabled):hover{outline:1px solid var(--accent)}
+.readout h2,.reference h2,.identity h2,.method h2{font:600 24px/32px var(--sans)}
+@media(max-width:1023px){.readout h2,.reference h2,.identity h2,.method h2{font:600 22px/28px var(--sans)}}
+@media(max-width:420px){.tools .xbtn{font:var(--action);padding:6px 8px}.controlrow .xbtn{font:var(--action);white-space:normal}.tools #themeToggle{flex:1 1 100%}.controlrow{row-gap:6px}.displaymenu{margin:0}}
+.embedded .title{flex:1 1 18ch}
+.embedded .title h1{font:600 20px/26px var(--sans)}
+.title p{margin-top:12px;max-width:62ch}.method p{max-width:62ch;margin:1em 0}
+.item .lbl{overflow-wrap:anywhere}
+@media(forced-colors:active){button:focus-visible{outline:2px solid Highlight!important}.item.on,.segbtn.on,.xtab.on{border:2px solid Highlight}}
+
+/* Explorer shell, local Inter, warm canvas and a single inspection accent. */
+body{letter-spacing:-.018em;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button{letter-spacing:-.015em}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:24px 0 0;gap:10px 16px}
+.mast{display:contents}
+.title{display:flex;align-items:center;gap:17px}
+.title h1,.embedded .title h1{font:575 clamp(21px,1.9vw,30px)/1.1 var(--sans);letter-spacing:-.052em}
+.title h1 span{font-weight:420}
+.mark{width:clamp(30px,2.6vw,40px);fill:currentColor}.divider{height:26px;width:1px;background:var(--control)}
+.embedded .mark,.embedded .divider{display:none}
+.host-return{display:inline-flex;position:relative;align-items:center;justify-content:center;color:var(--ink);border-radius:4px}
+.host-return::after{content:"";position:absolute;inset:-10px -5px}
+.host-return:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.tools{grid-area:1/3;justify-self:end;gap:8px}
+.notices{grid-area:2/1/3/-1}.notices:not(:has(>div:not(:empty):not([hidden]))){display:none}
+.xtabs,.seg{width:fit-content;gap:3px;border:1px solid var(--line);background:var(--panel);border-radius:32px;padding:5px;box-shadow:var(--shadow)}
+.xtabs{grid-area:1/2;margin:0}
+.xtab,#modeToggle .segbtn{padding:9px 17px;min-height:39px;border:none;border-radius:99px;font:var(--nav);letter-spacing:-.02em}
+.xtab.on,#modeToggle .segbtn.on,.xbtn.primary:not(:disabled),.kindbtn.on,.addbtn{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.xtab:not(.on):hover,#modeToggle .segbtn:not(.on):hover{background:var(--paper);color:var(--ink)}
+.xbtn,.kindbtn,.addbtn,#keyList button{border:1px solid var(--line);border-radius:99px;background:var(--panel);font:var(--action)}
+.xbtn:disabled{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tools .xbtn{padding:8px 14px}.tools #themeToggle{width:44px;height:44px;min-width:44px;flex:none;padding:0}
+.tools svg{display:block;stroke-width:1.65}
+[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+#themeToggle{background:transparent}
+.subhead{padding:10px 0 20px;font-size:13px;justify-content:center}
+.app{gap:clamp(16px,2.3vw,36px);grid-template-columns:clamp(245px,21vw,302px) minmax(0,1fr)}
+#testsMenuToggle{background:var(--paper);margin-bottom:0}
+#fatalBanner{grid-column:1/-1}
+.chartwrap,.chartcard,main{min-width:0}
+.chartcard{width:100%}
+.chartwrap{contain:layout}
+aside{border:none;background:transparent;padding:0}
+.sbf{border-bottom:1px solid var(--line)}
+#sidebar .sbtoggle{min-height:49px;font:590 19px/24px var(--sans);letter-spacing:-.04em}
+#sidebar .caret{font-size:12px}.grp h2,.grp .subgrp h2{padding:9px 4px;border-radius:8px}
+.grp h2:hover,.item:hover{background:var(--panel)}
+.item.on{background:var(--panel);color:var(--accent)}
+.item.on .lbl{font-weight:600}.item.on .box::after{color:var(--panel)}
+#sidebar .status{border-top:1px solid var(--line);margin-top:14px;padding:13px 0;font-size:13px}
+#sidebar .frange input,#sidebar .filter,.filterwrap{background:var(--panel)}
+.filterwrap{background:transparent}
+.toolbar{gap:14px}
+#modeToggle{width:100%;display:flex;flex-wrap:wrap}
+#modeToggle .segbtn{flex:1 1 auto;padding-inline:11px}
+.controlrow .xbtn{padding:6px 14px;min-height:40px}
+.displaypop{background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 36px #0002;z-index:20}
+.displayopt input{accent-color:var(--ink)}
+.chartcard{border-radius:18px;padding:10px 14px 6px}
+.chartwrap{height:clamp(530px,65vh,656px)}
+#firstCurve{position:absolute;left:calc(50% + 18px);top:49%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 115px));background:var(--panel);border:1px solid var(--line);border-radius:18px;text-align:center;padding:24px 20px;box-shadow:var(--shadow)}
+#firstCurve strong{font:580 23px/1.16 var(--sans);letter-spacing:-.04em}
+#firstCurve p{font:var(--caption);margin:10px auto 17px;max-width:26ch;color:var(--muted)}
+#startSample{max-width:100%;white-space:normal}
+#guide,#exportInfo,#sourceNote,.foot,.reference{font:var(--caption)}
+.foot,.reference{border-color:var(--line)}
+#inspect,details.reference,details.licence{border-top:1px solid var(--line);padding-block:5px}
+summary{color:var(--ink)}summary:hover{color:var(--accent)}
+#keyList button[aria-pressed=true]{color:var(--accent)}
+#keyList button svg{flex:none}
+#keyList button{max-width:100%;overflow-wrap:anywhere}
+#keyList button .badge{flex:none}
+#guide button{font:var(--nav)}
+body.browsing .title{grid-column:1}
+#inspectTitle{font:var(--action)}
+@media(max-width:1130px){
+ .tools .xbtn{padding-inline:12px}.tools svg{display:none}#themeToggle svg{display:block}
+ #modeToggle{border-radius:18px}#modeToggle .segbtn{padding-inline:8px}
+ .title{gap:11px}
+}
+@media(max-width:960px){
+ .app{grid-template-columns:minmax(0,1fr);gap:14px}
+ .topbar{grid-template-columns:1fr auto;padding-top:16px}
+ .tools{grid-area:1/2}
+ .xtabs{grid-area:2/1/3/-1;width:100%;padding:4px}.xtab{flex:1}
+ .notices{grid-area:3/1/4/-1}
+ .subhead{padding-bottom:4px}
+ #sidebar .sbtoggle{min-height:44px;font-size:17px}
+ #sidebar .status{margin-top:4px;padding:6px 0 0}
+ .chartwrap{height:490px}
+ #testsMenuBody{max-height:182px}
+}
+@media(max-width:620px){
+ .topbar{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .tools{display:contents}
+ .tools #themeToggle{grid-area:1/2;width:40px;min-width:40px;height:40px}
+ .tools #copy,.tools #btnExport{grid-area:3/1/4/-1;min-height:42px;justify-self:start;width:calc(50% - 4px);padding:6px;white-space:nowrap}
+ .tools #btnExport{justify-self:end}
+ .tools .xbtn svg{display:block;width:17px;height:17px}
+ .notices{grid-area:4/1/5/-1}
+ .title h1,.embedded .title h1{font-size:21px}.mark{width:28px}.divider{height:22px}
+ .xtab{padding:9px 8px}.subhead{font-size:12px;line-height:1.35;letter-spacing:0;justify-content:flex-start}
+ #modeToggle{padding:4px;gap:2px}
+ #modeToggle .segbtn{font-size:13px;padding:6px 4px;min-height:42px}
+ #testsMenuBody{max-height:135px}
+ .controlrow:has(#btnCompareClear:disabled) .compareActions:has(#btnCompareAll[hidden]){display:none}
+ .displaymenu{margin-left:auto}
+ #sidebar .status{display:none}
+ .chartcard{padding:5px 2px 2px;border-radius:14px}
+ .chartwrap{height:clamp(395px,56svh,475px)}
+ #firstCurve{width:min(280px,calc(100% - 90px));padding:18px 9px;left:calc(50% + 19px)}
+ #firstCurve strong{font-size:19px}#firstCurve p{font-size:13px;line-height:1.4}
+ .toolbar{gap:8px}.controlrow{gap:7px}
+ #selectedCount{flex:1 1 auto;font-size:13px}
+ .controlrow .xbtn{font:550 13px/17px var(--sans);padding:7px 11px;min-height:41px}
+ .compareActions,.compareActions.on{flex-wrap:wrap;gap:6px;margin:0}
+ .displaymenu{position:static;margin:0}.controlrow{position:relative}
+ .displaypop{right:0;max-width:100%}
+ .foot .src{width:100%}
+ .divider{background:var(--line)}
+}
+@media(max-width:385px){
+ .title{gap:8px}.title h1{font-size:19px}
+ #modeToggle .segbtn{padding-inline:7px}
+ .tools .xbtn{font-size:13px}.controlrow .xbtn{font-size:13px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #testsMenuBody{max-height:135px}
+ .chartwrap{height:400px}
+}
+@media(forced-colors:active){.mark{fill:CanvasText}.xtab.on,#modeToggle .segbtn.on{border:2px solid Highlight}}
+
 </style>
 </head>
 <body>
+<script>if(self!==top)document.documentElement.classList.add("embedded")</script>
 <noscript><div class="review-banner"><b>JavaScript required.</b> This tool renders measured force-curve evidence in the browser. The underlying data is browsable at <a href="https://github.com/BuddyOG/topre-force-curves" target="_blank" rel="noopener">github.com/BuddyOG/topre-force-curves</a>.</div></noscript>
 
-<header class="brandbar">
-  <span class="brand">FORCE&nbsp;CURVE&nbsp;BENCH</span>
-  <span class="powered">Powered by <a href="https://unrealkeyboards.com" target="_blank" rel="noopener">Unreal Keyboards</a></span>
+<a href="#bench" class="skip">Skip to chart or results</a>
+<div class="topbar"><header class="mast">
+  <div class="title">
+    <svg class="mark" viewBox="0 0 1045 720" aria-hidden="true"><path id="joined-UN" d="M0 35 Q0 24 7 17 Q14 10 25 10 H155 Q166 10 173 17 Q180 24 180 35 V445.75 A78.25 78.25 0 0 0 211.3 508.35 A158.25 158.25 0 0 0 401.2 508.35 A78.25 78.25 0 0 0 432.5 445.75 V274.25 A258.25 258.25 0 0 1 535.8 67.65 A338.25 338.25 0 0 1 941.7 67.65 A258.25 258.25 0 0 1 1045 274.25 V685 Q1045 696 1038 703 Q1031 710 1020 710 H890 Q879 710 872 703 Q865 696 865 685 V274.25 A78.25 78.25 0 0 0 833.7 211.65 A158.25 158.25 0 0 0 643.8 211.65 A78.25 78.25 0 0 0 612.5 274.25 V445.75 A258.25 258.25 0 0 1 509.2 652.35 A338.25 338.25 0 0 1 103.3 652.35 A258.25 258.25 0 0 1 0 445.75 Z"/></svg>
+    <span class="divider"></span>
+    <h1>Force Curve <span>Library</span></h1>
+  </div>
+  <div class="tools">
+    <button class="xbtn" id="themeToggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14A9 9 0 0110 3.2 9 9 0 1020.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g></svg><span class="sr-only">Dark mode</span></button>
+    <button class="xbtn" id="copy" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 14 4-4m-5-2 2-2a5 5 0 0 1 7 7l-2 2m-1 1-2 2a5 5 0 0 1-7-7l2-2"/></svg>Copy link</button>
+    <button class="xbtn primary" id="btnExport" type="button" aria-describedby="exportInfo" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export PNG</button>
+  </div>
 </header>
-<div class="xtabs">
-  <span class="xtab on">Force Curve Bench</span>
-  <span style="flex:1"></span>
-  <button class="xtab subtab on" id="subComp" type="button">Domes</button>
-  <button class="xtab subtab" id="subParts" type="button">Parts</button>
-  <button class="xtab subtab" id="subTests" type="button">Tests</button>
+<div class="notices">
+  <div id="copyStatus" role="status"></div><div id="exportStatus" role="status"></div>
+  <div id="choiceStatus" role="status"></div>
+  <div id="manual" hidden><label for="share">Standalone link</label><textarea readonly rows="3" id="share"></textarea><button class="xbtn" id="closeShare">Close</button></div>
 </div>
+<div class="xtabs" role="group" aria-label="Test group" aria-describedby="switchNotice">
+
+  <button class="xtab subtab on" id="subComp" type="button" aria-pressed="true">Domes</button>
+  <button class="xtab subtab" id="subParts" type="button" aria-pressed="false">Parts</button>
+  <button class="xtab subtab" id="subTests" type="button" aria-pressed="false">Tests</button>
+</div>
+</div>
+<div class="subhead"><span id="switchNotice">Switching between Domes and Parts clears the selection.</span></div>
 <div class="review-banner" id="reviewBanner" role="status"></div>
 
+<div id="restore" role="status" hidden></div>
 <div class="app">
   <aside id="sidebar">
     <div id="selPanel">
       <div id="sbFilters" class="sbf"></div>
       <div id="setlist">
-        <button class="sbtoggle" id="testsMenuToggle" type="button" aria-expanded="true" aria-controls="testsMenuBody"><span class="caret" aria-hidden="true">▾</span><span>TESTS</span><span class="menu-count" id="testsMenuCount"></span></button>
+        <button class="sbtoggle" id="testsMenuToggle" type="button" aria-expanded="true" aria-controls="testsMenuBody"><span class="caret" aria-hidden="true">▾</span><span>Tests</span><span class="menu-count" id="testsMenuCount"></span></button>
         <div id="testsMenuBody"></div>
         <div class="status" id="loadstatus"></div>
       </div>
@@ -316,7 +613,7 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
     <div id="filtPanel" style="display:none"></div>
   </aside>
 
-  <main>
+  <main id="bench" tabindex="-1">
     <div class="toolbar" id="chartToolbar">
       <div class="seg" id="modeToggle" role="group" aria-label="Chart mode">
         <button class="segbtn on" type="button" aria-pressed="true" data-m="curves">Force curves</button>
@@ -325,6 +622,8 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
         <button class="segbtn" type="button" aria-pressed="false" data-m="profileTravel">Force-wall onset</button>
         <button class="segbtn" type="button" aria-pressed="false" data-m="indexScatter">Weight vs tactility</button>
       </div>
+      <div class="controlrow">
+      <span id="selectedCount" role="status"></span>
       <div class="compareActions" id="compareActions" role="group" aria-label="Comparison selection">
         <button class="xbtn" id="btnCompareClear" type="button">Clear selection</button>
         <button class="xbtn" id="btnCompareAll" type="button">Load all domes</button>
@@ -345,24 +644,45 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
           <div class="displaynote">Simplified is the default. Detailed restores every measured descriptor. The test name, indices, axes and force curve remain visible.</div>
         </div>
       </details>
-      <button class="xbtn" id="btnExport" type="button">Export PNG</button>
+      </div>
     </div>
+    <div id="problems" role="status" hidden></div>
     <div class="chartcard">
       <div class="chartwrap">
-        <canvas id="chart" aria-label="Force versus press displacement chart"></canvas>
+        <canvas id="chart" role="img" aria-label="Force versus press displacement chart" aria-describedby="chartSummary"></canvas>
+        <div id="firstCurve" hidden><strong id="startTitle">Choose a test</strong><p>Compare up to ten press curves, or start with a reference.</p><button type="button" id="startSample" class="xbtn primary">Try Topre R1 45g</button></div>
+        <div class="sr-only" id="chartSummary"></div>
         <div class="tooltip" id="tooltip" aria-hidden="true"></div>
         <div id="descTip" aria-hidden="true"></div>
       </div>
     </div>
+<section id="readings" aria-label="Chart readings">
+  <div id="guide"></div>
+  <div id="keyList" role="group" aria-label="Identify a series"></div>
+  <div id="cursorLine" hidden><button class="xbtn" id="dismiss">Dismiss reading</button></div>
+  <details id="inspect">
+    <summary id="inspectTitle">Inspect exact readings</summary>
+    <div id="pointTools"><label for="point">Press displacement <output id="position" for="point"></output></label>
+      <input type="range" min="0" max="4.5" step="0.005" value="1.5" id="point" aria-describedby="pointHelp">
+      <label>Exact position (mm) <input type="number" inputmode="decimal" min="0" max="4.5" step="0.005" value="1.500" id="lookup"></label>
+      <p id="pointHelp">Tap the plot or move the slider with the arrow keys. Values follow the nearest recorded sample. A dash means no sample at that position.</p></div>
+    <div id="pointTable"></div>
+  </details>
+</section>
+<div id="sourceNote"></div>
+<p id="exportInfo"></p>
+
     <div class="statsout" id="statsOut" style="display:none" aria-label="Details"></div>
-    <div class="hint hint-bottom" id="hoverhint">hover for exact readings</div>
+    <div id="assemblyCaution" class="assembly-caution" hidden></div>
+    <div hidden id="hoverhint"></div>
 
     <div id="testsView" style="display:none"></div>
     <div class="readout" style="display:none">
-      <h2>Bench Readout — averaged across runs</h2>
+      <h2>Bench readout</h2>
       <div id="readout"></div>
     </div>
 
+    <details class="reference"><summary>Method and evidence</summary>
     <section class="identity" aria-labelledby="identityHeading">
       <h2 id="identityHeading">Evidence identity</h2>
       <dl class="identity-grid" id="identityGrid"></dl>
@@ -375,20 +695,208 @@ body.comparison-chart .chartwrap{aspect-ratio:auto;height:640px;min-height:640px
 
     <div class="method">
       <h2>Method</h2>
-      <p>Press and return strokes are recorded at 0.005&nbsp;mm displacement steps on a calibrated bench. <b>intake-qc-v1.4</b> is the retention authority for this build, including integrity, target-speed-cohort, and replicate-agreement gates. Its retained-cohort RAMP repeatability check is advisory only: “ACCEPT + RAMP REVIEW” never changes retention or metric values. Scalar landmarks/markers are arithmetic means of per-run detections calculated at full precision. Averaged visualization traces are built separately and are not re-analyzed to create those scalar landmarks/markers; a marker therefore need not lie on a feature of the averaged trace. Rounding is presentation only.</p>
+      <p>The bench records the press and return in commanded 0.005&nbsp;mm steps. The graph shows the press. Applied weights were used to check force near collapse; stage displacement was not independently verified. The step size is not a statement of accuracy.</p>
+      <p><b>intake-qc-v1.4</b> checks integrity, test speed and agreement between repeats. “ACCEPT + RAMP REVIEW” is advisory only and never changes retention or metric values. Each scalar landmark is the arithmetic mean of full-precision per-run detections. Its marker need not coincide with a feature on the separately averaged visualization trace. Rounding is for display only.</p>
       <p><b>Weight-family descriptors.</b> <b>Collapse force</b> is the detected mechanical collapse peak. <b>Ramp</b> is the pre-collapse buildup over the baseline-relative 10–90% rise (seating transient excluded). <b>Pre-collapse work</b> is the one-way mechanical work integral from the start of the press to Collapse. <b>Tactility-family descriptors.</b> <b>Drop</b> = Collapse − Valley in gf. <b>Steepest drop</b> is the fastest force loss over any 0.10&nbsp;mm window between Collapse and Valley. <b>Drop rate</b> divides Drop by the collapse-to-valley distance. <b>Snap&nbsp;%</b> = Drop / Collapse × 100. <b>Detected force-wall onset</b> is the first point past the valley where force rises by more than 1% of its current value per 0.005&nbsp;mm step, sustained for three consecutive steps. Work converts to SI as 1&nbsp;gf·mm = 9.80665&nbsp;µJ. Collapse force, Ramp, Pre-collapse work, Drop, Steepest drop, Drop rate and Snap % are mechanical descriptors of the measured curve. Their pilot associations do not establish independent causal contributions.</p>
       <p><b>Assembly scope.</b> Detected force-wall onset is an operational proxy from the complete measured test assembly. It is not nominal dome height, physical switch travel, actuation travel, or a universal contact position. In the comparison tab, earlier onset means the rig reached the force wall with less measured displacement. All dome baselines use 0.00&nbsp;mm added precompression, so this effect is present in the measured assembly without intentionally precompressing the dome; it is not by itself verification of an advertised travel claim. Group summaries describe only the tested specimens and are not manufacturer specifications. The fixed Topre production reference is the equal-weighted mean of nine released HHKB Pro2 and Realforce R1, R2, RGB, and GX1 dome datasets. <b>Recorded turnaround range (test limit)</b> is the minimum–maximum of the maximum press displacement captured across retained runs (one exact value when identical). It describes acquisition extent only and is never physical travel. If no force-wall meets the method, the force-wall field remains “Not detected”; a turnaround is never substituted.</p>
       <p><b>Pilot-derived indices.</b> <b>Weight Index</b> is this dome’s weight percentile compared with the other domes tested. <b>Tactility Index</b> is this dome’s tactility percentile compared with the other domes tested. Each index uses one full-precision input—Collapse force for Weight Index and force Drop for Tactility Index; correlation coefficients and supporting descriptors are not calculation weights. The 25-dome pilot identified those inputs as the strongest matches to perceived weight and collapse sharpness; the indices are not predicted 1–10 ratings. Part-assembly records are shown as Not calibrated. A low tactility index does not mean linear/off. Force-wall onset is separate and never enters either index. <a href="documentation/subjective-pilot/index.html">Full pilot method and data</a>. <a href="https://doi.org/10.5281/zenodo.22295223" target="_blank" rel="noopener">Beyond Snap Ratio, Preprint 2.1</a>.</p>
       <p><b>Documentation:</b> public method, interpretation, provenance, limitations, and update procedures are included with this release in the <a href="documentation/index.html">Force Curve Bench documentation</a>.</p>
     </div>
 
-    <footer class="foot"><span>Force Curve Bench</span>
-      <a href="https://github.com/BuddyOG/topre-force-curves" target="_blank" rel="noopener">github repo</a>
-      <a class="src" id="datasetLink" href="#" target="_blank" rel="noopener">pinned repository evidence</a>
+    </details>
+    <footer class="foot">
+      <a href="https://github.com/BuddyOG/topre-force-curves" target="_blank" rel="noopener">GitHub repository</a>
+      <a class="src" id="datasetLink" href="#" target="_blank" rel="noopener">Pinned evidence</a>
       <span class="src" id="footerBuild"></span>
-      <button class="xbtn" id="themeToggle" type="button">☀ Light mode</button>
       <a href="documentation/index.html#rights-and-reuse">documentation &amp; terms</a>
       <span style="margin-left:auto">© 2026 Brian “BuddyOG” Gebo — Unreal Keyboards. All rights reserved.</span></footer>
+    <details class="licence"><summary>Font licences</summary><pre>Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details>
   </main>
 </div>
 
@@ -402,97 +910,400 @@ const REPO = "BuddyOG/topre-force-curves";
 const RAW = (p)=>`https://raw.githubusercontent.com/${REPO}/${VIEWER_BUILD.repo_commit}/${p.split("/").map(encodeURIComponent).join("/")}`;
 const SMOOTH_K   = 7;        // moving-average window for analysis
 const VALLEY_WIN = 1.6;      // mm search window after peak
-const PALETTES = {
-  light:["#7048B6","#C2452D","#1B7F72","#B07C10","#2F5FA8","#A83A6E","#4A7A22","#5A6472","#8A5A2B","#356E86"],
-  dark: ["#FF8AD8","#5CC9E8","#A97DFF","#E8B23A","#35C9A8","#FF7A5C","#8FD05C","#9AA6B5","#D89A5B","#6FA8FF"]
-};
-/* Semantic chart colors. A single measured force curve is always the unique,
-   neutral, highest-contrast stroke; family colors explain which measurements
-   feed each index without implying good/bad. The inactive neutral preserves
-   accessible contrast when another family is foregrounded. */
-const FEAT = {
-  dark: {curve:"#F2F4F8",inactive:"#8D8D8D",weight:"#FF7EB6",tactility:"#33B1FF",
-         collapse:"#FF7EB6",pcw:"#FF7EB6",ramp:"#FF7EB6",bottom:"#33B1FF",snap:"#33B1FF",
-         dropRate:"#33B1FF",steep:"#33B1FF",travel:"#BE95FF"},
-  light:{curve:"#17211F",inactive:"#5F6B65",weight:"#8A285D",tactility:"#006876",
-         collapse:"#8A285D",pcw:"#8A285D",ramp:"#8A285D",bottom:"#006876",snap:"#006876",
-         dropRate:"#006876",steep:"#006876",travel:"#5B3A94"}
-};
-const CURVE_STROKE_WIDTH=3.5;
+const PALETTES={light:Array(10).fill("#242525"),dark:Array(10).fill("#f7f6f2")};
+const FEAT={},CANVAS_THEME={};
+for(const [name,paper,panel,ink,accent,major] of [["dark","#303131","#262727","#f7f6f2","#ffab81","#454644"],["light","#f3f2ef","#fff","#242525","#ad3b12","#e4e3df"]]){
+  FEAT[name]={curve:ink,inactive:ink,weight:accent,tactility:accent,collapse:accent,pcw:accent,ramp:accent,
+              bottom:accent,snap:accent,dropRate:accent,steep:accent,travel:accent};
+  CANVAS_THEME[name]={gridMinor:paper,gridMajor:major,label:ink,ink,panelFill:panel,panelLine:ink,markerFill:panel,exportBg:panel,err:ink};
+}
+
+const CURVE_STROKE_WIDTH=3;
 const METRIC_STROKE_WIDTH=1.5;
 const METRIC_FOCUS_BUMP=0.7;
 const CONSTRUCTION_DASH=Object.freeze([5,4]);
-const CANVAS_THEME = {
-  light:{gridMinor:"#EDF1EF",gridMajor:"#DCE3E0",label:"#68766F",ink:"#1C2422",panelFill:"rgba(255,255,255,.9)",panelLine:"#D9E0DD",markerFill:"#FFFFFF",exportBg:"#FFFFFF",err:"#A8402C"},
-  dark: {gridMinor:"#1E2226",gridMajor:"#2A2F35",label:"#9AA3AD",ink:"#ECEDEF",panelFill:"rgba(22,24,27,.92)",panelLine:"#2A2F35",markerFill:"#16181B",exportBg:"#111316",err:"#FF8A70"}
-};
 let theme = "dark";
-const FONT_S="'Inter',system-ui,sans-serif";
-/* fc-3.4 second GUI update: a dome named for a color renders in that color.
-   Deskeys variant ladder: V1 pastel -> V2 -> V3 -> T1 fully saturated.
-   Unmapped sets (Topre R/GX/RGB, HHKB, parts) keep the assigned palette. */
-function hexToHsl(hex){
-  const v=hex.replace("#",""), r=parseInt(v.slice(0,2),16)/255, g=parseInt(v.slice(2,4),16)/255, b=parseInt(v.slice(4,6),16)/255;
-  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;
-  if(mx!==mn){const d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);
-    h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h/=6;}
-  return {h,s,l};
+/* W handoff 01. Do not infer a trusted host from an arbitrary referrer. */
+const bridge=(()=>{
+  const modes=["curves","profileWeight","profileTactility","profileTravel","indexScatter"];
+  const isReview=u=>u.protocol==="http:"&&u.hostname==="127.0.0.1"&&["8796","8797"].includes(u.port);
+  const validToken=t=>typeof t==="string"&&/^(?:grp::)?[\w .()+-]{1,100}(?:@bt_\d{4})?$/.test(t);
+  const validList=arr=>Array.isArray(arr)&&arr.length<=100&&arr.every(validToken);
+  function exactly(msg,fields){
+    return msg&&typeof msg==="object"&&!Array.isArray(msg)&&Object.keys(msg).length===fields.length&&fields.every(k=>Object.hasOwn(msg,k));
+  }
+  function validState(m){
+    return exactly(m,["type","version","kind","mode","sel","cleared"])&&m.type==="ukdl-state"&&m.version===1&&
+      ["domes","parts"].includes(m.kind)&&modes.includes(m.mode)&&typeof m.cleared==="boolean"&&validList(m.sel)&&
+      !(m.cleared&&m.sel.length)&&!m.sel.includes("none")&&
+      (!m.sel.some(t=>/^all-(parts|domes)$/i.test(t))||(m.sel.length===1&&m.sel[0]==="all-"+m.kind));
+  }
+  function fromQuery(q){
+    const params=new URLSearchParams(q), mode=params.get("mode");
+    const toks=params.getAll("sel").flatMap(s=>s.split(",")).map(t=>t.trim()).filter(Boolean);
+    const arr=toks.filter(validToken).slice(0,100);
+    return {kind:params.get("kind")==="parts"?"parts":"domes",mode:modes.includes(mode)?mode:"curves",
+      sel:toks.length&&!arr.length?["none"]:arr,cleared:false};
+  }
+  function make(base,m){
+    const url=new URL(base,location.href);
+    url.hash="";url.search="";
+    if(m.cleared||m.sel.length)url.searchParams.set("sel",m.cleared?"none":m.sel.join(","));
+    if(m.mode!=="curves")url.searchParams.set("mode",m.mode);
+    if(m.kind==="parts")url.searchParams.set("kind","parts");
+    return url;
+  }
+  function trustedParent(){
+    if(self===top)return "";
+    try{
+      const u=new URL(document.referrer);
+      if(isReview(location)&&isReview(u)&&u.port==="8796")return u.origin;
+      if(location.origin==="https://buddyog.github.io"&&u.origin==="https://unrealkeyboards.com")return u.origin;
+    }catch{}
+    return "";
+  }
+  return {make,fromQuery,validState,exactly,trustedParent,isReview};
+})();
+
+/* Bench presentation; no inference from a displayed/rounded measurement. */
+const proof={offline:location.protocol==="file:",ready:false,cleared:false,missing:[],last:"",pin:null,parent:bridge.trustedParent(),height:0};
+const byId=id=>document.getElementById(id);
+const hostReturn=self===top?document.createElement("a"):null;
+if(hostReturn){
+  const mark=document.querySelector(".mast .mark");
+  hostReturn.className="host-return";
+  hostReturn.title="Return to Unreal Keyboards";
+  hostReturn.setAttribute("aria-label","Return to the Force Curve Library at Unreal Keyboards");
+  hostReturn.href="https://unrealkeyboards.com/pages/topre-force-curve-library";
+  mark.replaceWith(hostReturn);hostReturn.append(mark);
 }
-function hslToHex(h,s,l){
-  const f=(p,q,t)=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};
-  let r,g,b;
-  if(s===0){r=g=b=l;}else{const q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;r=f(p,q,h+1/3);g=f(p,q,h);b=f(p,q,h-1/3);}
-  const hx=x=>Math.round(x*255).toString(16).padStart(2,"0");
-  return "#"+hx(r)+hx(g)+hx(b);
+const say=(id,msg)=>{if(byId(id).textContent!==msg)byId(id).textContent=msg;};
+const strokes=Array.from({length:10},(_,i)=>i<5?[]:[9,5]);
+const shapes=["circle","square","diamond","triangle","cross"];
+const marks=["○","□","◇","△","+"];
+function onTop(rows){return rows.slice().sort((a,b)=>Number(a.key===hoverKey)-Number(b.key===hoverKey));}
+function badgeMarkup(i){
+  return '<span class="badge" aria-hidden="true">'+marks[i%5]+' '+(i+1)+'</span><span class="sr-only">Trace '+(i+1)+', '+shapes[i%5]+(i<5?', solid':', dashed')+'</span>';
 }
-function shade(hex,dl,ds){const c=hexToHsl(hex);return hslToHex(c.h,Math.max(0,Math.min(1,c.s+ds)),Math.max(0,Math.min(1,c.l+dl)));}
-const SEM_BASE={blue:"#4C8DFF",cyan:"#38C7DE",tiffany:"#20C4B7",purple:"#9A6BFF",pink:"#F06EAE",red:"#E5484D",
-  orange:"#F5883B",darkorange:"#D8681E",yellow:"#EAC54F",paleyellow:"#EFE1A0",yelloworange:"#E8A33D",
-  green:"#4CBB68",brown:"#9A6B45",coffee:"#7A5238",darkside:"#4A505A",grey:"#A8ADB5",midgray:"#8A9099",
-  medgray:"#9AA1A9",white:"#F4F5F7",vvlgray:"#E6E8EC",tan:"#E3CDA4",darkbrown:"#6B4A2E"};
-const SEM_RULES=[
-  [/astro.*big.?d/,"blue"],[/astro.*fiesta/,"cyan"],[/astro.*lean/,"purple"],[/astro.*pepper/,"red"],
-  [/astro.*shiner/,"yellow"],[/astro.*weird/,"green"],[/astro.*whatadome/,"orange"],[/astro.*texas.?tea/,"darkbrown"],
-  [/dynacaps.*light/,"white"],[/dynacaps.*medium/,"red"],[/dynacaps.*heavy/,"medgray"],
-  [/klc.*densus.*35/,"paleyellow"],[/klc.*densus.*45/,"yellow"],[/klc.*densus.*55/,"yelloworange"],
-  [/niz.*black/,"midgray"],
-  [/bke.*ultra.?light/,"purple"],[/bke.*extreme/,"white"],[/bke.*heavy/,"medgray"],[/bke.*light/,"vvlgray"],
-  [/deskeys.*carrot.*35/,"paleyellow"],[/deskeys.*carrot.*49/,"yelloworange"],[/deskeys.*carrot.*60/,"darkorange"],
-  [/sony.*gray/,"grey"],[/sony.*brown/,"brown"],
-  [/cheese/,"tan"],[/darkside/,"darkside"],[/coffee/,"coffee"],[/tiffany/,"tiffany"],
-  [/purple/,"purple"],[/pink/,"pink"],[/blue/,"blue"],[/green/,"green"],[/brown/,"brown"],
-  [/grey|gray/,"grey"],[/orange/,"orange"],[/yellow/,"yellow"],[/black/,"midgray"],[/white/,"white"],[/red\b/,"red"]
-];
-function semanticColor(rawName,th){
-  const n=fmtName(rawName).toLowerCase();
-  let hex=null;
-  for(const [rx,key] of SEM_RULES){ if(rx.test(n)){hex=SEM_BASE[key];break;} }
-  if(!hex)return null;
-  if(/\bv1\b/.test(n))hex=shade(hex,+0.20,-0.30);
-  else if(/\bv2\b/.test(n))hex=shade(hex,+0.10,-0.15);
-  else if(/\bv3\b/.test(n))hex=shade(hex,+0.04,-0.06);
-  const c=hexToHsl(hex);
-  if(th==="light"&&c.l>0.80)hex=hslToHex(c.h,Math.max(c.s,0.06),0.66);   /* white curves must survive a white page */
-  if(th==="dark"&&c.l<0.30)hex=hslToHex(c.h,c.s,0.42);                    /* near-blacks must survive a dark page */
-  return hex;
+function stateOfBench(){
+  const active=selected.length?kindOf(selected[0],sets.get(selected[0]).record_id):benchKind;
+  const kind=active==="part_assembly"?"parts":"domes",keys=allKeysForKind(active);
+  const tokens=selected.map(key=>{
+    const id=sets.get(key).record_id;
+    return id&&id!==defaultRecordId(key)?key+"@"+id:key;
+  });
+  const all=keys.length&&keys.length===tokens.length&&tokens.every((v,i)=>v===keys[i]);
+  return {type:"ukdl-state",version:1,kind,mode:chartMode,sel:all?["all-"+kind]:tokens,cleared:!tokens.length&&proof.cleared};
 }
-function siblingSemanticColor(hex,s){
-  /* Physical siblings keep one hue family but must remain distinguishable when
-     compared together. The stable source-set suffix, never selection order,
-     controls a small lightness offset. Synthetic parents keep the family base. */
-  const m=String(s&&s.key||"").match(/_(\d{2,})$/);
-  if(!m)return hex;
-  const ordinal=Number(m[1]);
-  const dl=ordinal===1?0.07:ordinal===2?0:ordinal===3?-0.07:0;
-  return dl?shade(hex,dl,0):hex;
+function sendToHost(payload){if(proof.parent)parent.postMessage(payload,proof.parent);}
+function publishState(force=false){
+  const state=stateOfBench(),key=JSON.stringify(state);
+  if(!force&&key===proof.last)return;
+  proof.last=key;
+  const clean=bridge.make(location.href,state);
+  if(hostReturn)hostReturn.href=bridge.make(hostReturn.href,state).href;
+  byId("share").value=clean.href;
+  byId("manual").hidden=true;say("copyStatus","");
+  if(selected.length)notice("");
+  const here=new URL(clean);
+  here.hash=location.hash;
+  try{if(here.href!==location.href)history.replaceState(null,"",here);}catch{}
+  sendToHost(state);
 }
-function getColor(s){return getColorT(s,theme);}
-function getColorT(s,th){
-  const sem=semanticColor(selectedName(s)||s.name||s.key,th);
-  if(sem)return siblingSemanticColor(sem,s);
-  return PALETTES[th][(s.ci==null?0:s.ci) % PALETTES[th].length];
+function measure(){
+  if(!proof.parent)return;
+  const h=Math.max(401,Math.ceil(document.body.getBoundingClientRect().height)+2);
+  if(h===proof.height||!Number.isFinite(h)||h>32000)return;
+  proof.height=h;sendToHost({type:"ukdl-height",h});
+}
+function notice(msg){say("choiceStatus",msg);}
+function unresolved(token){proof.missing.push(token.slice(0,100));}
+function plotKey(g,T,s,x,y,th){
+  const num=selected.indexOf(s.key)+1;if(num<=0||selected.length<2)return;
+  g.save();g.setLineDash([]);g.globalAlpha=1;
+  g.lineWidth=2;g.strokeStyle=getColorT(s,th);g.fillStyle=T.markerFill;
+  g.beginPath();g.translate(x,y);
+  const shape=shapes[(num-1)%5];
+  if(shape==="circle")g.arc(0,0,10,0,Math.PI*2);
+  else if(shape==="square")g.rect(-10,-10,20,20);
+  else{
+    const path=shape==="diamond"?[[0,-14],[14,0],[0,14],[-14,0]]:
+      shape==="triangle"?[[0,-15],[13,10],[-13,10]]:
+      [[-7,-13],[7,-13],[7,-6],[13,-6],[13,6],[7,6],[7,13],[-7,13],[-7,6],[-13,6],[-13,-6],[-7,-6]];
+    path.forEach(([u,v],i)=>i?g.lineTo(u,v):g.moveTo(u,v));g.closePath();
+  }
+  g.fill();g.stroke();
+  g.font="700 12px "+FONT_S;g.fillStyle=T.ink;g.textAlign="center";g.textBaseline="middle";g.fillText(String(num),0,shape==="triangle"?2:.5,12);
+  g.restore();
+}
+function keyedPoints(g,T,points,th,left,right,top,bottom){
+  if(selected.length<2||selected.length>10)return;
+  const used=[];
+  for(const s of displayList()){
+    const hits=points.filter(p=>p.key===s.key);
+    if(!hits.length)continue;
+    const index=selected.indexOf(s.key)%hits.length;
+    const candidates=hits.slice(index).concat(hits.slice(0,index));
+    let best=null;
+    for(const p of candidates){
+      for(const d of [0,26,38,54,74,98])for(let a=0;a<8;a++){
+        const x=p.x+Math.cos(a*Math.PI/4)*d,y=p.y+Math.sin(a*Math.PI/4)*d;
+        if(x<left-10||x>right+10||y<top-10||y>bottom+10)continue;
+        if(used.some(t=>Math.abs(t.x-x)<23&&Math.abs(t.y-y)<23))continue;
+        if(d&&points.some(t=>Math.hypot(t.x-x,t.y-y)<17))continue;
+        if(!best||best.d>d)best={x,y,p,d};
+      }
+      if(best?.d===0)break;
+    }
+    if(!best)continue;
+    const {x,y,p,d}=best;
+    used.push(best);
+    if(d){
+      g.save();g.strokeStyle=getColorT(s,th);g.lineWidth=1;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(x,y);g.stroke();g.restore();
+    }
+    plotKey(g,T,s,x,y,th);
+  }
+}
+function drawKeys(g,T,X,Y,top,bottom,th){
+  const rows=displayList(), span=X(3.24)-X(.22);
+  rows.forEach((s,i)=>{
+    if(!s.data?.avgPress)return;
+    const p=sampleAt(s.data.avgPress,.22+3.02*i/(rows.length-1));
+    if(!p)return;
+    const x=X(p.x),y=Y(p.F),r=span/(rows.length-1)<23?.78:1;
+    if(y<top||y>bottom)return;
+    g.save();g.translate(x,y);g.scale(r,r);plotKey(g,T,s,0,0,th);g.restore();
+  });
+}
+function seriesName(s){return (selected.length>1?(selected.indexOf(s.key)+1)+". ":"")+selectedName(s);}
+function decorateTable(el,title){
+  const wrap=el.querySelector(".tblwrap");if(!wrap)return;
+  wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",title+" · scroll for all columns");
+  const table=wrap.querySelector("table");table.setAttribute("aria-label",title);
+  table.querySelectorAll("thead th").forEach(th=>th.scope="col");
+  table.querySelector("thead th:last-child").textContent="Selection";
+  for(const row of table.tBodies[0].rows){
+    const first=row.cells[0],th=document.createElement("th"),action=row.querySelector(".addbtn");
+    const s=sets.get(row.dataset.key||action?.dataset.set);
+    th.scope="row";th.className="rowhead";th.append(...first.childNodes);first.replaceWith(th);
+    if(s&&row.dataset.key){
+      const i=selected.indexOf(s.key);
+      th.querySelector("span")?.remove();
+      th.insertAdjacentHTML("afterbegin",selected.length<=10?badgeMarkup(i)+" ":(i+1)+". ");
+      row.addEventListener("click",e=>{if(!e.target.closest("button"))setHoverKey(s.key);});
+    }
+    if(action){
+      const id=action.dataset.record||s?.record_id;
+      if(id)th.title=id;
+      if(action.dataset.set)action.setAttribute("aria-label",action.textContent+" "+th.textContent+" "+(id||""));
+      action.addEventListener("focus",()=>{if(row.dataset.key)setHoverKey(row.dataset.key);});
+      action.addEventListener("blur",()=>setHoverKey(null));
+    }
+  }
+  el.querySelectorAll(".kindbtn").forEach(b=>b.setAttribute("aria-pressed",String(b.classList.contains("on"))));
+  if(!table.tBodies[0].rows.length){
+    const msg=document.createElement("p");msg.className="empty";
+    msg.textContent="No matches. Clear filters or widen the range.";wrap.before(msg);
+  }
+}
+function noResults(kind){
+  const panel=byId("sbFilters");if(!panel)return;
+  const state=FILTER_STATES[kind];
+  let info=panel.querySelector(".resultActions");
+  if(!info){info=document.createElement("div");info.className="resultActions";info.setAttribute("role","status");panel.append(info);}
+  info.replaceChildren();
+  if(!filtersActive(state))return;
+  if(!VTESTS.some(t=>t.k===kind&&recordPassFilters(t,state)))info.append("No matches. ");
+  const button=document.createElement("button");button.className="removeFilter";button.type="button";
+  button.textContent=(state.q||"Value filters")+" ×";
+  button.setAttribute("aria-label","Clear active filters");
+  button.onclick=()=>{panel.querySelector("[data-reset]").click();panel.querySelector("[data-filters-toggle]").focus();};
+  info.append(button);
+}
+function describe(s){
+  const id=s.record_id;
+  return s.isParent?"Family average · "+s.group.length+" tests · no scalar record":(id||"No record")+(s.btn?.classList.contains("sub")?" · physical member":"");
+}
+function readings(){
+  const curve=chartMode==="curves",v=Number(byId("point").value);
+  byId("pointTools").hidden=!curve;say("position",v.toFixed(3)+" mm");
+  byId("point").setAttribute("aria-valuetext",v.toFixed(3)+" millimetres");
+  if(!byId("inspect").open)return;
+  let body="";
+  function row(title,id,msg){
+    body+='<tr><th scope="row">'+esc(title)+'<small>'+esc(id)+'</small></th><td>'+esc(msg)+'</td></tr>';
+  }
+  if(isTravelProfileMode()){
+    const ref=travelReferenceStats();if(isNum(ref.mean))row("Topre reference","Production baselines",displayFixed(ref.mean,2)+" mm · mean");
+    for(const point of TRAVEL_PTS)if(point.kind!=="test")row(point.name||point.group,"Test group",point.tip||"Not available");
+  }
+  for(const s of displayList()){
+    let msg=s.data?.error||"";
+    const st=s.data?.stats;
+    if(!msg&&curve){
+      const ap=s.data?.avgPress;
+      const p=ap&&v>=ap.x[0]&&v<=ap.x[ap.x.length-1]+1e-8?sampleAt(ap,v):null;
+      msg=p?p.F.toFixed(2)+" gf at "+p.x.toFixed(3)+" mm":"— No sample";
+      if(st&&isNum(st.xpeak))msg+=" · Collapse at "+st.xpeak.toFixed(3)+" mm";
+      if(st&&isNum(st.xval))msg+=" · Valley at "+st.xval.toFixed(3)+" mm";
+    }
+    if(!msg){
+      const pts=isTravelProfileMode()?TRAVEL_PTS:isIndexScatterMode()?SCATTER_PTS:PROFILE_PTS;
+      msg=pts.filter(pt=>pt.key===s.key).map(pt=>pt.tip).join(" · ")||
+        (s.isParent?"Family average · no scalar record":benchKind==="part_assembly"&&!isTravelProfileMode()?"Not calibrated":"Not available");
+    }
+    row(seriesName(s),describe(s),msg);
+  }
+  byId("pointTable").innerHTML='<table aria-label="Chart readings"><thead><tr><th scope="col">Test or group</th><th scope="col">Reading</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+function renderKeys(rows){
+  const target=byId("keyList");target.replaceChildren();
+  if(rows.length<2||rows.length>10)return;
+  rows.forEach((s,i)=>{
+    const b=document.createElement("button");b.type="button";
+    b.setAttribute("aria-pressed",String(proof.pin===s.key));
+    b.innerHTML=badgeMarkup(i)+'<span>'+esc(selectedName(s))+'</span>';
+    b.style.setProperty("--trace",getColor(s));b.title=describe(s);
+    const line=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    line.setAttribute("aria-hidden","true");line.setAttribute("width","40");line.setAttribute("height","8");
+    line.innerHTML='<path d="M0 4 H40" stroke="currentColor" stroke-width="2.5" stroke-dasharray="'+(strokes[i].join(" ")||"none")+'"/>';
+    if(chartMode==="curves"||isProfileMode())b.append(line);
+    b.onpointerenter=()=>setHoverKey(s.key);b.onfocus=()=>setHoverKey(s.key);
+    b.onpointerleave=b.onblur=()=>setHoverKey(null);
+    b.onclick=()=>{
+      proof.pin=proof.pin===s.key?null:s.key;setHoverKey(proof.pin);
+      Array.from(target.children).forEach((el,j)=>el.setAttribute("aria-pressed",String(proof.pin===rows[j].key)));
+    };
+    target.append(b);
+  });
+}
+function updateProof(){
+  const rows=displayList(),curve=chartMode==="curves",n=rows.length;
+  document.querySelectorAll(".item .badge,.item .traceId").forEach(b=>b.remove());
+  if(n>1&&n<=10)rows.forEach((s,i)=>{
+    if(s.btn?.isConnected){const tag=document.createElement("span");tag.className="traceId";tag.innerHTML=badgeMarkup(i);s.btn.append(tag);}
+  });
+  if(n)proof.cleared=false;
+  if(!selected.includes(proof.pin)||n>10||n<2){if(proof.pin)hoverKey=null;proof.pin=null;}
+  const state=stateOfBench();
+  const all=state.sel.length===1&&/^all-/.test(state.sel[0]);
+  const count=all?"All "+n+" "+state.kind:n?(n+" selected"+(curve?" · 10 max":"")):proof.cleared?"Selection cleared":"No selection";
+  say("selectedCount",count);
+  byId("btnCompareClear").disabled=!n;
+  byId("btnCompareAll").hidden=curve;
+  byId("graphDisplayMenu").hidden=!curve;
+  byId("btnCompareAll").title="Load the full group, including tests outside the filters.";
+  byId("btnCompareClear").title="Keep this mode and remove every selection.";
+  byId("btnExport").title=n?"Export selected chart on white with dataset and export time":"Select a test to enable PNG export";
+  byId("sourceNote").hidden=!n;
+  say("exportInfo",n?"PNG includes the current chart, dataset and export time.":"Select a test to enable PNG export.");
+  const failed=rows.filter(s=>s.data?.error||s.data?.reason),bad=byId("problems");
+  bad.hidden=!failed.length;bad.replaceChildren();
+  for(const s of failed){
+    const p=document.createElement("p");p.append(selectedName(s)+": "+(s.data.error||s.data.reason+" · using embedded trace")+". ");
+    const retry=document.createElement("button");retry.className="xbtn";retry.textContent="Retry";
+    retry.onclick=()=>{s.data=null;if(s.isParent)for(const k of s.group)if(sets.get(k).data?.error)sets.get(k).data=null;fetchSet(s);};p.append(retry);bad.append(p);
+  }
+  const chartHelp={curves:"Press displacement (mm) against force (gf).",profileWeight:"Weight profile · percentiles for collapse force, ramp and pre-collapse work.",profileTactility:"Tactility profile · percentiles for drop, snap, steepest drop and drop rate.",indexScatter:"Weight Index on the horizontal axis, Tactility Index on the vertical axis. Both run from 0 to 100.",profileTravel:"Detected force-wall onset (mm) by group and test. This is an assembly measurement, not physical travel."};
+  const help=chartHelp[chartMode]+(benchKind==="part_assembly"?" Parts indices are not calibrated.":"");
+  const info=byId("guide");info.replaceChildren();
+  byId("firstCurve").hidden=!!selected.length||!curve;
+  if(n){
+    const guide=!curve?help:rows[0].isParent&&n===1?describe(rows[0]):"Tap the plot or use the exact readings below.";
+    info.textContent=guide+(n>1&&n<=10?" Select a number to highlight a series.":"");
+  }else if(curve){
+    const key=benchKind==="part_assembly"?"Topre_Slider_Black":"Topre_R1_45g";
+    say("startTitle",proof.cleared?"Selection cleared":"Choose a test");
+    say("startSample","Try "+sets.get(key).name);
+    byId("startSample").onclick=async()=>{await toggleSet(key);revealSelectedGroups();canvas.focus({preventScroll:true});};
+    info.textContent="Select up to ten tests to compare their press curves.";
+  }else{
+    info.append(proof.cleared?"Selection cleared. ":"Choose a test or ");
+    const example=document.createElement("button"),key=benchKind==="part_assembly"?"Topre_Slider_Black":"Topre_R1_45g";
+    example.className="textbtn";example.textContent="try "+sets.get(key).name;example.onclick=async()=>{await toggleSet(key);revealSelectedGroups();canvas.focus({preventScroll:true});};info.append(example);
+  }
+  byId("inspect").hidden=!n;
+  say("inspectTitle",curve?"Inspect exact readings":"Inspect chart values");
+  renderKeys(rows);readings();publishState();
+  const names=rows.map(s=>seriesName(s)+" · "+describe(s)).join("; ");
+  byId("chartSummary").textContent=help+" "+byId("chartSummary").textContent+" "+names+" Use Inspect below for a table of readings.";
+  byId("cursorLine").hidden=true;
+  canvas.tabIndex=n?0:-1;
+}
+function exportNotice(){
+  say("exportStatus","PNG prepared · Unreal Keyboards. If the download is blocked, ");
+  const a=document.createElement("a");a.href=byId("share").value;a.target="_blank";a.rel="noopener";a.textContent="open separately";byId("exportStatus").append(a);
+}
+function dismissPoint(){
+  proof.pin=null;clearHover();byId("cursorLine").hidden=true;
+  byId("keyList").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  canvas.focus({preventScroll:true});
+}
+function startProof(){
+  if(self!==top)document.querySelector(".title h1").textContent="Force Curve Bench";
+  byId("subTests").addEventListener("click",()=>{
+    if(testsKind!==benchKind){testsKind=benchKind;renderFilters();renderTests();}
+  });
+  proof.ready=true;
+  if(proof.missing.length){
+    const warn=byId("restore");warn.hidden=false;
+    warn.textContent="Could not restore: "+proof.missing.join(", ")+". Valid selections kept. ";
+    const reset=document.createElement("button");reset.className="xbtn";reset.textContent="Dismiss warning";reset.onclick=()=>{warn.hidden=true;byId("subComp").focus();};warn.append(reset);
+    const clear=document.createElement("button");clear.className="xbtn";clear.textContent="Reset comparison";clear.onclick=()=>{warn.hidden=true;clearSelectionAll();byId("subComp").focus();};warn.append(clear);
+    if(!selected.length)proof.cleared=true;
+  }
+  if(proof.parent){
+    window.addEventListener("message",ev=>{
+      if(ev.origin!==proof.parent||ev.source!==parent)return;
+      const d=ev.data;
+      if(bridge.exactly(d,["type","version"])&&d.type==="ukdl-request"&&d.version===1){
+        publishState(true);proof.height=0;measure();
+      }
+    });
+    new ResizeObserver(()=>requestAnimationFrame(measure)).observe(document.body);
+  }
+  byId("lookup").max=byId("point").max=XMAX;
+  byId("point").oninput=()=>{hoverX=Number(byId("point").value);byId("lookup").value=hoverX.toFixed(3);readings();schedulePaint();};
+  byId("lookup").onchange=()=>{
+    const control=byId("lookup");if(!control.value||!control.checkValidity()){control.reportValidity();return;}
+    byId("point").value=control.value;byId("point").oninput();
+  };
+  byId("inspect").ontoggle=()=>{readings();if(!byId("inspect").open)clearHover();};
+  byId("dismiss").onclick=dismissPoint;
+  canvas.addEventListener("keydown",ev=>{
+    if(["Enter"," ","ArrowLeft","ArrowRight"].includes(ev.key)){
+      ev.preventDefault();byId("inspect").open=true;readings();byId("pointTools").hidden?byId("inspectTitle").focus():byId("point").focus();
+    }
+  });
+  canvas.addEventListener("pointerdown",ev=>{
+    if(ev.pointerType==="mouse")return;
+    if(hoverX!=null){byId("point").value=hoverX;byId("lookup").value=hoverX.toFixed(3);readings();}
+    byId("cursorLine").hidden=tooltip.style.display!=="block"&&byId("descTip").style.display!=="block";
+  });
+  document.addEventListener("keydown",ev=>{
+    if(ev.key==="Escape"&&(!byId("cursorLine").hidden||proof.pin))dismissPoint();
+  });
+  byId("pointTable").setAttribute("aria-live","polite");
+  byId("closeShare").onclick=()=>{byId("manual").hidden=true;byId("copy").focus();};
+  byId("copy").onclick=async()=>{
+    const link=byId("share").value;
+    try{await navigator.clipboard.writeText(link);say("copyStatus",proof.offline?"Local link copied. It works on this device only.":"Link copied.");}
+    catch{byId("manual").hidden=false;byId("share").focus();byId("share").select();say("copyStatus","Copy the selected link manually.");}
+  };
+  if(typeof ResizeObserver!=="undefined"){
+    new ResizeObserver(()=>{schedulePaint();requestAnimationFrame(readings);}).observe(canvas.parentElement);
+  }
+  document.fonts?.ready.then(()=>{schedulePaint();requestAnimationFrame(measure);});
+  render();measure();
 }
 
+
+const FONT_S="'Inter',system-ui,sans-serif";
+function syncSeriesColors(){
+  for(const s of displayList())s.btn?.style.setProperty("--c",getColor(s));
+}
+function getColor(s){return getColorT(s,theme);}
+function getColorT(s,th){return hoverKey===s.key?FEAT[th].weight:CANVAS_THEME[th].ink;}
 /* Fallback manifest: snapshot of the repo, used only if the GitHub API is unavailable. */
 const VIEWER_BUILD = {"axis_data_floor_mm":4.0,"bench_build":"fc-3.4-review.2","canonical_data_release_eligible":true,"canonical_evidence_identity":"7aa8588b50856816b7fce90dd6e743c26c6f16926071123291cb054352b6cd4a","curve_domain_max_mm":4.555,"data_artifact_role":"canonical_retention_authority","data_epoch":"canonical-6e86ac1","data_epoch_prefix":"canonical-","data_identity":"7aa8588b50856816b7fce90dd6e743c26c6f16926071123291cb054352b6cd4a","force_wall_domain_max_mm":4.04,"independent_measurement_cohort_count":75,"intake":"intake-qc-v1.4","intake_parity_target":"test-imp 1.1.4","method_identity":"metrics-v4.2 (valley-v2, press-work, drop-rate, ramp-v3-post-seating) + travel-v3 (step1pct force-wall) + intake-qc-v1.4","metrics":"metrics-v4.2","mode":"review","perception_score_version":"perception-rank-v1","presentation_role":"review_candidate","ramp_review_required":false,"ramp_review_run_count":0,"ramp_review_set_count":0,"record_count":76,"release_eligible":false,"repo_commit":"6e86ac1955a0c566c7aae521705e51371992ba8a","retained_run_count":184,"semantic_run_binding_count":184,"set_count":76,"shared_evidence_alias_group_count":1,"subjective_pilot_id":"subjective-pilot-v1","subjective_pilot_workbook_sha256":"d4bbaad6831ccab1003bcc7e2974ef7100ee32e083fa88f27d468e64d7a323d0","unique_acquisition_count":180}; /* generated build/method/intake/data identities */
 const PERCEPTION_MODEL = {"artifact_role":"pilot_derived_presentation_index","between_reference_values":"linear_interpolation","direction":"higher_index_means_greater_panel_associated_perception","display_decimals":1,"limitations":["The pilot has one rater, 25 domes, three fixed-order sessions, and no independent validation panel.","The indices are relative mechanical rankings, not predicted 1-10 ratings or universal perceptual units.","The tactility pilot contains no linear/off observation; a low index does not classify a test as linear.","Part-assembly records are not calibrated and receive no perception index.","Force-wall onset is separate and is never an input to either index."],"missing":"not_available_no_imputation","objective_evidence_identity":"7aa8588b50856816b7fce90dd6e743c26c6f16926071123291cb054352b6cd4a","objective_repo_commit":"6e86ac1955a0c566c7aae521705e51371992ba8a","outside_reference_range":"clamp_0_100","percentile_formula":"100 * (average_zero_based_rank) / (N - 1)","pilot_id":"subjective-pilot-v1","pilot_workbook_sha256":"d4bbaad6831ccab1003bcc7e2974ef7100ee32e083fa88f27d468e64d7a323d0","reference_count":68,"reference_population":"release_eligible_dome_baseline_records_at_frozen_commit","reference_unit":"dome_baseline_measurement_cohort","tactility":{"label":"Pilot-derived tactility-sharpness index","pilot_mean_spearman_rho":0.930200072898408,"pilot_session_spearman_rho":[0.9103861518456052,0.9295664914029365,0.9249624978666606],"primary_metric":"drop_gf","primary_viewer_key":"dg","rho_weighted_family_composite_spearman_rho":0.9197873855152169,"score_viewer_key":"ti","selection_reason":"Force drop had the strongest observed rank association. Combining the correlated family reduced agreement with the pilot.","supporting_metrics":["steepest_drop_0p10mm_gf_per_mm","drop_rate_gf_per_mm","snap_pct"]},"ties":"average_occupied_rank","validation_status":"exploratory_single_rater_fixed_order_panel","version":"perception-rank-v1","weight":{"label":"Pilot-derived weight index","pilot_mean_spearman_rho":0.951744545758805,"pilot_session_spearman_rho":[0.9000956591423925,0.927118048775914,0.9164377659252297],"primary_metric":"collapse_force_gf","primary_viewer_key":"cg","rho_weighted_family_composite_spearman_rho":0.9239451107508398,"score_viewer_key":"wi","selection_reason":"Collapse force had the strongest observed rank association. Combining the correlated family reduced agreement with the pilot.","supporting_metrics":["ramp_10_90_gf_per_mm","precollapse_work_gf_mm"]}}; /* pilot-derived presentation indices; canonical evidence is unchanged */
@@ -661,11 +1472,9 @@ function featureFocused(id){
   if(["weightIndex","tactilityIndex"].includes(hoverFeature)||FEATURE_FAMILY[hoverFeature]==="separate")return FEATURE_FAMILY[id]===FEATURE_FAMILY[hoverFeature];
   return hoverFeature===id;
 }
-function featureAlpha(id,normal=1){return hoverFeature&&featureFocused(id)?Math.max(normal,.96):normal;}
+function featureAlpha(){return 1;}
 function featureFocusState(id){return !hoverFeature?"normal":featureFocused(id)?"active":"muted";}
-function featureFillAlpha(id,normal=.045){return hoverFeature?(featureFocused(id) ? .075 : .035):normal;}
-function featureHatchAlpha(id,normal=.18){return hoverFeature?(featureFocused(id) ? .27 : .15):normal;}
-function featureWidth(id,normal=METRIC_STROKE_WIDTH){return featureFocused(id)?Math.min(CURVE_STROKE_WIDTH-.55,normal+METRIC_FOCUS_BUMP):normal;}
+function featureWidth(id,normal=METRIC_STROKE_WIDTH){return featureFocused(id)?Math.min(CURVE_STROKE_WIDTH-.1,normal+METRIC_FOCUS_BUMP):normal;}
 function featureColor(F,id,T){
   if(hoverFeature&&!featureFocused(id))return F.inactive;
   const family=FEATURE_FAMILY[id];
@@ -843,12 +1652,24 @@ const RENAME_DISPLAY={"Topre Slider Black":"Topre Slider","Topre Slider Silenced
 const PARTS_ORDER=["topre slider","topre silent (realforce) slider","topre silent (type-s) slider",
  "topre slider + 0.3 mm silencing ring","topre slider + 0.5 mm silencing ring","dynacaps parts",
  "dynacaps slider + 0.3 mm poron","dynacaps slider + 0.5 mm silicone"];
+function assemblyCaveat(record){
+  return record?.metadata_status==="pending_review"?(record.metadata_note||"Some assembly details are inferred."):"";
+}
+function selectedCaveat(){
+  const pending=displayList().map(s=>RECORD_BY_ID.get(s.record_id)).filter(assemblyCaveat);
+  if(!pending.length)return "";
+  const notes=[...new Set(pending.map(assemblyCaveat))];
+  return "Assembly details pending verification: "+(notes.length===1?notes[0]:
+    pending.length+" selected tests have inferred or incomplete component details. See Tests for each record.");
+}
 function partInfoFor(record){
   const assembly=record?.assembly;
   if(!assembly)return null;
-  return [["SLIDER",assembly.slider??"Not recorded"],["SILENCING RING",assembly.silencing_ring??"None"],
+  const caveat=assemblyCaveat(record);
+  const ring=assembly.silencing_ring;
+  return [["SLIDER",assembly.slider??"Not recorded"],["SILENCING RING",caveat?(ring?"Unconfirmed: "+ring:"Not confirmed"):(ring??"None")],
     ["HOUSING",assembly.housing??"Not recorded"],["DOME",assembly.dome??"Not recorded"],
-    ["SPRING",assembly.conical_spring??"Not recorded"]];
+    ["SPRING",caveat&&assembly.conical_spring?"Recorded, provisional: "+assembly.conical_spring:(assembly.conical_spring??"Not recorded")],...(caveat?[["PENDING VERIFICATION",caveat]]:[])];
 }
 function domeGroupKey(key){ const m=key.match(/^(.*)_(\d{2,})$/); return m?m[1]:null; }
 let benchKind="dome_baseline";
@@ -967,8 +1788,14 @@ function buildSidebar(kind){
         b.querySelector(".twist").textContent=open?"\u25be":"\u25b8";
         kids.forEach(k=>k.btn.style.display=open?"flex":"none");
       });
+      b.querySelector(".lbl").append(" · average");
       b.addEventListener("click",()=>toggleSet(s.key));
       container.appendChild(b); s.btn=b; syncSel(b,s.key);
+      const expand=document.createElement("button");expand.type="button";expand.className="members";
+      expand.textContent="Show "+kids.length+" individual tests";
+      expand.setAttribute("aria-label",s.name+" · individual tests");expand.setAttribute("aria-expanded","false");
+      expand.onclick=()=>b.querySelector(".twist").click();container.append(expand);
+      new MutationObserver(()=>{const open=b.classList.contains("open");expand.setAttribute("aria-expanded",String(open));expand.textContent=(open?"Hide ":"Show ")+kids.length+" individual tests";}).observe(b,{attributes:true,attributeFilter:["class"]});
       for(const k of kids){
         const c=document.createElement("button");
         c.className="item sub";c.dataset.key=k.key;c.style.display="none";c.style.paddingLeft="26px";
@@ -984,6 +1811,10 @@ function buildSidebar(kind){
     b.addEventListener("click",e=>{ if(e.target.classList.contains("pinfo"))return; toggleSet(s.key); });
     if(pi){
       const ic=b.querySelector(".pinfo");
+      b.setAttribute("aria-label",s.name+". "+pi.map(([k,v])=>k+": "+v).join(". "));
+      b.addEventListener("focus",()=>{if(b.matches(":focus-visible"))showPTip(pi,s.name,ic);});
+      b.addEventListener("blur",hidePTip);
+      b.addEventListener("keydown",e=>{if(e.key==="Escape")hidePTip();});
       ic.addEventListener("mouseenter",()=>showPTip(pi,s.name,ic));
       ic.addEventListener("mouseleave",hidePTip);
       /* touch: tap toggles the part-info tip (hover does not exist) */
@@ -1039,27 +1870,12 @@ function buildSidebar(kind){
 
 /* ------------------------------------------------------------------ selection & fetch */
 function syncSelParam(){
-  /* fc-3.4: every selection change writes back to ?sel= so any state is shareable.
-     A non-default record id travels as key@record. replaceState keeps history clean. */
-  try{
-    const first=selected.length?sets.get(selected[0]):null;
-    const selectionKind=selected.length?kindOf(selected[0],first&&first.record_id):benchKind;
-    const fleetKeys=(typeof VTESTS!=="undefined")?allKeysForKind(selectionKind):[];
-    const allFleet=fleetKeys.length&&selected.length===fleetKeys.length&&fleetKeys.every(k=>selected.includes(k));
-    const fleetToken=selectionKind==="part_assembly"?"all-parts":"all-domes";
-    const toks=allFleet?[fleetToken]:selected.map(k=>{
-      const s=sets.get(k);
-      const def=defaultRecordId(k);
-      return s&&s.record_id&&s.record_id!==def?`${k}@${s.record_id}`:k;
-    });
-    const url=new URL(location.href);
-    if(toks.length)url.searchParams.set("sel",toks.join(","));
-    else url.searchParams.delete("sel");
-    if(chartMode!=="curves")url.searchParams.set("mode",chartMode);else url.searchParams.delete("mode");
-    history.replaceState(null,"",url);
-  }catch(e){}
+  if(proof.ready)publishState();
 }
 async function toggleSet(key,recordId=null){
+  if(!sets.has(key)||(recordId&&RECORD_BY_ID.get(recordId)?.set!==key)){
+    toast("This record does not belong to the requested test.");return;
+  }
   const incomingKind=kindOf(key,recordId);
   const current=selected.length?sets.get(selected[0]):null;
   if(!selected.includes(key)&&selected.length&&incomingKind!==kindOf(selected[0],current&&current.record_id)){
@@ -1074,16 +1890,17 @@ async function toggleSet(key,recordId=null){
     syncSelParam();render();return;
   }
   if(i>=0){
-    selected.splice(i,1);
+    selected.splice(i,1);if(!selected.length)proof.cleared=true;
     colorPool.unshift(s.ci);s.ci=null;s.record_id=null;
     if(s.btn){s.btn.classList.remove("on");s.btn.style.removeProperty("--c");s.btn.setAttribute("aria-pressed","false");}
     syncSelParam();render();return;
   }
   if(chartMode==="curves"&&selected.length>=10){
-    /* the palette holds 10 distinguishable colors; more curves than that stop being readable */
+    /* Ten independently keyed traces fit the manual overlay. */
     toast("Comparison is limited to 10 tests at once. Remove one to add another.");
     return;
   }
+  if(!selected.length&&byId("subTests").classList.contains("on")&&benchKind!==incomingKind){benchKind=incomingKind;buildSidebar(benchKind);}
   s.record_id=recordId||defaultRecordId(key);
   s.ci=colorPool.length?colorPool.shift():selected.length%PALETTES[theme].length;
   selected.push(key);
@@ -1101,8 +1918,20 @@ async function toggleSet(key,recordId=null){
   }
   syncSelParam();render();
 }
-async function fetchSet(s){
+const activeReads=new WeakMap();
+function fetchSet(s){
+  if(activeReads.has(s))return activeReads.get(s);
+  const request=readSet(s).finally(()=>activeReads.delete(s));
+  activeReads.set(s,request);
+  return request;
+}
+async function readSet(s){
   s.loading=true;if(s.btn)s.btn.classList.add("loading");render();
+  // Local files use the packed snapshot. Hosted selections validate the pinned runs.
+  if(!s.isParent && proof.offline){
+    try{ hydrateEmbeddedSet(s); } finally {s.loading=false;s.btn?.classList.remove("loading");render();}
+    return;
+  }
   if(s.isParent){
     try{
       const kids=s.group.map(k=>sets.get(k));
@@ -1144,6 +1973,12 @@ async function fetchSet(s){
        calculation are all retired from authoritative operation. */
     const avgPress=averageStrokes(runs.map(r=>r.press));
     const avgRet  =averageStrokes(runs.map(r=>r.ret));
+    /* A syntactically valid but truncated or wrong acquisition can pass the
+       structural check. Pinned averages must match both generated traces to
+       within half a 0.01 gf packing step, including every displacement. */
+    const expected=EMBEDDED[s.key];
+    if(!expected||expected.n!==runs.length||!matchesPackedStroke(avgPress,expected.p)||!matchesPackedStroke(avgRet,expected.r))
+      throw new Error("pinned traces disagree with the generated snapshot for "+s.key);
     const canonLive=canonStats(s.key,s.record_id);
     if(!canonLive)throw new Error("no generated record snapshot for "+s.key);
     s.data={runs,avgPress,avgRet,stats:canonLive};
@@ -1155,12 +1990,21 @@ async function fetchSet(s){
          on the bench) rather than re-deriving from the smeared average curve */
       const canon=canonStats(s.key,s.record_id);
       if(!canon){s.data={error:"no generated record snapshot for "+s.key};}   /* error state, never a stuck spinner */
-      else s.data={runs:[],avgPress,avgRet,stats:canon,snapshot:true};
+      else s.data={runs:[],avgPress,avgRet,stats:canon,snapshot:true,reason:e.name==="AbortError"?"Pinned read timed out":String(e.message||"Pinned trace unavailable")};
     }else{
       s.data={error:e.message||"fetch failed"};
     }
   }
   s.loading=false;if(s.btn)s.btn.classList.remove("loading");render();
+}
+
+function matchesPackedStroke(stroke,packed){
+  if(!packed||packed.df.length!==stroke.x.length||stroke.x.length!==stroke.F.length)return false;
+  let sum=0;
+  return stroke.x.every((x,i)=>{
+    sum+=packed.df[i];
+    return Math.abs(x-(packed.x0+i)/200)<1e-9&&Math.abs(stroke.F[i]-sum/100)<=.005+1e-9;
+  });
 }
 
 /* ------------------------------------------------------------------ chart */
@@ -1204,6 +2048,7 @@ function recordedTurnaround(s){
 }
 function formatTurnaroundRange(turn){
   if(!turn)return "Not available";
+  if(turn.max>XMAX)return "Off-scale turnaround · "+displayFixed(turn.min,2)+"–"+displayFixed(turn.max,2)+" mm";
   return Math.abs(turn.max-turn.min)<1e-12?`${displayFixed(turn.min,2)} mm`:
     `${displayFixed(turn.min,2)}–${displayFixed(turn.max,2)} mm`;
 }
@@ -1216,7 +2061,7 @@ function displayFixed(value,digits){
 }
 /* Individual percentile ranks use ordinal wording. A percent sign would imply
    a proportion and would collide visually with the separate Snap % metric. */
-function formatPercentileRank(value){return isNum(value)?`${value.toFixed(1)}th percentile`:"Not available";}
+function formatPercentileRank(value){return isNum(value)?"Percentile "+value.toFixed(1):"Not available";}
 function statLines(s){
   const st=s.data.stats;
   const wall=st.travel, turnaround=recordedTurnaround(s);
@@ -1253,7 +2098,7 @@ function statGroups(s){
 }
 function legendStat(s){
   const st=s.data&&s.data.stats;
-  if(!st)return "loading\u2026";
+  if(!st)return s.isParent?"Group trace · no scalar measurements":"Not available";
   const vals=[];
   if(isNum(st.weightIndex))vals.push(`W ${st.weightIndex.toFixed(1)}`);
   if(isNum(st.tactilityIndex))vals.push(`T ${st.tactilityIndex.toFixed(1)}`);
@@ -1279,11 +2124,11 @@ function annotFonts(w){
           VALF:"800 "+(14*sf).toFixed(1)+"px "+FONT_S, sf};
 }
 function forceCurveHeaderLayout(w){
-  const compact=w<760,left=compact?M.l+16:M.l,right=w-M.r-12,gap=compact?8:18;
+  const compact=w<760,left=w<480?8:compact?M.l+16:M.l,right=w<480?w-8:w-M.r-12,gap=compact?8:18;
   if(compact){
     const width=(right-left-gap*2)/3;
     return {compact,titleX:left,titleY:M.t+32,titleWidth:right-left,
-      labelY:M.t+67,valueY:M.t+96,headerBottom:M.t+104,plotTop:M.t+126,
+      labelY:M.t+67,valueY:M.t+96,headerBottom:M.t+104,plotTop:M.t+126+(w<620&&GRAPH_DISPLAY.style==="detailed"&&GRAPH_DISPLAY.labels?26:0),
       blocks:[0,1,2].map(index=>({x:left+index*(width+gap),width}))};
   }
   const indexWidth=Math.min(132,Math.max(108,w*.12)),wallWidth=Math.min(198,Math.max(176,w*.185));
@@ -1297,10 +2142,10 @@ function drawForceCurveHeaderMetric(g,T,F,layout,index,label,compactLabel,value,
   const block=layout.blocks[index],textLabel=layout.compact?compactLabel:label;
   g.textAlign="left";g.textBaseline="alphabetic";g.globalAlpha=featureAlpha(feature,1);
   g.fillStyle=featureColor(F,feature,T);g.font=(featureFocused(feature)?"800 ":"700 ")+(layout.compact?"8.5px ":"10.5px ")+FONT_S;
-  const shownLabel=fitText(g,textLabel,block.width);g.fillText(shownLabel,block.x,layout.labelY);
+  g.fillText(textLabel,block.x,layout.labelY,block.width);
   const numeric=/^-?\d+(?:\.\d+)?(?: mm)?$/.test(value);
   g.font=(numeric?"800 "+(layout.compact?"22px ":"34px "):"750 "+(layout.compact?"11px ":"14px "))+FONT_S;
-  const shownValue=fitText(g,value,block.width);g.fillText(shownValue,block.x,layout.valueY);
+  g.fillText(value,block.x,layout.valueY,block.width);
   ANNOT_HITS.push({x:block.x-4,y:layout.labelY-(layout.compact?12:14),w:block.width+8,
     h:layout.valueY-layout.labelY+(layout.compact?12:16),desc:FEATURE_INFO[feature],feature});
   g.globalAlpha=1;
@@ -1344,7 +2189,7 @@ function verticalDimensionLayout(y1,y2,labelInside=false){
      room. If that package cannot fit, both arrows move outside, point back to
      the exact measured endpoints, and receive a visible leader beyond each
      arrow base. */
-  const requiredInside=2*DIMENSION_INSIDE_ARROW_LENGTH+(labelInside?28:4);
+  const requiredInside=2*DIMENSION_INSIDE_ARROW_LENGTH+(labelInside?36:4);
   const arrowsOutside=span<requiredInside;
   const arrowLength=arrowsOutside?DIMENSION_OUTSIDE_ARROW_LENGTH:DIMENSION_INSIDE_ARROW_LENGTH;
   const arrowHalfWidth=arrowsOutside?DIMENSION_OUTSIDE_ARROW_HALF_WIDTH:DIMENSION_INSIDE_ARROW_HALF_WIDTH;
@@ -1452,7 +2297,10 @@ function drawScene(g,w,h,opts={}){
      Reserve a real header band so high-force traces and dimensions cannot run
      through the title on narrower canvases or their PNG exports. */
   const singleHeader=selected.length===1?forceCurveHeaderLayout(w):null;
-  const plotTop=singleHeader?singleHeader.plotTop:selected.length>1?M.t+58:M.t;
+  // On phones a sloped label can be wider than the entire measured segment.
+  // Place both slope readings together outside the plot clip, retaining hit targets.
+  const slopeLabels=[];
+  const plotTop=singleHeader?singleHeader.plotTop:curvePlotTop(w);
   const fmax=chartFmax();
   const X=v=>M.l+(v/XMAX)*(w-M.l-M.r);
   const Y=v=>h-M.b-(v/fmax)*(h-plotTop-M.b);
@@ -1472,7 +2320,8 @@ function drawScene(g,w,h,opts={}){
   }
   g.fillStyle=T.label;g.font="13px "+FONT_S;
   g.textAlign="center";g.textBaseline="top";
-  for(let gx=0;gx<=XMAX+1e-9;gx+=0.5)g.fillText(gx.toFixed(1),X(gx),h-M.b+10);
+  for(let gx=0;gx<=XMAX+1e-9;gx+=0.5)if(w>=345||gx%1.5===0||gx===XMAX)g.fillText(gx.toFixed(1),X(gx),h-M.b+10);
+  g.save();g.strokeStyle=T.ink;g.lineWidth=1;g.beginPath();g.moveTo(M.l,plotTop);g.lineTo(M.l,h-M.b);g.lineTo(w-M.r,h-M.b);g.stroke();g.restore();
   g.fillText("Press displacement (mm)",M.l+(w-M.l-M.r)/2,h-M.b+33);
   g.textAlign="right";g.textBaseline="middle";
   for(let gy=0;gy<=fmax+1e-9;gy+=yStep)g.fillText(Math.round(gy),M.l-10,Y(gy));
@@ -1486,8 +2335,8 @@ function drawScene(g,w,h,opts={}){
     if(!drawable.length){
       g.textAlign="center";g.textBaseline="middle";g.fillStyle=T.label;g.font="600 15px "+FONT_S;
       const cx=M.l+(w-M.l-M.r)/2, cy=plotTop+(h-plotTop-M.b)/2;
-      if(!selSets.length)g.fillText("Select a test from the left to plot its force curve.",cx,cy);
-      else if(selSets.some(x=>x.loading))g.fillText("Loading "+selSets.filter(x=>x.loading).map(x=>selectedName(x)).join(", ")+"\u2026",cx,cy);
+      if(!selSets.length){ /* Accessible HTML prompt sits inside the plot. */ }
+      else if(selSets.some(x=>x.loading))g.fillText("Loading "+selSets.filter(x=>x.loading).map(x=>selectedName(x)).join(", ")+"\u2026",cx,cy,w-M.l-M.r-8);
     }
     const errored=selSets.filter(x=>x.data&&x.data.error);
     if(errored.length){
@@ -1508,11 +2357,14 @@ function drawScene(g,w,h,opts={}){
   };
   const DL=displayList().filter(s=>s.data&&!s.data.error);
   const singleCurve=DL.length===1;
-  for(const s of displayList()){
+  for(const s of onTop(displayList())){
     if(!s.data||s.data.error)continue;
     if(!singleCurve||!s.data.stats){
       const _hl=hoverKey&&displayList().filter(x=>x.data&&!x.data.error).length>1;
-      drawStroke(s.data.avgPress,getColorT(s,th),_hl&&s.key===hoverKey?CURVE_STROKE_WIDTH:2.5,1);
+      const width=_hl&&s.key===hoverKey?4:2;
+      g.setLineDash(strokes[selected.indexOf(s.key)]||[]);
+      drawStroke(s.data.avgPress,T.markerFill,width+2,1);
+      drawStroke(s.data.avgPress,getColorT(s,th),width,1);g.setLineDash([]);
     }
     if(s.data.stats){
       const st=s.data.stats;
@@ -1536,9 +2388,9 @@ function drawScene(g,w,h,opts={}){
           };
           const pcwColor=featureColor(FC,"pcw",T),pcwLeft=X(ap.x[0]),pcwRight=X(st.xpeak),
             pcwTop=Y(st.Fpeak),pcwBottom=Y(0),pcwHeight=Math.max(1,pcwBottom-pcwTop);
-          g.fillStyle=pcwColor;g.globalAlpha=featureFillAlpha("pcw");tracePcwArea();g.fill();
+
           g.save();tracePcwArea();g.clip();g.setLineDash([]);g.strokeStyle=pcwColor;
-          g.lineWidth=.8;g.globalAlpha=featureHatchAlpha("pcw");g.beginPath();
+          g.lineWidth=featureFocused("pcw")?1.3:.8;g.strokeStyle=featureFocused("pcw")?pcwColor:T.gridMinor;g.beginPath();
           for(let hx=pcwLeft-pcwHeight;hx<=pcwRight;hx+=10){g.moveTo(hx,pcwBottom);g.lineTo(hx+pcwHeight,pcwTop);}
           g.stroke();g.restore();g.globalAlpha=1;
         }
@@ -1558,7 +2410,14 @@ function drawScene(g,w,h,opts={}){
         if(showVisuals&&detailed&&turnaround){
           g.setLineDash([2,5]);g.globalAlpha=featureAlpha("turnaround",.55);g.strokeStyle=featureColor(FC,"turnaround",T);g.lineWidth=1;
           for(const limit of [...new Set([turnaround.min,turnaround.max])]){
+            if(limit>XMAX)continue;
             g.beginPath();g.moveTo(X(limit),plotTop);g.lineTo(X(limit),h-M.b);g.stroke();
+            g.save();g.setLineDash([]);g.strokeRect(X(limit)-3,plotTop+1,6,6);
+            if(showLabels&&limit===turnaround.max&&w>640){
+              g.font="600 11px "+FONT_S;g.fillStyle=T.ink;g.textAlign="right";g.textBaseline="top";
+              g.fillText("Test limit",X(limit)-7,plotTop+4);
+            }
+            g.restore();
           }
         }
         /* The dashed collapse-position guide is the right boundary of the
@@ -1641,6 +2500,7 @@ function drawScene(g,w,h,opts={}){
           return {x,y,tw};
         };
         const annotAlong=(x1,y1,x2,y2,name,val,desc,feature,normalOffset=0)=>{
+          if(w<620&&singleHeader){slopeLabels.push({name,val,desc,feature});return;}
           const dx=x2-x1,dy=y2-y1,len=Math.max(1,Math.hypot(dx,dy)),angle=Math.atan2(dy,dx);
           const labelColor=featureColor(FC,feature,T),labelFont=featureFocused(feature)?LBLF.replace(/^700 /,"800 "):LBLF;
           g.font=labelFont;const lw=g.measureText(name).width;
@@ -1663,7 +2523,7 @@ function drawScene(g,w,h,opts={}){
            centers the complete label/value group directly over its marker. */
         if(hasCollapse){
           const val=`${Math.round(st.Fpeak)} gf`;
-          const collapseX=X(st.xpeak),collapseY=Y(st.Fpeak)-18;
+          const collapseX=X(st.xpeak),collapseY=Y(st.Fpeak)-(detailed&&w<620?10:18);
           annot(detailed?collapseX-14:collapseX,collapseY,"COLLAPSE",val,DTXT.collapse,detailed?"right":"center","collapse");
         }
         /* Detailed pairs Drop / Snap; Simplified retains only Drop force. */
@@ -1674,11 +2534,19 @@ function drawScene(g,w,h,opts={}){
             /* The label/value is centered both across and along the vertical
                dimension. Its panel-colored knockout keeps the dimension line
                legible without running through the text. */
-            annot(dropDimX,(Y(st.Fpeak)+Y(st.Fval))/2+5,dropName,val,DTXT.snap,"center","drop",true);
+            if(dropDimension.span<31){
+              const labelY=Math.max(plotTop+14,dropDimension.lineTop-7);
+              if(showVisuals){
+                g.save();g.strokeStyle=featureColor(FC,"drop",T);g.lineWidth=1.2;
+                g.beginPath();g.moveTo(dropDimX,dropDimension.lineTop);g.lineTo(dropDimX,labelY+3);g.stroke();g.restore();
+              }
+              annot(dropDimX,labelY,dropName,val,DTXT.snap,"center","drop",true);
+            }else annot(dropDimX,(Y(st.Fpeak)+Y(st.Fval))/2+5,dropName,val,DTXT.snap,"center","drop",true);
           }else{
             const dropLabelWidth=meas(LBLF,dropName)+9+meas(VALF,val);
             const dropLayout=dropSnapAnnotationLayout(M.l+8,w-M.r-4,plotTop,dropDimX,Y(st.Fpeak),dropRateDimY,dropLabelWidth);
-            const placed=annot(dropLayout.labelX,dropLayout.labelY,dropName,val,DTXT.snap,"left","drop");
+            const dropLabelY=w<620?Math.min(dropLayout.labelY,Y(st.Fpeak)-32):dropLayout.labelY;
+            const placed=annot(dropLayout.labelX,dropLabelY,dropName,val,DTXT.snap,"left","drop",w<620);
             if(showVisuals&&dropLeaderAnchor){
             /* Orthogonal leader: the first leg rises from the Drop dimension;
                the second turns 90 degrees and stops short of the text. The
@@ -1746,7 +2614,7 @@ function drawScene(g,w,h,opts={}){
             }
             return false;
           };
-          let px2=X(st.xpeak)-ANNOT_B-ptw, py2=h-M.b-10;
+          let px2=X(st.xpeak)-ANNOT_B-ptw, py2=h-M.b-(w<640?34:10);
           px2=Math.max(M.l+8,px2);
           if(hitCurve(px2,py2)||hitPanel(px2,py2)){
             /* fall back to the properties-box left edge, then rise until clear */
@@ -1770,6 +2638,7 @@ function drawScene(g,w,h,opts={}){
           if(hasWall){const lx=Math.min(X(st.travel),w-M.r);
            ANNOT_HITS.push({x:lx-6,y:tvTop,w:12,h:h-M.b-tvTop,desc:DTXT.travel,feature:"travel"});}
           if(detailed&&turnaround)for(const limit of [...new Set([turnaround.min,turnaround.max])]){
+             if(limit>XMAX)continue;
              const lx=X(limit);ANNOT_HITS.push({x:lx-5,y:plotTop,w:10,h:h-M.b-plotTop,desc:FEATURE_INFO.turnaround,feature:"turnaround"});
           }
         }
@@ -1777,26 +2646,38 @@ function drawScene(g,w,h,opts={}){
         /* Comparison overlays retain a visible wall-onset marker for every
            selected record. Null walls produce no marker. */
         const highlighted=!hoverKey||s.key===hoverKey;
-        g.setLineDash(CONSTRUCTION_DASH);g.globalAlpha=highlighted ? .7 : .32;
+        g.setLineDash(CONSTRUCTION_DASH);g.globalAlpha=1;
         g.strokeStyle=FEAT[th].travel;g.lineWidth=highlighted?METRIC_STROKE_WIDTH:1;
         g.beginPath();g.moveTo(X(st.travel),plotTop);g.lineTo(X(st.travel),h-M.b);g.stroke();
         /* A small dataset-colored cap preserves marker identity without reusing
            the force-curve color for another line. */
-        g.setLineDash([]);g.globalAlpha=highlighted?1:.5;g.fillStyle=getColorT(s,th);
+        g.setLineDash([]);g.globalAlpha=1;g.fillStyle=getColorT(s,th);
         g.fillRect(X(st.travel)-2,plotTop+3,4,4);
         g.setLineDash([]);g.globalAlpha=1;
       }
     }
   }
+  if(selected.length>1)drawKeys(g,T,X,Y,plotTop,h-M.b,th);
   /* crosshair (interactive only) */
   if(interactive&&hoverX!=null){
-    g.strokeStyle=T.ink;g.globalAlpha=.35;g.lineWidth=1;
+    g.strokeStyle=FEAT[th].weight;g.setLineDash([3,4]);g.lineWidth=1;
     g.beginPath();g.moveTo(X(hoverX)+.5,plotTop);g.lineTo(X(hoverX)+.5,h-M.b);g.stroke();
     g.globalAlpha=1;
   }
   g.restore();
 
   /* title block + on-graph readout / legend */
+  if(slopeLabels.length){
+    const cell=(w-16)/2,y=singleHeader.headerBottom+17;
+    g.save();g.textAlign="left";g.textBaseline="alphabetic";g.font="700 10px "+FONT_S;
+    for(const {name,val,desc,feature} of slopeLabels){
+      const x=8+(feature==="steep"?cell:0);
+      g.fillStyle=featureColor(FEAT[th],feature,T);
+      g.fillText(name+"  "+val,x,y,cell-6);
+      ANNOT_HITS.push({x,y:y-14,w:cell-4,h:19,desc,feature});
+    }
+    g.restore();
+  }
   const single=selected.length===1;
   /* card anchors top-right; its right edge stays left of the (leftmost) travel line */
   let minTravelX=w-M.r;
@@ -1804,7 +2685,7 @@ function drawScene(g,w,h,opts={}){
   /* slim header band: wordmark only, outside the plot */
   g.textBaseline="alphabetic";
   g.textAlign="left";g.fillStyle=T.label;g.font="600 11px "+FONT_S;
-  g.fillText("U N R E A L  K E Y B O A R D S  \u00B7  D O M E  L A B",M.l,M.t-12);
+  g.fillText("UNREAL KEYBOARDS   /   FORCE CURVE LIBRARY",M.l,M.t-12,w-M.l-M.r);
   /* Single-test identity uses the visual hierarchy of an instrument readout:
      specimen name at left; three small labels over large values at right. */
   let tx=M.l+16, ty=M.t+34;
@@ -1813,7 +2694,7 @@ function drawScene(g,w,h,opts={}){
       const titleSet=sets.get(selected[0]),titleStats=titleSet&&titleSet.data&&titleSet.data.stats;
       const header=singleHeader||forceCurveHeaderLayout(w);
       g.fillStyle=T.ink;g.font="800 "+Math.round(header.compact?20:30*annotFonts(w).sf)+"px "+FONT_S;
-      g.fillText(fitText(g,selectedName(titleSet),header.titleWidth),header.titleX,header.titleY);
+      g.fillText(selectedName(titleSet),header.titleX,header.titleY,header.titleWidth);
       if(titleStats){
         const rec=titleSet.record_id&&RECORD_BY_ID.get(titleSet.record_id),calibrated=(!rec||rec.k==="dome_baseline");
         const unavailable=calibrated?"Not available":"Not calibrated";
@@ -1826,7 +2707,7 @@ function drawScene(g,w,h,opts={}){
       }
     }else{
       g.fillStyle=T.ink;g.font="800 "+Math.round(26*annotFonts(w).sf)+"px "+FONT_S;
-      g.fillText("Force Curve Comparison",tx,ty);
+      g.fillText("Force curve comparison",tx,ty,w-M.r-tx);
     }
     ty+=single?84:18;
   }
@@ -1856,20 +2737,21 @@ function drawScene(g,w,h,opts={}){
       }
       }
     }else if(interactive)hideStatsOut();
-  }else if(interactive)hideStatsOut();else if(selected.length>1){
-    let ly=ty+8;
-    for(const s of displayList()){
-      const name=selectedName(s), summary=(s.data&&s.data.error)?"couldn't load":legendStat(s), right=w-M.r-10;
-      g.font="600 14.5px "+FONT_S;const nw=g.measureText(name).width;
-      g.fillStyle=getColorT(s,th);
-      g.beginPath();g.roundRect(Math.max(M.l+4,right-nw-17),ly-8,10,10,3);g.fill();
-      g.fillStyle=T.ink;g.textAlign="right";g.fillText(name,right,ly+1);
-      g.fillStyle=T.label;g.font="11px "+FONT_S;
-      g.fillText(summary,right,ly+17);
-      ly+=36;
-    }
-    g.textAlign="left";
-  }
+  }else if(interactive)hideStatsOut();
+}
+function curvePlotTop(w){
+  return selected.length===1?forceCurveHeaderLayout(w).plotTop:selected.length>1?M.t+58:M.t;
+}
+function drawExportLegend(g,w,y,T){
+  const rows=displayList(),colW=(w-M.l-M.r)/2;
+  g.textAlign="left";g.textBaseline="alphabetic";
+  rows.forEach((s,i)=>{
+    const x=M.l+(i%2)*colW,ly=y+Math.floor(i/2)*38+14;
+    plotKey(g,T,s,x+10,ly+1,"light");
+    g.save();g.strokeStyle=T.ink;g.lineWidth=2.5;g.setLineDash(strokes[i]);g.beginPath();g.moveTo(x+27,ly+1);g.lineTo(x+67,ly+1);g.stroke();g.restore();
+    g.fillStyle=T.ink;g.font="600 13px "+FONT_S;g.fillText(selectedName(s),x+76,ly,colW-86);
+    g.fillStyle=T.label;g.font="11px "+FONT_S;g.fillText((s.record_id?s.record_id+" · ":"")+legendStat(s),x+76,ly+15,colW-86);
+  });
 }
 
 /* Pilot-aligned comparison profiles. Raw metrics use incompatible units, so
@@ -1913,9 +2795,9 @@ function drawIndexScatter(g,w,h,T,th){
 
   g.textBaseline="alphabetic";g.textAlign="left";
   g.fillStyle=T.label;g.font="600 11px "+FONT_S;
-  g.fillText("U N R E A L  K E Y B O A R D S  ·  D O M E  L A B",M.l,M.t-12);
+  g.fillText("UNREAL KEYBOARDS   /   FORCE CURVE LIBRARY",M.l,M.t-12,w-M.l-M.r);
   g.fillStyle=T.ink;g.font=compact?"800 18px "+FONT_S:"800 "+Math.round(26*annotFonts(w).sf)+"px "+FONT_S;
-  g.fillText(compact?"Weight vs Tactility Indices":"Weight Index vs Tactility Index",M.l+16,M.t+28);
+  g.fillText(compact?"Weight vs tactility":"Weight Index vs Tactility Index",M.l+16,M.t+28,w-M.l-M.r-16);
   g.fillStyle=T.label;g.font="12px "+FONT_S;
   g.fillText("Percentiles among tested domes",M.l+16,M.t+48);
   const noteY=M.t+(compact?80:65), noteWidth=w-M.r-(M.l+16);
@@ -1933,7 +2815,7 @@ function drawIndexScatter(g,w,h,T,th){
   const X=v=>left+((v-indexMin)/indexSpan)*(right-left);
   const Y=v=>bottom-((v-indexMin)/indexSpan)*(bottom-top);
   if(DL.length>14){g.fillStyle=T.label;g.font="11px "+FONT_S;g.textAlign="left";g.textBaseline="alphabetic";
-    g.fillText(`${DL.length} tests shown \u00b7 hover points for test names and exact values`,M.l+16,top-8);}
+    g.fillText(compact?`${DL.length} tests · tap points for details`:`${DL.length} tests shown \u00b7 hover points for test names and exact values`,M.l+16,top-8,w-M.l-M.r-16);}
   g.lineWidth=1;
   for(let value=indexMin;value<=indexMax;value+=20){
     const px=X(value),py=Y(value);
@@ -1951,13 +2833,13 @@ function drawIndexScatter(g,w,h,T,th){
 
   if(!DL.length){
     g.fillStyle=T.label;g.font="600 15px "+FONT_S;g.textAlign="center";g.textBaseline="middle";
-    g.fillText("Weight and tactility indices are not calibrated or available for this selection.",left+(right-left)/2,top+(bottom-top)/2);
+    g.fillText(selected.length?"Indices not calibrated or unavailable.":"No tests selected.",left+(right-left)/2,top+(bottom-top)/2,right-left-8);
     return;
   }
 
   for(const s of DL){
     const st=s.data.stats, px=X(st.weightIndex),py=Y(st.tactilityIndex),hot=!hoverKey||hoverKey===s.key;
-    g.save();g.globalAlpha=hot?1:.22;
+    g.save();g.globalAlpha=1;
     g.fillStyle=getColorT(s,th);g.beginPath();g.arc(px,py,hoverKey===s.key?8:6,0,7);g.fill();
     g.lineWidth=2;g.strokeStyle=T.markerFill;g.stroke();
     g.restore();
@@ -1965,6 +2847,7 @@ function drawIndexScatter(g,w,h,T,th){
       tip:`Weight Index ${formatPercentileRank(st.weightIndex)} · Tactility Index ${formatPercentileRank(st.tactilityIndex)}`});
   }
 
+  keyedPoints(g,T,SCATTER_PTS,th,left,right,top,bottom);
   const legendX=compact?left:right+24;
   const legendWidth=compact?right-left:w-M.r-8-legendX;
   let ly=compact?bottom+62:top+16;
@@ -1975,9 +2858,9 @@ function drawIndexScatter(g,w,h,T,th){
     const textX=legendX+18, textWidth=Math.max(40,legendWidth-18);
     g.fillStyle=getColorT(s,th);g.beginPath();g.roundRect(legendX,ly-9,10,10,3);g.fill();
     g.fillStyle=T.ink;g.font="600 11px "+FONT_S;g.textAlign="left";g.textBaseline="alphabetic";
-    g.fillText(fitText(g,selectedName(s),textWidth),textX,ly);
+    g.fillText(seriesName(s),textX,ly,textWidth);
     g.fillStyle=T.label;g.font="11px "+FONT_S;
-    g.fillText(fitText(g,`Weight ${st.weightIndex.toFixed(1)}th · Tactility ${st.tactilityIndex.toFixed(1)}th`,textWidth),textX,ly+15);
+    g.fillText(fitText(g,`Weight ${st.weightIndex.toFixed(1)} · Tactility ${st.tactilityIndex.toFixed(1)}`,textWidth),textX,ly+15);
     ly+=legendRowH;
   }
   if(shown.length<DL.length&&showLegend){g.fillStyle=T.label;g.font="11px "+FONT_S;g.fillText(`+ ${DL.length-shown.length} more \u00b7 hover points for details`,legendX,ly);}
@@ -2040,8 +2923,8 @@ function travelComparisonGroups(chosen){
   return [...map.values()].sort((a,b)=>TRAVEL_GROUP_ORDER.indexOf(a.id)-TRAVEL_GROUP_ORDER.indexOf(b.id)||a.label.localeCompare(b.label));
 }
 function travelPlotGeometry(w,h,groupCount,hasMissing){
-  const compact=w<=640,labelW=compact?112:Math.min(190,Math.max(155,w*.18)),valueW=compact?78:178;
-  const left=M.l+labelW,right=Math.max(left+72,w-M.r-valueW-(hasMissing?28:0)),top=M.t+(compact?182:166),bottom=h-M.b-18;
+  const compact=w<=640,labelW=compact?Math.min(112,Math.max(89,w*.31)):Math.min(190,Math.max(155,w*.18)),valueW=compact?72:178;
+  const left=(compact?0:M.l)+labelW,right=Math.max(left+50,w-(compact?4:M.r)-valueW-(hasMissing?28:0)),top=M.t+(compact?182:166),bottom=h-M.b-18;
   const ndX=hasMissing?right+18:null;
   return {compact,labelW,valueW,left,right,top,bottom,ndX,valueX:ndX==null?right+10:ndX+12,
     rowStep:groupCount?(bottom-top)/groupCount:0};
@@ -2083,19 +2966,20 @@ function drawTravelComparison(g,w,h,T,th){
   const groups=travelComparisonGroups(chosen),detected=groups.flatMap(group=>group.detected),missing=groups.flatMap(group=>group.missing);
   const reference=travelReferenceStats(),G=travelPlotGeometry(w,h,groups.length,missing.length>0);
   const {compact,left,right,top,bottom,ndX,valueX,rowStep}=G,X=v=>left+(v/XMAX)*(right-left);
-  const copyWidth=Math.max(90,w-M.r-(M.l+16)),travelColor=FEAT[th].travel;
+  const copyX=compact?8:M.l+16,copyWidth=Math.max(90,w-(compact?8:M.r)-copyX),travelColor=FEAT[th].travel;
   const resolvedRecords=chosen.map(travelRecord).filter(Boolean);
   const domeOnly=resolvedRecords.length?resolvedRecords.every(rec=>rec.k==="dome_baseline"):
     benchKind==="dome_baseline";
   const groupRows=travelRowLayout(groups,top,bottom);
+  const showRowCounts=groupRows.every(row=>row.height>=25);
 
   g.textBaseline="alphabetic";g.textAlign="left";
   g.fillStyle=T.label;g.font="600 11px "+FONT_S;
-  g.fillText("U N R E A L  K E Y B O A R D S  ·  D O M E  L A B",M.l,M.t-12);
+  g.fillText("UNREAL KEYBOARDS   /   FORCE CURVE LIBRARY",M.l,M.t-12,w-M.l-M.r);
   g.fillStyle=travelColor;g.font=compact?"800 18px "+FONT_S:"800 "+Math.round(26*annotFonts(w).sf)+"px "+FONT_S;
   const comparisonTitle=domeOnly?(compact?"Force-Wall Onset":"Detected Force-Wall Onset by Dome Family"):
     (compact?"Assembly Force-Wall Onset":"Detected Force-Wall Onset by Assembly Group");
-  g.fillText(comparisonTitle,M.l+16,M.t+30);
+  g.fillText(comparisonTitle,copyX,M.t+30,copyWidth);
   g.fillStyle=T.label;g.font=(compact?"10.5px ":"11.5px ")+FONT_S;
   const copy1=compact?"Proxy—not physical travel; not better/worse.":
     "Operational measured-assembly proxy—not nominal/physical switch travel; not a better/worse score.";
@@ -2105,37 +2989,38 @@ function drawTravelComparison(g,w,h,T,th){
     "Parts keep precompression; Topre is context only."):(domeOnly?
     "Dome baselines: 0.00 mm added precompression; not an advertised-travel verification.":
     "Part assemblies retain recorded precompression; the Topre dome reference is context only.");
-  g.fillText(fitText(g,copy1,copyWidth),M.l+16,M.t+50);
-  g.fillText(fitText(g,copy2,copyWidth),M.l+16,M.t+66);
-  g.fillText(fitText(g,copy3,copyWidth),M.l+16,M.t+82);
+  g.fillText(copy1,copyX,M.t+50,copyWidth);
+  g.fillText(copy2,copyX,M.t+66,copyWidth);
+  g.fillText(copy3,copyX,M.t+82,copyWidth);
   g.font=(compact?"9.5px ":"10.5px ")+FONT_S;
   const groupWord=domeOnly?"dome families":"assembly groups";
   const countText=`${groups.length} ${groupWord} · ${detected.length} detected · ${missing.length} not detected${unavailable.length?` · ${unavailable.length} unavailable`:""}`;
-  g.fillText(fitText(g,countText,copyWidth),M.l+16,M.t+98);
-  g.fillText(fitText(g,"○ individual test · ◇ group mean · thin line = tested range · faint bar = difference",copyWidth),M.l+16,M.t+114);
-  g.fillText(fitText(g,"shaded band = Topre tested range · dashed line = Topre reference mean",copyWidth),M.l+16,M.t+130);
+  g.fillText(countText,copyX,M.t+98,copyWidth);
+  g.fillText(compact?"○ test · ◇ mean · bracket = range · dots = difference":"○ individual test · ◇ group mean · bracket = tested range · dotted line = difference",copyX,M.t+114,copyWidth);
+  g.fillText(compact?"Band = Topre range · dashed line = Topre mean":"shaded band = Topre tested range · dashed line = Topre reference mean",copyX,M.t+130,copyWidth);
 
   /* The shaded band and dashed rule freeze a production-Topre comparison cohort:
      nine HHKB/Realforce dome datasets, one equal-weighted aggregate per dataset. */
   if(isNum(reference.mean)){
     const rx=X(reference.mean),r0=X(reference.min),r1=X(reference.max);
-    g.save();g.globalAlpha=.08;g.fillStyle=travelColor;g.fillRect(r0,top,r1-r0,bottom-top);g.restore();
-    g.save();g.strokeStyle=travelColor;g.globalAlpha=.75;g.lineWidth=1.4;g.setLineDash([5,4]);
+    g.save();g.fillStyle=T.gridMinor;g.fillRect(r0,top,r1-r0,bottom-top);g.restore();
+    g.save();g.strokeStyle=travelColor;g.lineWidth=1.4;g.setLineDash([5,4]);
     g.beginPath();g.moveTo(rx,top);g.lineTo(rx,bottom);g.stroke();g.restore();
     g.fillStyle=travelColor;g.font="700 10px "+FONT_S;g.textAlign="right";g.textBaseline="bottom";
     const referenceLabel=compact?`TOPRE REF · ${displayFixed(reference.mean,2)} MM · N=${reference.detectedCount}`:
       `TOPRE PRODUCTION REFERENCE · ${displayFixed(reference.mean,2)} MM · ${reference.detectedCount} TESTS`;
-    g.fillText(fitText(g,referenceLabel,Math.max(120,right-left)),right,top-7);
+    g.fillText(referenceLabel,right,top-7,compact?right-4:right-left);
   }
 
   g.lineWidth=1;
   for(let value=0;value<=XMAX+1e-9;value+=.5){
     const px=X(value);g.strokeStyle=T.gridMajor;g.beginPath();g.moveTo(px+.5,top);g.lineTo(px+.5,bottom);g.stroke();
+    if(right-left<220&&value%1.5!==0&&Math.abs(value-XMAX)>1e-9)continue;
     g.fillStyle=T.label;g.font="11px "+FONT_S;g.textAlign="center";g.textBaseline="top";g.fillText(value.toFixed(1),px,bottom+7);
   }
   if(ndX!=null){g.fillStyle=travelColor;g.font="700 9px "+FONT_S;g.textAlign="center";g.textBaseline="bottom";g.fillText("ND",ndX,top-7);}
   g.fillStyle=travelColor;g.font="12px "+FONT_S;g.textAlign="center";g.textBaseline="top";
-  g.fillText("Detected force-wall onset (mm)",left+(right-left)/2,bottom+27);
+  g.fillText("Detected force-wall onset (mm)",left+(right-left)/2,bottom+27,w-12);
 
   if(!groups.length){
     g.fillStyle=T.label;g.font="600 15px "+FONT_S;g.textAlign="center";g.textBaseline="middle";
@@ -2147,32 +3032,33 @@ function drawTravelComparison(g,w,h,T,th){
     const isFullReferenceGroup=group.id==="topre-production"&&memberSets.size===TOPRE_TRAVEL_REFERENCE_SETS.length&&
       TOPRE_TRAVEL_REFERENCE_SETS.every(set=>memberSets.has(set));
     const groupHot=!hoverKey||hoverKey===groupKey||group.members.some(s=>s.key===hoverKey);
-    if(index%2===0){g.save();g.globalAlpha=.025;g.fillStyle=T.ink;g.fillRect(M.l,y-groupHeight/2,w-M.l-M.r,groupHeight);g.restore();}
+    if(index%2===0){g.save();g.fillStyle=T.gridMinor;g.fillRect(M.l,y-groupHeight/2,w-M.l-M.r,groupHeight);g.restore();}
     g.strokeStyle=T.gridMinor;g.lineWidth=1;g.beginPath();g.moveTo(M.l,y+groupHeight/2);g.lineTo(w-M.r,y+groupHeight/2);g.stroke();
-    g.globalAlpha=groupHot?1:.3;g.fillStyle=group.id==="topre-production"?travelColor:T.ink;
+    g.globalAlpha=1;g.fillStyle=group.id==="topre-production"?travelColor:T.ink;
     g.font=(compact?"600 9.5px ":"650 11px ")+FONT_S;g.textAlign="right";g.textBaseline="middle";
-    g.fillText(fitText(g,group.label,G.labelW-16),left-10,y-4);
+    g.fillText(group.label,left-10,y-(showRowCounts?4:0),G.labelW-14);
     g.fillStyle=T.label;g.font=(compact?"8.5px ":"9.5px ")+FONT_S;
-    g.fillText(`${group.detected.length}/${group.members.length} detected`,left-10,y+8);
+    if(showRowCounts)g.fillText(`${group.detected.length}/${group.members.length} detected`,left-10,y+8);
 
     if(isNum(group.mean)){
       const meanX=X(group.mean),delta=travelDifference(group.mean,reference.mean);
       if(isNum(reference.mean)&&Math.abs(meanX-X(reference.mean))>.5){
-        g.save();g.globalAlpha=groupHot?.18:.06;g.strokeStyle=travelColor;g.lineWidth=Math.max(2,Math.min(5,groupHeight*.16));
+        g.save();g.globalAlpha=1;g.strokeStyle=T.ink;g.setLineDash([2,4]);g.lineWidth=1;
         g.beginPath();g.moveTo(meanX,y);g.lineTo(X(reference.mean),y);g.stroke();g.restore();
       }
-      g.save();g.globalAlpha=groupHot?.7:.2;g.strokeStyle=travelColor;g.lineWidth=2;
-      g.beginPath();g.moveTo(X(group.min),y);g.lineTo(X(group.max),y);g.stroke();g.restore();
+      g.save();g.globalAlpha=1;g.strokeStyle=travelColor;g.lineWidth=2;
+      const lo=X(group.min),hi=X(group.max);
+      g.beginPath();g.moveTo(lo,y-4);g.lineTo(lo,y+4);g.moveTo(lo,y);g.lineTo(hi,y);g.moveTo(hi,y-4);g.lineTo(hi,y+4);g.stroke();g.restore();
       const packed=packTravelMarkers(group.detected,X,y,groupHeight,compact);
       packed.forEach(point=>{
         const {s,x:px,y:py,radius,strokeWidth}=point;
         const hot=!hoverKey||hoverKey===s.key||hoverKey===groupKey;
-        g.save();g.globalAlpha=hot?1:.24;g.fillStyle=T.markerFill;g.strokeStyle=travelColor;g.lineWidth=hoverKey===s.key?2.8:strokeWidth;
+        g.save();g.globalAlpha=1;g.fillStyle=T.markerFill;g.strokeStyle=travelColor;g.lineWidth=hoverKey===s.key?2.8:strokeWidth;
         g.beginPath();g.arc(px,py,hoverKey===s.key?Math.max(4,radius+1.5):radius,0,7);g.fill();g.stroke();g.restore();
         TRAVEL_PTS.push({kind:"test",x:px,y:py,radius,strokeWidth,key:s.key,name:selectedName(s),recordId:s.record_id||"",group:group.label,
           tip:`${group.label} · ${displayFixed(s.data.stats.travel,2)} mm · ${formatTravelDifference(travelDifference(s.data.stats.travel,reference.mean))}`});
       });
-      g.save();g.globalAlpha=groupHot?1:.32;g.strokeStyle=travelColor;g.lineWidth=2.2;g.translate(meanX,y);g.rotate(Math.PI/4);
+      g.save();g.globalAlpha=1;g.strokeStyle=travelColor;g.lineWidth=2.2;g.translate(meanX,y);g.rotate(Math.PI/4);
       g.strokeRect(-4.5,-4.5,9,9);g.restore();
       const rangeText=group.min===group.max?`${displayFixed(group.mean,2)} mm`:
         `${displayFixed(group.mean,2)} mm · ${displayFixed(group.min,2)}–${displayFixed(group.max,2)}`;
@@ -2185,7 +3071,7 @@ function drawTravelComparison(g,w,h,T,th){
       const valueText=compact?(isFullReferenceGroup?`${displayFixed(group.mean,2)} · REF`:`${displayFixed(group.mean,2)} · ${compactDelta}`):
         (isFullReferenceGroup?`${displayFixed(group.mean,2)} mm · reference`:
           `${displayFixed(group.mean,2)} mm · ${formatTravelDifference(delta)}`);
-      g.fillText(fitText(g,valueText,w-M.r-valueX),valueX,y);
+      g.fillText(valueText,valueX,y,w-(compact?4:M.r)-valueX);
     }else{
       g.fillStyle=travelColor;g.font="600 10px "+FONT_S;g.textAlign="left";g.textBaseline="middle";g.fillText("Not detected",valueX,y);
     }
@@ -2194,7 +3080,7 @@ function drawTravelComparison(g,w,h,T,th){
       const radius=Math.min(2.6,Math.max(.85,missingGap*.28));
       const strokeWidth=Math.min(1.25,Math.max(.65,missingGap-2*radius-.3));
       const py=y+(memberIndex-(group.missing.length-1)/2)*missingGap,hot=!hoverKey||hoverKey===s.key||hoverKey===groupKey;
-      g.save();g.globalAlpha=hot?1:.25;g.fillStyle=T.markerFill;g.strokeStyle=travelColor;g.lineWidth=hoverKey===s.key?2.8:strokeWidth;
+      g.save();g.globalAlpha=1;g.fillStyle=T.markerFill;g.strokeStyle=travelColor;g.lineWidth=hoverKey===s.key?2.8:strokeWidth;
       g.beginPath();g.arc(ndX,py,hoverKey===s.key?5:radius,0,7);g.fill();g.stroke();g.restore();
       TRAVEL_PTS.push({kind:"test",x:ndX,y:py,radius,strokeWidth,key:s.key,name:selectedName(s),recordId:s.record_id||"",group:group.label,
         tip:`${group.label} · Detected force-wall onset not detected`});
@@ -2224,16 +3110,17 @@ function drawProfile(g,w,h,T,th){
   const Y=v=>plotTop+(1-v/100)*(bottom-plotTop);
   g.textBaseline="alphabetic";g.textAlign="left";
   g.fillStyle=T.label;g.font="600 11px "+FONT_S;
-  g.fillText("U N R E A L  K E Y B O A R D S  \u00B7  D O M E  L A B",M.l,M.t-12);
+  g.fillText("UNREAL KEYBOARDS   /   FORCE CURVE LIBRARY",M.l,M.t-12,w-M.l-M.r);
   g.fillStyle=FEAT[th][C.family];g.font="800 "+Math.round(26*annotFonts(w).sf)+"px "+FONT_S;
-  g.fillText(C.title,M.l+16,M.t+34);
+  g.fillText(C.title,M.l+16,M.t+34,w-M.l-M.r-16);
   g.fillStyle=T.label;g.font="12px "+FONT_S;
   g.fillText("Percentiles among tested domes",M.l+16,M.t+54);
   if(omitted.length){
     g.fillStyle=T.label;g.font="11px "+FONT_S;g.textAlign="left";
-    g.fillText(`Not calibrated: ${omitted.map(selectedName).join(", ")}`,M.l+16,M.t+69);
+    const omissionNote=omitted.length>2?`Not calibrated: ${omitted.length} tests`:`Not calibrated: ${omitted.map(selectedName).join(", ")}`;
+    g.fillText(omissionNote,M.l+16,M.t+69,w-M.l-M.r-16);
   }
-  if(DL.length>18){g.fillStyle=T.label;g.font="11px "+FONT_S;g.fillText(`${DL.length} tests shown \u00b7 hover lines for test names and exact values`,M.l+16,plotTop-8);}
+  if(DL.length>18){g.fillStyle=T.label;g.font="11px "+FONT_S;g.fillText(compact?`${DL.length} tests · tap points for details`:`${DL.length} tests shown \u00b7 hover points for test names and exact values`,M.l+16,plotTop-8,w-M.l-M.r-16);}
 
   g.lineWidth=1;
   for(let value=0;value<=100;value+=20){
@@ -2252,18 +3139,18 @@ function drawProfile(g,w,h,T,th){
 
   if(!DL.length){
     g.fillStyle=T.label;g.font="600 15px "+FONT_S;g.textAlign="center";g.textBaseline="middle";
-    g.fillText("Indices are not calibrated for this selection.",M.l+(plotRight-M.l)/2,plotTop+(bottom-plotTop)/2);
+    g.fillText(selected.length?"Indices not calibrated or unavailable.":"No tests selected.",M.l+(plotRight-M.l)/2,plotTop+(bottom-plotTop)/2,plotRight-M.l-12);
     return;
   }
-  for(const s of DL){
+  for(const s of onTop(DL)){
     const st=s.data.stats, hot=!hoverKey||hoverKey===s.key;
-    g.save();g.globalAlpha=hot?1:.22;g.strokeStyle=getColorT(s,th);g.lineWidth=hoverKey===s.key?3.2:2.1;
-    g.beginPath();
+    g.save();g.strokeStyle=getColorT(s,th);g.lineWidth=hoverKey===s.key?4:2;
+    g.setLineDash(strokes[selected.indexOf(s.key)]||[]);g.beginPath();
     C.metrics.forEach((metric,index)=>{
       const percentile=st.percentiles[metric.p];
       if(index===0)g.moveTo(X(index),Y(percentile));else g.lineTo(X(index),Y(percentile));
     });
-    g.stroke();
+    g.save();g.lineWidth+=2;g.strokeStyle=T.markerFill;g.stroke();g.restore();g.stroke();g.setLineDash([]);
     C.metrics.forEach((metric,index)=>{
       const percentile=st.percentiles[metric.p], raw=metric.raw(st), px=X(index),py=Y(percentile);
       g.beginPath();g.arc(px,py,hoverKey===s.key?7:5.5,0,7);g.fillStyle=getColorT(s,th);g.fill();
@@ -2273,15 +3160,16 @@ function drawProfile(g,w,h,T,th){
     });
     g.restore();
   }
+  keyedPoints(g,T,PROFILE_PTS,th,M.l,plotRight,plotTop,bottom);
   /* force-wall is a curves-tab concern; profile legends carry name + score only */
-  const legendLine=s=>`${selectedName(s)} · ${C.scoreLabel} ${formatPercentileRank(s.data.stats[C.score])}`;
+  const legendLine=s=>seriesName(s)+" · "+s.data.stats[C.score].toFixed(1);
   g.font="600 11px "+FONT_S;g.textAlign="left";g.textBaseline="alphabetic";
   if(compact&&showLegend){
     let ly=bottom+52;   /* below the metric labels; tall-chart height makes room */
     const maxRows=Math.max(1,Math.floor((h-M.b-ly)/20)+1),shown=DL.slice(0,maxRows);
     for(const s of shown){
       g.fillStyle=getColorT(s,th);g.beginPath();g.roundRect(M.l,ly-9,10,10,3);g.fill();
-      g.fillStyle=T.ink;g.fillText(fitText(g,legendLine(s),w-M.r-M.l-18),M.l+18,ly);
+      g.fillStyle=T.ink;g.fillText(legendLine(s),M.l+18,ly,w-M.r-M.l-18);
       ly+=20;
     }
     if(shown.length<DL.length){g.fillStyle=T.label;g.fillText(`+ ${DL.length-shown.length} more \u00b7 hover lines for details`,M.l,ly);}
@@ -2291,7 +3179,7 @@ function drawProfile(g,w,h,T,th){
     const maxRows=Math.max(1,Math.floor((h-M.b-ly)/22)+1),shown=DL.slice(0,maxRows);
     for(const s of shown){
       g.fillStyle=getColorT(s,th);g.beginPath();g.roundRect(lx,ly-9,10,10,3);g.fill();
-      g.fillStyle=T.ink;g.fillText(fitText(g,legendLine(s),w-M.r-lx-18),lx+18,ly);
+      g.fillStyle=T.ink;g.fillText(legendLine(s),lx+18,ly,w-M.r-lx-18);
       ly+=22;
     }
     if(shown.length<DL.length){g.fillStyle=T.label;g.fillText(`+ ${DL.length-shown.length} more`,lx,ly);}
@@ -2338,12 +3226,23 @@ function updateSnapshotNote(){
   let el=document.getElementById("snapshotNote");
   if(has&&!el){
     el=document.createElement("div");el.id="snapshotNote";el.className="review-banner";el.setAttribute("role","status");
-    el.innerHTML="<b>SNAPSHOT TRACES</b> \u00B7 Trace source: embedded snapshot (live pinned-commit read unavailable). Scalars are generated records either way.";
-    const anchor=document.getElementById("reviewBanner")||document.querySelector(".xtabs");
-    anchor.parentNode.insertBefore(el,anchor.nextSibling);
+    el.textContent="Embedded traces · Measurements use the same generated records.";
+    document.getElementById("sourceNote").append(el);
   }else if(!has&&el)el.remove();
 }
-function render(){paint();renderReadout();updateSnapshotNote();}
+function render(){
+  syncSeriesColors();paint();renderReadout();updateSnapshotNote();
+  const caution=document.getElementById("assemblyCaution");
+  caution.textContent=selectedCaveat();
+  caution.hidden=!caution.textContent||document.getElementById("subTests").classList.contains("on");
+  const single=selected.length===1?sets.get(selected[0]):null;
+  const ready=single?.data?.stats;
+  const summary=ready?[selectedName(single),...statLines(single).map(([name,value])=>name+": "+value)].join(". "):
+    selected.length>1?selected.length+" tests selected. Values are available in the Bench Readout below.":"";
+  document.getElementById("chartSummary").textContent=summary;
+  document.getElementById("btnExport").disabled=!canExportSelection();
+  if(proof.ready)updateProof();
+}
 
 /* ------------------------------------------------------------------ export */
 function exportStatsHeight(s,w){
@@ -2367,7 +3266,8 @@ function drawExportStats(g,s,w,y,T){
     let ly=gy+headH+14;
     for(const [lab,val] of group.rows){
       const labelColor=familyColor;
-      g.fillStyle=labelColor;g.font="11px "+FONT_S;g.textAlign="left";g.fillText(lab,gx,ly);
+      g.font="600 12px "+FONT_S;const valueWidth=g.measureText(val).width;
+      g.fillStyle=labelColor;g.font="11px "+FONT_S;g.textAlign="left";g.fillText(lab,gx,ly,Math.max(1,colW-valueWidth-12));
       g.fillStyle=labelColor;g.font="600 12px "+FONT_S;g.textAlign="right";g.fillText(val,gx+colW,ly);
       ly+=lh;
     }
@@ -2383,43 +3283,58 @@ function drawExportWatermark(g,w,h){
   g.font=`800 ${size}px ${FONT_S}`;
   const measured=g.measureText(text).width;
   if(measured>maxWidth){size*=maxWidth/measured;g.font=`800 ${size}px ${FONT_S}`;}
-  g.fillStyle="rgba(28,36,34,.055)";
+  g.fillStyle=CANVAS_THEME.light.gridMinor;
   g.textAlign="center";g.textBaseline="middle";
   g.fillText(text,M.l+(w-M.l-M.r)/2,M.t+(h-M.t-M.b)/2);
   g.restore();
 }
 function exportTimestamp(){return new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZoneName:"short"}).format(new Date());}
+function canExportSelection(){
+  return selected.length>0&&selected.every(key=>{const s=sets.get(key);return s&&!s.loading&&s.data&&!s.data.error;});
+}
 function exportPNG(){
-  if(!selected.length)return;
-  /* WYSIWYG export: same logical layout as the on-screen canvas, so every label,
-     value, and proportion matches the display exactly — resolution comes from the
-     transform, targeting ~3000 px output width */
-  const w=canvas.clientWidth||1500, h=canvas.clientHeight||880;
+  if(!canExportSelection())return;
+  /* Retain the selected display settings, using a desktop layout on phones
+     so the exported values, timestamp, and evidence identity are never cut off. */
+  const w=Math.max(1120,canvas.clientWidth||1500), h=Math.max(600,canvas.clientHeight||880);
   const single=selected.length===1?sets.get(selected[0]):null;
   const hasStats=!!(single&&single.data&&single.data.stats);
   /* Match the selected on-screen style: Simplified has no duplicate details
      strip; Detailed exports the complete strip below the plot. */
   const externalStats=hasStats&&chartMode==="curves"&&!simplifiedGraphDisplay()&&statsCardGeom(ctx,single,w,h).external;
   const footerH=externalStats?exportStatsHeight(single,w)+22:0;
-  const identH=42;   /* evidence identity and export-time lines under the plot */
-  const exportH=h+identH+footerH;
+  const caution=selectedCaveat(),identH=caution?86:68;
+  const legendH=chartMode==="curves"&&!single?Math.ceil(selected.length/2)*38+8:0;
+  const exportH=h+identH+footerH+legendH;
   const scale=Math.max(2,Math.round((3000/w)*10)/10);
   const c=document.createElement("canvas");c.width=Math.round(w*scale);c.height=Math.round(exportH*scale);
   const g=c.getContext("2d");g.scale(scale,scale);
   /* exports are always the clean white scheme */
   g.fillStyle=CANVAS_THEME.light.exportBg;g.fillRect(0,0,w,exportH);
   drawExportWatermark(g,w,h);
-  drawScene(g,w,h,{export:true,theme:"light"});
+  const hitLists=[ANNOT_HITS,TRAVEL_PTS,SCATTER_PTS,PROFILE_PTS],saved=hitLists.map(list=>list.slice());
+  const focus={hoverX,hoverKey,hoverFeature};
+  try{
+    hoverX=null;hoverKey=null;hoverFeature=null;
+    drawScene(g,w,h,{export:true,theme:"light"});
+  }finally{
+    ({hoverX,hoverKey,hoverFeature}=focus);
+    hitLists.forEach((list,i)=>list.splice(0,list.length,...saved[i]));
+  }
   /* every shared image names its build, epoch, and pinned commit */
-  g.fillStyle=CANVAS_THEME.light.label;g.font="10px "+FONT_S;g.textAlign="left";g.textBaseline="alphabetic";
+  g.fillStyle=CANVAS_THEME.light.label;g.font="500 14px "+FONT_S;g.textAlign="left";g.textBaseline="alphabetic";
   g.fillText(`Force Curve Bench ${VIEWER_BUILD.bench_build} \u00B7 ${VIEWER_BUILD.data_epoch} \u00B7 ${VIEWER_BUILD.repo_commit.slice(0,7)} \u00B7 unrealkeyboards.com`,M.l,h+16);
   g.fillText(`${domeReferenceCount()}-dome released reference fleet \u00B7 ${VIEWER_BUILD.perception_score_version} \u00B7 exported ${exportTimestamp()}`,M.l,h+32);
+  g.fillText("Data identity · "+VIEWER_BUILD.data_identity+" · "+(anySnapshotSelected()?"embedded traces":"pinned traces"),M.l,h+49,w-M.l-M.r);
+  if(caution)g.fillText(caution,M.l,h+68,w-M.l-M.r);
+  if(legendH)drawExportLegend(g,w,h+identH,CANVAS_THEME.light);
   if(externalStats)drawExportStats(g,single,w,h+identH+6,CANVAS_THEME.light);
   const modeName=chartMode==="profileWeight"?"weight-profile":chartMode==="profileTactility"?"tactility-profile":isTravelProfileMode()?"force-wall-onset":isIndexScatterMode()?"index-scatter":"curves";
   const comparisonName=isTravelProfileMode()?"force-wall-onset":isIndexScatterMode()?"weight-vs-tactility-index":"force-curve-comparison";
   const name=((selected.length===1?sets.get(selected[0]).key:comparisonName)+"__"+modeName+"__"+VIEWER_BUILD.bench_build)
     .replace(/[^\w.-]+/g,"_");
   const fire=(href,revoke)=>{
+    exportNotice();
     const a=document.createElement("a");
     a.download=`${name}.png`; a.href=href;
     document.body.appendChild(a); a.click(); a.remove();   /* attached click: required by Firefox */
@@ -2473,7 +3388,7 @@ function handleChartPointer(ev){
   if(!selected.length||px<M.l||px>w-M.r){hoverX=null;tooltip.style.display="none";setHoverKey(null);schedulePaint();return;}
   const xv=Math.round(((px-M.l)/(w-M.l-M.r)*XMAX)*200)/200;   // snap to 0.005 mm grid
   hoverX=xv;
-  let html=`<div class="tx">press displacement ${displayFixed(xv,2)} mm</div>`;
+  let html=`<div class="tx">press displacement ${displayFixed(xv,3)} mm</div>`;
   let any=false;
   let _bestDy=40,_bestKey=null;
   const DL=displayList().filter(s=>s.data&&!s.data.error);
@@ -2481,8 +3396,8 @@ function handleChartPointer(ev){
     if(!s.data||s.data.error)continue;
     {
       const p=sampleAt(s.data.avgPress,xv);
-      if(p){any=true;html+=`<div class="row"><span class="dot" style="background:${getColor(s)}"></span>${esc(selectedName(s))}<span class="v">${p.F.toFixed(2)} gf</span></div>`;
-        if(DL.length>1){const dy=Math.abs((ev.clientY-rect.top)-((1-p.F/chartFmax())*(canvas.clientHeight-M.t-M.b)+M.t));
+      if(p&&xv>=s.data.avgPress.x[0]&&xv<=s.data.avgPress.x.at(-1)+1e-8){any=true;html+=`<div class="row"><span class="dot" style="background:${getColor(s)}"></span>${esc(seriesName(s))}<span class="v">${p.F.toFixed(2)} gf</span></div>`;
+        if(DL.length>1){const top=curvePlotTop(w),dy=Math.abs((ev.clientY-rect.top)-((1-p.F/chartFmax())*(canvas.clientHeight-top-M.b)+top));
           if(dy<_bestDy){_bestDy=dy;_bestKey=s.key;}}}
     }
   }
@@ -2507,6 +3422,7 @@ canvas.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")clearHov
 (function(){const hint=document.getElementById("hoverhint");
   if(hint&&window.matchMedia&&matchMedia("(pointer: coarse)").matches)hint.textContent="tap the chart for exact readings";})();
 function setHoverKey(k){
+  if(!k&&proof.pin)k=proof.pin;
   if(hoverKey===k)return;
   hoverKey=k;
   document.querySelectorAll("#readout tr.hl").forEach(r=>r.classList.remove("hl"));
@@ -2523,11 +3439,16 @@ function bindReadoutHover(){
     tr.addEventListener("mouseleave",()=>setHoverKey(null));
   });
 }
+function compareTurnaround(a,b,dir){
+  if(!a||!b)return Number(!!b)-Number(!!a);
+  return ((a.min-b.min)||(a.max-b.max))*dir;
+}
 function renderReadout(){
   const el=document.getElementById("readout");
   const box=el.closest(".readout");
+  const wrap=el.querySelector(".tblwrap"),left=wrap?.scrollLeft||0,top=wrap?.scrollTop||0;
   const live=displayList().filter(s=>s.data&&!s.data.error&&s.data.stats).length;
-  if(selected.length<2||live<2){
+  if(selected.length<2||live<2||document.getElementById("subTests").classList.contains("on")){
     el.innerHTML=""; box.style.display="none";
     return;
   }
@@ -2583,12 +3504,13 @@ function renderReadout(){
       collapse:st.Fpeak,ramp:st.ramp,pcw:st.Epc,weightIndex:st.weightIndex,
       dropF:st.dropF,steep:st.steep,dropRate:st.dropRate,snap:st.snap,tactilityIndex:st.tactilityIndex,
       travel:st.travel,travelGroup:travelGroup.label,travelDelta:travelDifference(st.travel,travelRef.mean),
-      turnaround:formatTurnaroundRange(recordedTurnaround(s)),
+      turnaround:recordedTurnaround(s),
       pre:mt.pre,kind:mt.k,key:s.key});
   }
   if(roSort.col){
     const c=cols.find(c=>c[0]===roSort.col);
     if(c)entries.sort((a,b)=>{let va=a[c[0]],vb=b[c[0]];
+      if(c[0]==="turnaround")return compareTurnaround(va,vb,roSort.dir);
       if(c[2]){va=va==null?-Infinity:+va;vb=vb==null?-Infinity:+vb;return (va-vb)*roSort.dir;}
       return String(va??"").localeCompare(String(vb??""))*roSort.dir;});
   }
@@ -2600,6 +3522,7 @@ function renderReadout(){
     h+=`<tr data-key="${esc(e.key)}"${e.key===hoverKey?' class="hl"':''}>`+cols.map(c=>{
       let v=e[c[0]];
       if(v==null)v=c[0]==="travel"?"Not detected":(["weightIndex","tactilityIndex"].includes(c[0])&&e.kind==="part_assembly"?"Not calibrated":"Not available");
+      else if(c[0]==="turnaround")v=formatTurnaroundRange(v);
       else if(c[0]==="collapse")v=Math.round(+v)+" gf";
       else if(["travel","pre"].includes(c[0]))v=displayFixed(+v,2)+" mm";
       else if(c[0]==="travelDelta")v=formatTravelDifference(+v);
@@ -2610,21 +3533,24 @@ function renderReadout(){
       else if(["weightIndex","tactilityIndex"].includes(c[0]))v=formatPercentileRank(+v);
       if(c[0]==="name")v=`<span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${e.color};margin-right:8px"></span>${esc(v)}`;
       return `<td class="${c[2]?"num":""}">${c[0]==="name"?v:esc(v)}</td>`;
-    }).join("")+`<td class="num"><button class="addbtn" data-rm="${esc(e.key)}">\u00d7</button></td></tr>`;
+    }).join("")+`<td class="num"><button class="addbtn" aria-label="Remove ${esc(e.name)}" data-rm="${esc(e.key)}">\u00d7</button></td></tr>`;
   }
   h+=`</tbody></table></div>`;
   el.innerHTML=h;
-  bindReadoutHover();
-  el.querySelector("#roMore").addEventListener("click",()=>{roFull=!roFull;renderReadout();});
+  const replacement=el.querySelector(".tblwrap");
+  replacement.scrollLeft=left;replacement.scrollTop=top;
+  bindReadoutHover();decorateTable(el,"Selected tests · averaged results");
+  el.querySelector("#roMore").addEventListener("click",()=>{roFull=!roFull;renderReadout();byId("roMore").focus({preventScroll:true});});
   el.querySelectorAll(".thbtn").forEach(b=>b.addEventListener("click",()=>{
     const c=b.getAttribute("data-c");
     if(roSort.col===c)roSort.dir*=-1;else{roSort.col=c;roSort.dir=1;}
-    renderReadout();}));
+    renderReadout();el.querySelector(`[data-c="${c}"]`)?.focus({preventScroll:true});}));
   el.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>toggleSet(b.getAttribute("data-rm"))));
 }
 
 function applyFilter(){
   const state=FILTER_STATES[benchKind];
+  noResults(benchKind);
   const filterActive=filtersActive(state);
   if(filterActive)setTestsMenuOpen(true,benchKind);
   document.getElementById("setlist").classList.toggle("flat-results",filterActive);
@@ -2636,11 +3562,11 @@ function applyFilter(){
         const kids=s.group.map(k=>sets.get(k)).filter(Boolean);
         let childVisible=0;
         for(const kid of kids){
-          const childShow=setPassesFilters(kid.key)||selected.includes(kid.key);
+          const childShow=setPassesFilters(kid.key);
           if(kid.btn)kid.btn.classList.toggle("filter-hidden",!childShow);
           if(childShow)childVisible++;
         }
-        const show=selected.includes(s.key)||childVisible>0;
+        const show=childVisible>0;
         b.classList.toggle("filter-hidden",!show);if(show)vis++;
         if(filterActive&&childVisible){
           if(!b.classList.contains("open"))b.dataset.filterOpened="true";
@@ -2653,7 +3579,7 @@ function applyFilter(){
           for(const kid of kids)if(kid.btn)kid.btn.style.display="none";
         }
       }else{
-        const show=setPassesFilters(b.dataset.key)||selected.includes(b.dataset.key);
+        const show=setPassesFilters(b.dataset.key);
         b.classList.toggle("filter-hidden",!show);if(show)vis++;
       }
     });
@@ -2734,12 +3660,15 @@ function setTheme(t){
   document.documentElement.setAttribute("data-theme",t);
   for(const s of displayList()){if(s.btn)s.btn.style.setProperty("--c",getColor(s));}
   const b=document.getElementById("themeToggle");
-  if(b)b.textContent=t==="dark"?"\u2600 Light mode":"\u263D Dark mode";
+  if(b){
+    const name=t==="dark"?"Light mode":"Dark mode";
+    b.querySelector("span").textContent=name;b.title=name;b.setAttribute("aria-label","Switch to "+name.toLowerCase());
+  }
   try{localStorage.setItem("ukdl-theme",t);}catch(e){}
   render();
 }
 document.getElementById("themeToggle").addEventListener("click",()=>setTheme(theme==="dark"?"light":"dark"));
-(function(){let sv=null;try{sv=localStorage.getItem("ukdl-theme");}catch(e){}setTheme(sv==="light"?"light":"dark");})();
+(function(){let sv=null;try{sv=localStorage.getItem("ukdl-theme");}catch(e){}setTheme(sv==="dark"?"dark":"light");})();
 /* fc-3.0: individual runs retired — the averaged set IS the result;
    multiple curves appear only when multiple physical domes are tested (each its own averaged set). */
 function getPtip(){
@@ -2752,8 +3681,8 @@ function showPTip(rows,title,anchor){
   ptip.innerHTML=`<div class="pt-t">${esc(title)}</div><table>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`;
   ptip.style.display="block";
   const r=anchor.getBoundingClientRect();
-  ptip.style.left=(r.right+10+window.scrollX)+"px";
-  ptip.style.top=Math.max(4,r.top-8+window.scrollY)+"px";
+  ptip.style.left=(Math.max(8,Math.min(r.right+10,window.innerWidth-ptip.offsetWidth-8))+window.scrollX)+"px";
+  ptip.style.top=(Math.max(4,Math.min(r.top-8,window.innerHeight-ptip.offsetHeight-8))+window.scrollY)+"px";
 }
 function hidePTip(){getPtip().style.display="none";}
 document.addEventListener("pointerdown",e=>{
@@ -2772,30 +3701,48 @@ async function applySelParam(){
   if(["curves","profileWeight","profileTactility","profileTravel","indexScatter"].includes(requestedMode))chartMode=requestedMode;
   const toks=[];
   for(const v of qs.getAll("sel")) for(const t of v.split(",")) if(t.trim())toks.push(t.trim());
-  /* Opening any comparison view without an explicit selection means "compare
-     this bench's released fleet." Clear remains a deliberate empty state until the
-     view is re-entered or the page is reloaded. */
-  if(!toks.length){if(isDerivedComparisonMode())loadAllComparisonSets(benchKind);return;}
-  if(toks.some(t=>t.toLowerCase()==="all-domes")){loadAllComparisonDomes();return;}
+  if(requestedMode&&requestedMode!==chartMode)unresolved("mode: "+requestedMode);
+  if(!toks.length || (toks.length===1&&toks[0]==="none")){
+    if(qs.get("kind")==="parts")showSub("parts");
+    if(toks.length)proof.cleared=true;
+    else if(isDerivedComparisonMode())loadAllComparisonSets(benchKind);
+    return;
+  }
+  const fleet=toks.find(t=>/^all-(parts|domes)$/i.test(t));
+  if(fleet) for(const token of toks)if(token!==fleet)unresolved(token);
+  if(toks.some(t=>t.toLowerCase()==="all-domes")){
+    if(chartMode==="curves"&&allDomeKeys().length>10)chartMode="profileWeight";
+    loadAllComparisonDomes();return;
+  }
   if(toks.some(t=>t.toLowerCase()==="all-parts")){loadAllComparisonParts();return;}
   const norm=s=>s.toLowerCase().replace(/[_\s]+/g," ").trim();
   const byNorm=new Map();
   for(const [k,s] of sets){ byNorm.set(norm(k),{key:k,recordId:null}); byNorm.set(norm(s.name),{key:k,recordId:null}); }
   for(const t of VTESTS)byNorm.set(norm(t.n),{key:t.set,recordId:t.id||null});
+  const resolveToken=t=>{
+    const at=t.indexOf("@"),hit=byNorm.get(norm(at<0?t:t.slice(0,at)));
+    if(!hit||at<0)return hit;
+    const recordId=t.slice(at+1);
+    return RECORD_BY_ID.get(recordId)?.set===hit.key?{...hit,recordId}:null;
+  };
   /* parts deep links flip the bench to the Parts tab before any toggle so the
      sidebar buttons exist for the selected sets */
   {
-    const firstHit=toks.map(t=>{const at=t.indexOf("@");return byNorm.get(norm(at>=0?t.slice(0,at):t));}).find(Boolean);
+    const firstHit=toks.map(resolveToken).find(Boolean);
     if(firstHit&&kindOf(firstHit.key,null)==="part_assembly")showSub("parts");
   }
   for(const t of toks){
-    const at=t.indexOf("@");
-    const kpart=at>=0?t.slice(0,at):t, rid=at>=0?t.slice(at+1):null;
-    const hit=byNorm.get(norm(kpart));
+    const hit=resolveToken(t);
     /* one failing deep-linked set must not abort the rest of the list or the
        initial render; its error state renders in-plot instead */
-    if(hit&&!selected.includes(hit.key)){
-      try{await toggleSet(hit.key,(rid&&RECORD_BY_ID.has(rid))?rid:hit.recordId);}catch(e){}
+    if(!hit){unresolved(t);continue;}
+    if(!selected.includes(hit.key)){
+      const request=toggleSet(hit.key,hit.recordId);
+      if(proof.ready)await request;
+      else request.catch(err=>fatalBanner(err.message));
+      if(!selected.includes(hit.key))unresolved(t);
+    }else if(hit.recordId&&sets.get(hit.key).record_id!==hit.recordId){
+      unresolved(t);
     }
   }
   revealSelectedGroups();
@@ -2820,6 +3767,7 @@ function kindOf(key,recordId=null){
 function selectedName(s){
   if(!s)return "";
   let rec=s.record_id?RECORD_BY_ID.get(s.record_id):null;
+  if(s.isParent)return fmtName(s.name)+" · average";
   if(!rec&&s.key){const recordId=defaultRecordId(s.key);if(recordId)rec=RECORD_BY_ID.get(recordId);}
   return fmtName(rec&&rec.n||s&&s.name||"");
 }
@@ -2877,13 +3825,13 @@ function renderSharedFilters(el,kind,prefix,onChange){
   h+=`<div class="fgrp"><h3>Values \u00b7 min / max</h3>`+
     ranges.map(([k,lab])=>{const r=state.R[k]||[null,null];
       return `<div class="frange"><label>${lab}</label>
-        <input type="number" data-r="${k}" data-e="0" placeholder="min" value="${r[0]??""}">
-        <input type="number" data-r="${k}" data-e="1" placeholder="max" value="${r[1]??""}"></div>`;}).join("")+`</div></div></div>`;
+        <input type="number" step="any" aria-label="Minimum ${lab}" data-r="${k}" data-e="0" placeholder="min" value="${r[0]??""}">
+        <input type="number" step="any" aria-label="Maximum ${lab}" data-r="${k}" data-e="1" placeholder="max" value="${r[1]??""}"></div>`;}).join("")+`</div></div></div>`;
   el.innerHTML=h;
   const updateCount=()=>{const n=rows.filter(t=>recordPassFilters(t,state)).length;
     el.querySelector("[data-count]").textContent=`${n} of ${rows.length}`;};
   el.querySelector("[data-query]").addEventListener("input",e=>{state.q=e.target.value;updateCount();onChange();});
-  el.querySelector("[data-reset]").addEventListener("click",()=>{resetFilters(kind);renderSharedFilters(el,kind,prefix,onChange);onChange();});
+  el.querySelector("[data-reset]").addEventListener("click",()=>{resetFilters(kind);renderSharedFilters(el,kind,prefix,onChange);onChange();el.querySelector("[data-query]").focus();});
   el.querySelector("[data-filters-toggle]").addEventListener("click",e=>{
     state.open=!state.open;e.currentTarget.setAttribute("aria-expanded",String(state.open));
     const body=el.querySelector(`#${bodyId}`);body.hidden=!state.open;
@@ -2912,9 +3860,8 @@ function renderTests(){
   const c=cols.find(c=>c[0]===testsSort.col)||cols[0];
   rows.sort((a,b)=>{let va=a[c[0]],vb=b[c[0]];
     if(c[0]==="turnaround"){
-      const hasA=isNum(a.tl_min)&&isNum(a.tl_max),hasB=isNum(b.tl_min)&&isNum(b.tl_max);
-      if(!hasA||!hasB)return Number(hasB)-Number(hasA);
-      return ((a.tl_min-b.tl_min)||(a.tl_max-b.tl_max))*testsSort.dir;
+      const range=t=>isNum(t.tl_min)&&isNum(t.tl_max)?{min:t.tl_min,max:t.tl_max}:null;
+      return compareTurnaround(range(a),range(b),testsSort.dir);
     }
     if(c[2]){va=va==null?-Infinity:+va;vb=vb==null?-Infinity:+vb;return (va-vb)*testsSort.dir;}
     return String(va??"").localeCompare(String(vb??""))*testsSort.dir;});
@@ -2936,26 +3883,35 @@ function renderTests(){
       else if(cc[0]==="sn")v=Math.round(+v)+" %";
       else if(cc[0]==="cg")v=Math.round(+v)+" gf";
       else if(["wi","ti"].includes(cc[0]))v=(+v).toFixed(1);
-      return `<td class="${cc[2]?"num":""}">${cc[0]==="n"?esc(fmtName(v).replace(/\s*\(baseline\)$/i,"")):esc(v)}</td>`;
+      const caveat=cc[0]==="n"?assemblyCaveat(t):"";
+      const flag=caveat?`<span class="assembly-flag">Assembly details pending verification: ${esc(caveat)}</span>`:"";
+      return `<td class="${cc[2]?"num":""}">${cc[0]==="n"?esc(fmtName(v).replace(/\s*\(baseline\)$/i,"")):esc(v)}${flag}</td>`;
     }).join("")+
     `<td class="num"><button class="addbtn" data-set="${esc(t.set)}" data-record="${esc(t.id||"")}">${selected.includes(t.set)&&sets.get(t.set)&&sets.get(t.set).record_id===t.id?"Remove":selected.includes(t.set)?"Use record":"Compare"}</button></td></tr>`;
   }
   h+=`</tbody></table></div>`;
   el.innerHTML=h;
+  decorateTable(el,"All tests · averaged results");
   const newWrap=el.querySelector(".tblwrap");if(newWrap){newWrap.scrollLeft=oldLeft;newWrap.scrollTop=oldTop;}
   el.querySelectorAll(".kindbtn").forEach(b=>b.addEventListener("click",()=>{
     testsKind=b.getAttribute("data-k");
-    renderFilters();renderTests();}));
+    renderFilters();renderTests();el.querySelector(".kindbtn.on").focus({preventScroll:true});}));
   el.querySelectorAll(".thbtn").forEach(b=>b.addEventListener("click",()=>{
     const cc=b.getAttribute("data-c");
     if(testsSort.col===cc)testsSort.dir*=-1;else{testsSort.col=cc;testsSort.dir=1;}
-    renderTests();}));
+    renderTests();el.querySelector(`[data-c="${cc}"]`)?.focus({preventScroll:true});}));
   el.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",async()=>{
     try{await toggleSet(b.getAttribute("data-set"),b.getAttribute("data-record")||null);}
-    finally{syncBenchKindToSelection();renderTests();}
+    finally{
+      syncBenchKindToSelection();renderTests();publishState();
+      for(const replacement of el.querySelectorAll("[data-record]")){
+        if(replacement.dataset.record===b.dataset.record){replacement.focus({preventScroll:true});break;}
+      }
+    }
   }));
 }
 function clearSelectionAll(){
+  if(proof.ready)proof.cleared=true;
   for(const key of selected){const s=sets.get(key);if(!s)continue;s.ci=null;s.record_id=null;
     if(s.btn){s.btn.classList.remove("on");s.btn.style.removeProperty("--c");s.btn.setAttribute("aria-pressed","false");}}
   selected.length=0;colorPool=[0,1,2,3,4,5,6,7,8,9];hoverKey=null;setFeatureFocus(null);
@@ -2990,16 +3946,22 @@ function syncBenchKindToSelection(){
   revealSelectedGroups();
 }
 function showSub(which){
+  clearHover();hidePTip();
   document.getElementById("subComp").classList.toggle("on",which==="comp");
   document.getElementById("subParts").classList.toggle("on",which==="parts");
   document.getElementById("subTests").classList.toggle("on",which==="tests");
   const bench=which==="comp"||which==="parts";
+  for(const tab of document.querySelectorAll(".subtab"))tab.setAttribute("aria-pressed",String(tab.classList.contains("on")));
+  if(!bench){hideStatsOut();document.getElementById("assemblyCaution").hidden=true;}
   if(bench){
     const targetKind=which==="parts"?"part_assembly":"dome_baseline";
     if(benchKind!==targetKind){
       /* dome and parts benches never mix: crossing tabs clears the other kind */
       const s0=selected.length?sets.get(selected[0]):null;
-      if(selected.length&&kindOf(selected[0],s0&&s0.record_id)!==targetKind)clearSelectionAll();
+      if(selected.length&&kindOf(selected[0],s0&&s0.record_id)!==targetKind){
+        clearSelectionAll();
+        if(proof.ready)notice("Selection cleared. Dome and parts tests are separate.");
+      }
       benchKind=targetKind;
       buildSidebar(benchKind);
     }else{
@@ -3022,6 +3984,7 @@ function showSub(which){
     const el=document.querySelector(sel);
     if(el)el.style.display=bench?"":"none";
   }
+  document.body.classList.toggle("browsing",!bench);
   if(bench)render();
   else renderTests();
 }
@@ -3032,7 +3995,7 @@ document.getElementById("testsMenuToggle").addEventListener("click",()=>{
   setTestsMenuOpen(!FILTER_STATES[benchKind].testsOpen,benchKind);
 });
 renderBuildIdentity();
-loadManifest().then(applySelParam).then(render);
+loadManifest().then(applySelParam).then(startProof).catch(err=>fatalBanner(err.message));
 </script>
 </body>
 </html>

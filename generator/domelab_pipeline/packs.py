@@ -138,14 +138,14 @@ VIEWER_BUILD_PROFILES = {
         "mode": "review",
         "presentation_role": "review_candidate",
         "release_eligible": False,
-        "bench_build": "fc-3.5.1-review.1",
+        "bench_build": "fc-3.5.2-review.1",
     },
     "release": {
         **_VIEWER_PROFILE_COMMON,
         "mode": "release",
         "presentation_role": "public_release",
         "release_eligible": True,
-        "bench_build": "fc-3.5.1",
+        "bench_build": "fc-3.5.2",
     },
 }
 
@@ -959,6 +959,9 @@ def build_all_packs(retained_by_set, records, dataset_manifest, exclusions,
             "rx90": audit_mean("ramp_x90_mm"),
             "ss": audit_mean("steepest_drop_start_mm"),
             "se": audit_mean("steepest_drop_end_mm"),
+            # Description confidence is independent of the acquisition QC result.
+            "metadata_status": r["status"],
+            "metadata_note": r.get("notes") if r["status"] == "pending_review" else None,
         })
         if r.get("kind") == "part_assembly":
             base["assembly"] = {}

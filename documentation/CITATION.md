@@ -24,9 +24,15 @@ license.
 
 ## Force Curve Bench
 
-Unreal Keyboards. *Force Curve Bench*, release `fc-3.5.1`.
+For the published viewer: Unreal Keyboards. *Force Curve Bench*, release `fc-3.5.1`.
 <https://buddyog.github.io/topre-force-curves/>. Source:
 <https://github.com/BuddyOG/topre-force-curves/tree/fc-3.5.1>.
+
+The local maintenance package is `fc-3.5.2`. Cite the version in the viewer’s
+Evidence identity and use its matching Git tag once published. The paper's
+original software reference is [fc-3.4](https://github.com/BuddyOG/topre-force-curves/tree/fc-3.4).
+See the [December audit](research-paper/AUDIT_2026-12-12.md) for clarifications
+to read with 2.1; it has no separate paper DOI.
 
 When citing a measurement, also report the record name or `test_id`, the
 frozen raw-source commit

@@ -10,7 +10,19 @@ Force Curve Bench fc-3.5 update: 2026-09-04
 
 Repository: <https://github.com/BuddyOG/topre-force-curves>
 
-The December maintenance build is `fc-3.5.1`. The Force Curve Library is the
+**15 December 2026 · combined package.** The refreshed Library and the EC
+Switch Explorer are independent applications. The Library keeps the same
+scientific epoch and standalone route. Read the current site manifest for the
+exact Explorer variant included. Neither a local verification nor a release
+profile is proof that an upload, tag, deployment or storefront switch occurred.
+
+**12 December 2026 audit:** The [fc-3.5.2 candidate](RELEASE_NOTES_fc-3.5.2.md)
+is a local verification package, not a new publication. Its component record
+is `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json`. The public identities
+below describe the live predecessor at audit time. At that audit the Force
+Curve Library was the only active tool; other endpoints were preserved for continuity.
+
+The preceding December maintenance build was `fc-3.5.1`. The Force Curve Library was the
 customer-facing tool. The repository also preserves separate EC Parts Builder
 artifacts and the research record for Preprint 2.1.
 
@@ -23,7 +35,7 @@ artifacts and the research record for Preprint 2.1.
 - [Topre & EC Dome Force Curves](https://unrealkeyboards.com/blogs/topre-mods/topre-dome-force-curves)
   — public explanatory article.
 
-The standalone tools remain available at:
+Standalone viewer and preserved historical endpoint:
 
 - <https://buddyog.github.io/topre-force-curves/>
 - <https://buddyog.github.io/topre-force-curves/dome-lab-parts.html>

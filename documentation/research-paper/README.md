@@ -5,12 +5,19 @@ existing preprint. **Beyond Snap Ratio**, Version 2.1, is the frozen methods,
 bench, canonical-evidence, and exploratory-pilot foundation. The planned paper
 adds prospective multi-rater validation only after that study is completed.
 
+## Reading Preprint 2.1
+
+The [December evidence audit](AUDIT_2026-12-12.md) distinguishes the two
+session comparisons that survived adjustment from the descriptive changes,
+clarifies that the rater was not blinded, and records the limits of assembly
+metadata. The audit does not replace the DOI deposit or introduce new ratings.
+
 ## Current foundation
 
 - Preprint 2.1: <https://doi.org/10.5281/zenodo.22295223>
 - Research compendium: <https://doi.org/10.5281/zenodo.22167047>
 - Force Curve Bench scientific foundation cited by Preprint 2.1: `fc-3.4`;
-  current presentation release: `fc-3.5.1`
+  published presentation: `fc-3.5.1`; maintenance candidate: `fc-3.5.2`
 - EC Parts Builder: `lib-6.1`
 - Objective evidence: `metrics-v4.2`, frozen commit
   `6e86ac1955a0c566c7aae521705e51371992ba8a`, evidence identity

@@ -1,9 +1,11 @@
-# Unreal Keyboards EC research tools
+# Force Curve Library and Beyond Snap Ratio
 
 The [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
-is the customer-facing tool. This repository contains its viewer, Force Curve
-Bench `fc-3.5.1`, the measurement evidence, and the separate EC Parts Builder
-development artifacts. `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` identify
+shows measured force curves. This repository contains its viewer, Force Curve
+Bench (`fc-3.5.2`; predecessor `fc-3.5.1`), the measurement evidence, and the research behind the two indices.
+The [EC Switch Explorer](https://buddyog.github.io/topre-force-curves/ec-switch-explorer.html)
+shows how the switch fits together. Its animation is a teaching model, not a measurement.
+Development of the separate EC Parts Builder and other Dome Lab tools is on hold. `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` identify
 the files that belong to this version.
 
 ## Force Curve Bench
@@ -26,13 +28,13 @@ result.
 |---|---|
 | Canonical public viewer | [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/) |
 | Generator integration and regeneration parity | Complete |
-| Force Curve release tag | `fc-3.5.1` |
+| Force Curve package | `fc-3.5.2` |
 | EC Parts Builder release | `lib-6.1`; tag `ec-parts-lib-6.1`; `release_eligible: true` |
 | EC Parts Builder prepublication record | `lib-6.1-review.1`; completed and superseded by `lib-6.1` |
-| Current public package authority | `SITE_RELEASE_MANIFEST.json` and its `SHA256SUMS` |
+| This package’s authority | `SITE_RELEASE_MANIFEST.json` and its `SHA256SUMS` |
 | Protected predecessor authority | `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json`, bound to tag `fc-3.4` |
-| Open Graph image | `https://buddyog.github.io/topre-force-curves/assets/force-curve-bench-fc-3.5-og.png` |
-| Browser acceptance | Local interactive/runtime/export acceptance and live deployment checks recorded |
+| Open Graph image | `https://buddyog.github.io/topre-force-curves/assets/force-curve-library-fc-3.5.2.png` |
+| Browser acceptance | [Checks by build](documentation/BROWSER_ACCEPTANCE.md); local testing is distinct from deployment |
 | Scientific continuity | All 184 raw CSVs, `canonical-evidence/`, the retained fleet, full-precision metrics, and `perception-rank-v1` remain unchanged from `fc-3.4` |
 | Frozen raw-source commit | `6e86ac1955a0c566c7aae521705e51371992ba8a` |
 | Canonical evidence identity | `7aa8588b50856816b7fce90dd6e743c26c6f16926071123291cb054352b6cd4a` |
@@ -41,7 +43,7 @@ result.
 | Perception-index model | `perception-rank-v1` |
 | Research preprint | Version 2.1; [paper DOI](https://doi.org/10.5281/zenodo.22295223); [all versions](https://doi.org/10.5281/zenodo.22167064); [compendium DOI](https://doi.org/10.5281/zenodo.22167047) |
 
-The site manifest records the active combined publication. The retained
+The site manifest records the contents of this build, not a deployment confirmation. The retained
 `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json` remains the immutable historical
 record for the `fc-3.4` viewer and its evidence surfaces.
 
@@ -99,14 +101,14 @@ See the [EC Parts Builder guide](documentation/EC_PARTS_LIBRARY.md),
 [lib-6.0 release notes](documentation/RELEASE_NOTES_lib-6.0.md), and
 [Shopify embed contract](documentation/SHOPIFY_EMBED.md).
 
-![Representative fc-3.5 Force Curve Bench](assets/force-curve-bench-fc-3.5-og.png)
+![Force Curve Library · Topre and Sony comparison](assets/force-curve-library-fc-3.5.2.png)
 
 ## What the viewer can do
 
-- Plot the averaged press and return traces for a retained test set.
+- Plot the averaged press trace. Both press and return are preserved in the data.
 - Use one shared fleet-wide absolute displacement axis for every curve
   comparison. The normal endpoint is 4.0 mm; this fleet uses 4.5 mm because one
-  released force-wall marker is slightly beyond 4.0 mm. Recorded turnaround
+  part assembly reaches 4.04 mm. The 68 dome means span 3.1950–3.9975 mm. Recorded turnaround
   does not enlarge the axis.
 - Browse dome tests and part-assembly tests in separate **Domes** and **Parts**
   workspaces, and overlay up to 10 compatible force curves at once.
@@ -118,7 +120,7 @@ See the [EC Parts Builder guide](documentation/EC_PARTS_LIBRARY.md),
 - Compare detected force-wall onset across individual domes and assembly-family
   groups against the measured Topre production reference context.
 - Plot Weight Index against Tactility Index for calibrated domes.
-- Browse and sort all generated test records, with name, category, and numeric
+- Browse and sort all generated test records, with name and numeric
   range filters.
 - Show exact chart readings with a mouse, touch screen, or pen.
 - Keep the current comparison in the page URL so it can be shared.
@@ -145,11 +147,11 @@ See the [Viewer Guide](documentation/VIEWER_GUIDE.md) for step-by-step use.
    with nothing selected loads the complete compatible fleet; use **Clear
    selection** or **Load all** to reset that comparison.
 5. Hover over the chart for exact readings, or tap it on a touch device.
-6. Copy the address bar to share the current selection, or choose **Export
+6. Choose **Copy link** to share the current selection, or choose **Export
    PNG** to save the current chart.
 
 The viewer limits direct force-curve overlays to 10 tests to keep the
-color-coded series and readout legible. Fleet-wide profile, force-wall, and
+numbered series and readout legible. Fleet-wide profile, force-wall, and
 scatter comparisons can load all compatible records.
 
 ## What the main measurements mean
@@ -199,12 +201,13 @@ the averaged line.
 ## Weight and tactility indices
 
 **Weight Index** is the percentile of a dome's collapse force compared with the
-other domes tested, from 0 (lightest) to 100 (heaviest).
+other domes tested, from 0 (lowest collapse force) to 100 (highest).
 
 **Tactility Index** is the percentile of a dome's force drop compared with the
-other domes tested, from 0 (least sharp) to 100 (sharpest).
+other domes tested, from 0 (smallest drop) to 100 (largest).
 
-They are not predicted 1–10 ratings, universal perceptual units, or proof that
+A gap of one rank does not establish a difference a person can feel.
+These indices are not predicted 1–10 ratings, universal perceptual units, or proof that
 one dome will feel the same to every person or in every keyboard. The full
 calculation is specified in [`documentation/METHOD.md`](documentation/METHOD.md#pilot-derived-perception-indices).
 
@@ -230,11 +233,12 @@ part-assembly interpretation. Those records describe different meanings but
 are not independent physical tests. The viewer exposes record IDs, source sets,
 and measurement cohorts so this relationship is not hidden.
 
-At runtime the viewer first attempts to fetch retained raw CSV traces from the
+For individual selections the viewer can fetch retained CSV traces from the
 exact frozen commit. Here, “live” means a current read of immutable,
 commit-pinned bytes; it does not mean the latest mutable branch. If that read
 fails or times out, the viewer uses its embedded snapshot traces and displays a
-snapshot notice. Generated scalar measurements are the same in both modes and
+snapshot notice. Loading the fleet uses embedded data directly; this does not
+indicate a network failure. Generated scalar measurements are the same in both modes and
 are never recomputed from the downloaded or embedded averaged curve.
 
 The selectable fleet is generated in advance. Uploading a new folder or
@@ -253,6 +257,11 @@ These checks are engineering intake guardrails. They are not manufacturer
 tolerances, formal instrument-uncertainty bounds, or perceptual thresholds.
 
 ## Status labels
+
+- **Assembly details pending review** — some component information was inferred,
+  not confirmed for that specimen. This affects three Sony BKE Brown records and
+  seven assembly records. It is not a failed measurement. See
+  [metadata confidence](documentation/DATA_PROVENANCE.md#metadata-authority).
 
 - **Not detected** — the force-wall rule did not find a wall. The viewer does
   not replace it with the last sample.
@@ -286,7 +295,9 @@ tolerances, formal instrument-uncertainty bounds, or perceptual thresholds.
   font credits and SIL Open Font License 1.1 terms.
 - [Subjective pilot](documentation/subjective-pilot/README.md) — protocol,
   source identity, observations, summaries, correlations, and limitations.
-- [fc-3.5.1 release notes](documentation/RELEASE_NOTES_fc-3.5.1.md) — viewer fixes, verification and operator guidance.
+- [Paper and dataset audit](documentation/research-paper/AUDIT_2026-12-12.md) — reproduced results, interpretation corrections, and data caveats.
+- [fc-3.5.2 notes](documentation/RELEASE_NOTES_fc-3.5.2.md) — comparison, mobile, provenance, and export corrections.
+- [fc-3.5.1 release notes](documentation/RELEASE_NOTES_fc-3.5.1.md) — previous maintenance build.
 - [fc-3.5 release notes](documentation/RELEASE_NOTES_fc-3.5.md) — earlier
   viewer presentation, comparison, filtering, export, and continuity changes.
 - [fc-3.4 release notes](documentation/RELEASE_NOTES_fc-3.4.md) — historical

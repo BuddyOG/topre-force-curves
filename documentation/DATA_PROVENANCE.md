@@ -1,15 +1,19 @@
 # Force Curve Bench data and provenance
 
-> Provenance documentation for Force Curve Bench `fc-3.5.1`. The canonical viewer is
+> Provenance documentation for the Force Curve Bench `fc-3.5.2` candidate. The canonical viewer is
 > [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/)
-> and the release tag is `fc-3.5.1`. Exact current-package hashes are recorded by
+> and the public tag at audit time is `fc-3.5.1`. Exact current-package hashes are recorded by
 > `SITE_RELEASE_MANIFEST.json`, `SHA256SUMS`, and
-> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`.
+> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json`.
 > `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json` remains the immutable
 > historical `fc-3.4` record. EC Parts Builder
 > `lib-6.1` is published from tag `ec-parts-lib-6.1`. The active
 > `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` inventory cover the combined
 > site while retaining the `fc-3.4` manifest as a predecessor record.
+
+In fc-3.5.2 only the pilot page's stylesheet and the corresponding file size
+and digest in its local inventory changed. The remaining six pilot files,
+the reported results and all analysis inputs match fc-3.5.1.
 
 The Force Curve Bench is a presentation layer over a frozen evidence epoch. Its
 source measurements, retained-run membership, full-precision results, and
@@ -179,13 +183,20 @@ The owner-supplied workbook contains 79 metadata rows:
 - 65 rows marked `YES`, which are authoritative for the corresponding tested
   records;
 - 14 rows marked `NO`, which remain documented but are not treated as tested
-  records in the canonical fleet; and
-- 11 additional released semantic records that are not represented by a
-  workbook `YES` row.
+  records in the canonical fleet.
+
+There are also 11 released semantic records outside the workbook’s tested rows.
 
 Those 11 records retain explicit predecessor-dataset lineage. Spreadsheet
 values were not invented to fill the gap. The 65 workbook-authoritative records
 plus the 11 predecessor-lineage records produce the 76 semantic records.
+
+Ten inherited records remain marked `pending_review` for assembly metadata,
+not for measured-force retention. They are Sony BKE Brown 01–03 (assumed
+standard rig) and seven of eight part records (ring or assembly identity).
+The [December audit](research-paper/AUDIT_2026-12-12.md) gives the scope.
+The viewer carries the source notes through to individual records. A recorded
+configuration is not evidence that every listed component has been verified.
 
 The frozen workbook is
 `epoch_inputs/source_workbook/untested-domes_v2.xlsx`, with SHA-256
@@ -273,8 +284,8 @@ not for recalculating, replacing, or auditing the canonical scalar values.
 The viewer follows the same separation online and offline:
 
 - raw files from the pinned commit can provide live visualization traces;
-- the embedded snapshot provides fallback traces if the pinned files cannot be
-  reached; and
+- embedded traces support fleet comparisons and replace unavailable or
+  inconsistent pinned reads; and
 - displayed scalar measurements come from the generated canonical record in
   either mode.
 

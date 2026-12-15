@@ -2,14 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dome Lab subjective pilot v1</title>
 <style>
-:root{--ink:#1d2421;--muted:#66726d;--line:#dbe2de;--paper:#fbfcfb;--accent:#7048b6}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main{max-width:980px;margin:auto;padding:40px 24px 70px}h1{font-size:2rem;margin-bottom:.2rem}h2{margin-top:2rem}
+@font-face{font-family:Inter;font-weight:400 800;font-display:swap;src:url(../../generator/domelab_pipeline/release_reference/third_party/fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#242525;--line:#deddd8;--paper:#f5f4f1;--panel:white;--accent:#ad3b12}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#f7f6f2;--line:#454644;--paper:#1c1d1d;--panel:#262727;--accent:#ffab81}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:40px clamp(16px,4vw,24px) 70px;overflow-wrap:anywhere}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-bottom:.2rem}h2{margin-top:2rem}h1,h2,h3{letter-spacing:-.035em;font-weight:600}
 .tag{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
-.warning{border:1px solid var(--line);border-left:5px solid var(--accent);padding:14px 16px;background:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}table{width:100%;border-collapse:collapse;background:white}
+.warning{border-left:3px solid var(--accent);padding:14px 16px;background:var(--panel)}
+.grid,.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}table{width:100%;border-collapse:collapse;background:var(--panel);font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th:last-child,td:last-child{text-align:right}
-a{color:var(--accent)}code{font-size:.9em}.files a{margin-right:14px;white-space:nowrap}
+a{color:var(--accent);text-underline-offset:.18em}a:focus-visible{outline:2px solid;outline-offset:3px}
+.files a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.files a:hover{border-color:currentColor}
+@media(max-width:420px){th,td{font-size:.9rem;padding:8px}ul{padding-inline-start:1.25rem}}
 </style></head><body><main>
 <div class="tag">Exploratory evidence · subjective-pilot-v1</div>
 <h1>25-dome subjective pilot</h1>

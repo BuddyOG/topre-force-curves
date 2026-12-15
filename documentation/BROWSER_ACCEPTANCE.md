@@ -255,3 +255,44 @@ the published 2.1 record with 21 files, a 4 September 2026 publication date,
 and the research compendium relation. The concept DOI
 <https://doi.org/10.5281/zenodo.22167064> resolved to the latest version;
 Preprint 2.0 remains available under its historical version DOI.
+
+## Force Curve Library · fc-3.5.2 local candidate · 2026-12-12
+
+This is a local acceptance record, not a deployment check. The historical
+site and navigation notes above do not describe the current tool scope.
+
+- **Chrome, pinned-response fixture:** the 76 test selections accepted all
+  184 retained CSV reads supplied from the frozen files. Substituting a valid
+  trace from another test for a DynaCaps Light run switched to the embedded
+  trace, kept its canonical wall and accepted no partial raw average.
+- **Chrome, responsive:** at 390 CSS px, filter content was reachable by
+  scrolling and keyboard focus. The 3.90 mm minimum wall filter returned 13
+  dome rows. The assembly information popup worked at 390, 768 and 1366 px;
+  repeated simulated taps toggled it without selecting a test.
+- **Runtime regressions:** numeric turnaround sorting in both directions,
+  stale readout removal, distinct small-overlay colors, provisional metadata,
+  narrow export sizing, share-state checks and comparison geometry have
+  automated coverage in `generator/tests/viewer_review_runtime.js`. The
+  instrumented canvas checks drawing operations, not physical-device pixels.
+
+The GitHub Pages delivery, storefront frame and real-device touch behavior
+must be rechecked if this candidate is promoted.
+
+## Studio layout · 15 December 2026 · local acceptance
+
+The layout above is superseded for this build. The 61-assertion headless
+Chromium run exercised the standalone file and a two-origin frame fixture.
+Pinned responses came from the local archive, not GitHub. The checks covered:
+
+- Domes, Parts, Tests, all five charts, filtered results, horizontal table
+  sorting, themes, ten numbered overlays, keyboard inspection, touch dismissal,
+  projection of null values, and download of actual PNGs.
+- Host-ready messaging while two pinned test sets were stalled, fallback for
+  malformed responses, targeted retry, clear versus fleet state after reload,
+  blocked frame recovery, denied clipboard and storage access, and an explicit
+  check of the empty prompt against the plot bounds at 320 and 390 CSS px.
+- Local touch emulation and a landscape layout at 844 CSS px. The Explorer
+  is a separate WebGL application. Test activation, exit, fallback link,
+  part labels and scrolling in its actual wrapper for the chosen package.
+
+These are not physical-device, signed storefront, or public deployment checks.

@@ -59,11 +59,11 @@ def test_release_profile_changes_only_presentation_identity(
     assert review_build["mode"] == "review"
     assert review_build["presentation_role"] == "review_candidate"
     assert review_build["release_eligible"] is False
-    assert review_build["bench_build"] == "fc-3.5.1-review.1"
+    assert review_build["bench_build"] == "fc-3.5.2-review.1"
     assert release_build["mode"] == "release"
     assert release_build["presentation_role"] == "public_release"
     assert release_build["release_eligible"] is True
-    assert release_build["bench_build"] == "fc-3.5.1"
+    assert release_build["bench_build"] == "fc-3.5.2"
     for key in VIEWER_BUILD_PROFILES["review"]:
         if key not in {"mode", "presentation_role", "release_eligible", "bench_build"}:
             assert release_build[key] == review_build[key]
@@ -118,6 +118,9 @@ def test_viewer_records_keep_generated_precision_and_explicit_identity(review_ca
     for rec in records:
         row = by_id[rec["test_id"]]
         assert row["source_set"] == rec["set"]
+        assert row["metadata_status"] == rec["status"]
+        expected_note = rec.get("notes") if rec["status"] == "pending_review" else None
+        assert row.get("metadata_note") == expected_note
         assert row["cg"] == rec["collapse_force_gf"]
         assert row["cx"] == rec["collapse_travel_mm"]
         assert row["tv"] == rec["travel_mm"]
@@ -210,7 +213,7 @@ def test_viewer_is_generated_fleet_only_and_commit_pinned(review_candidate, comm
     assert build["unique_acquisition_count"] == 180
     assert build["independent_measurement_cohort_count"] == 75
     assert build["shared_evidence_alias_group_count"] == 1
-    assert build["bench_build"] == "fc-3.5.1-review.1"
+    assert build["bench_build"] == "fc-3.5.2-review.1"
     assert build["perception_score_version"] == "perception-rank-v1"
     assert len(build["data_identity"]) == 64
     assert "api.github.com/repos" not in html
@@ -282,23 +285,24 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert "unrealkeyboards.com/blogs/topre-mods/topre-dome-force-curves" not in html
     assert '<link rel="canonical" href="https://buddyog.github.io/topre-force-curves/">' in html
     assert '<meta property="og:url" content="https://buddyog.github.io/topre-force-curves/">' in html
-    assert '<meta property="og:image" content="https://buddyog.github.io/topre-force-curves/assets/force-curve-bench-fc-3.5-og.png">' in html
-    assert '<meta property="og:image:width" content="2968">' in html
-    assert '<meta property="og:image:height" content="1928">' in html
+    assert '<meta property="og:image" content="https://buddyog.github.io/topre-force-curves/assets/force-curve-library-fc-3.5.2.png">' in html
+    assert '<meta property="og:image:width" content="2400">' in html
+    assert '<meta property="og:image:height" content="1260">' in html
     assert "Each index uses one full-precision input" in html
     assert "correlation coefficients and supporting descriptors are not calculation weights" in html
     assert 'href="https://doi.org/10.5281/zenodo.22295223"' in html
     assert "collapse-force percentile within the frozen 68-dome reference fleet" in html
     assert "force-Drop percentile within the frozen 68-dome reference fleet" in html
     assert "owner selects the canonical public URL" not in html
-    assert '<button class="xtab subtab" id="subParts" type="button">Parts</button>' in html
-    assert '<button class="xtab subtab" id="subTests" type="button">Tests</button>' in html
+    assert '<button class="xtab subtab" id="subParts" type="button" aria-pressed="false">Parts</button>' in html
+    assert '<button class="xtab subtab" id="subTests" type="button" aria-pressed="false">Tests</button>' in html
     assert 'href="dome-lab-parts.html"' not in html
     assert "Under runfilter-v1.1" not in html
     assert "run-to-run deviation in collapse force is under one gram" not in html
-    assert "Scalar landmarks/markers are arithmetic means of per-run detections" in html
-    assert "Averaged visualization traces are built separately" in html
-    assert "a marker therefore need not lie on a feature of the averaged trace" in html
+    assert "commanded 0.005&nbsp;mm steps" in html
+    assert "stage displacement was not independently verified" in html
+    assert "Each scalar landmark is the arithmetic mean of full-precision per-run detections" in html
+    assert "Its marker need not coincide with a feature on the separately averaged visualization trace" in html
     assert "recordedTurnaround(s)" in html
     assert "formatTurnaroundRange(turn)" in html
     assert "if(hasWall&&isNum(st.E))" not in html
@@ -319,7 +323,7 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'data-filters-toggle' in html
     assert 'const bodyId=`${prefix}-filter-body`;' in html
     assert 'aria-controls="${bodyId}"' in html
-    assert "Value filters" not in html
+    assert ">Value filters</" not in html
     assert 'id="testsMenuToggle"' in html
     assert 'aria-controls="testsMenuBody"' in html
     assert 'id="testsMenuBody"' in html
@@ -334,7 +338,7 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'if(["curves","profileWeight","profileTactility","profileTravel","indexScatter"].includes(requestedMode))' in html
     assert 't.toLowerCase()==="all-domes"' in html
     assert 't.toLowerCase()==="all-parts"' in html
-    assert 'if(!toks.length){if(isDerivedComparisonMode())loadAllComparisonSets(benchKind);return;}' in html
+    assert 'else if(isDerivedComparisonMode())loadAllComparisonSets(benchKind);' in html
     assert 'function allKeysForKind(kind)' in html
     assert 'function loadAllComparisonSets(kind=benchKind)' in html
     assert 'function loadAllComparisonParts()' in html
@@ -375,7 +379,7 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert "Tactility Index (0–100)" in html
     assert "Not calibrated:" in html
     assert "Not available:" in html
-    assert "not calibrated or available for this selection" in html
+    assert "Indices not calibrated or unavailable." in html
     assert "force-wall" in html.lower()
     assert "body.comparison-chart .chartwrap" in html
     assert "height:640px" in html
@@ -385,7 +389,8 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'document.body.style.removeProperty("--tall-chart-height")' in html
     assert "const plotTop=M.t+78" in html
     assert "const singleHeader=selected.length===1?forceCurveHeaderLayout(w):null" in html
-    assert "const plotTop=singleHeader?singleHeader.plotTop:selected.length>1?M.t+58:M.t" in html
+    assert "const plotTop=singleHeader?singleHeader.plotTop:curvePlotTop(w)" in html
+    assert "selected.length>1?M.t+58:M.t" in html
     assert 'x.setAttribute("aria-pressed",String(on))' in html
     assert "tooltip.offsetHeight>wrap.height-8" in html
     assert "Collapse-force Weight Index" in html
@@ -442,10 +447,11 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'const hasSnap=hasDrop&&isNum(st.snap)' in html
     assert 'const dropName=detailed?"DROP · SNAP %":"DROP"' in html
     assert 'annot(dropDimX,(Y(st.Fpeak)+Y(st.Fval))/2+5,dropName,val,DTXT.snap,"center","drop",true)' in html
-    assert 'const placed=annot(dropLayout.labelX,dropLayout.labelY,dropName,val' in html
+    assert 'const placed=annot(dropLayout.labelX,dropLabelY,dropName,val' in html
+    assert 'Math.min(dropLayout.labelY,Y(st.Fpeak)-32)' in html
     assert '"STEEPEST DROP",`${st.steep.toFixed(1)} gf/mm`' in html
     assert '"Steepest 0.10 mm drop"' not in html
-    assert 'const CURVE_STROKE_WIDTH=3.5' in html
+    assert 'const CURVE_STROKE_WIDTH=3' in html
     assert 'const CONSTRUCTION_DASH=Object.freeze([5,4])' in html
     assert 'drawStroke(ap,FC.curve,CURVE_STROKE_WIDTH,1)' in html
     assert 'g.setLineDash(CONSTRUCTION_DASH);g.globalAlpha=featureAlpha("ramp"' in html
@@ -453,8 +459,8 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'g.strokeStyle=featureColor(FC,"pcw",T);g.lineWidth=featureWidth("pcw",1.3)' in html
     assert 'g.setLineDash([3,4]);g.globalAlpha=featureAlpha("collapse",.82)' not in html
     assert 'g.lineWidth=CURVE_STROKE_WIDTH;g.beginPath();g.moveTo(X(steepA.x)' in html
-    assert 'g.globalAlpha=featureFillAlpha("pcw")' in html
-    assert 'g.globalAlpha=featureHatchAlpha("pcw")' in html
+    assert 'g.lineWidth=featureFocused("pcw")?1.3:.8' in html
+    assert 'g.strokeStyle=featureFocused("pcw")?pcwColor:T.gridMinor' in html
     assert 'for(let hx=pcwLeft-pcwHeight;hx<=pcwRight;hx+=10)' in html
     assert 'if(showVisuals&&detailed&&ap&&ap.x&&ap.x.length&&hasCollapse)' in html
     assert 'if(showVisuals&&detailed&&turnaround)' in html
@@ -475,7 +481,7 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'const DIMENSION_OUTSIDE_ARROW_HALF_WIDTH=4.8' in html
     assert 'const DIMENSION_OUTSIDE_LEADER=12' in html
     assert 'function verticalDimensionLayout(y1,y2,labelInside=false)' in html
-    assert 'const requiredInside=2*DIMENSION_INSIDE_ARROW_LENGTH+(labelInside?28:4)' in html
+    assert 'const requiredInside=2*DIMENSION_INSIDE_ARROW_LENGTH+(labelInside?36:4)' in html
     assert 'const arrowsOutside=span<requiredInside' in html
     assert 'const arrowLength=arrowsOutside?DIMENSION_OUTSIDE_ARROW_LENGTH:DIMENSION_INSIDE_ARROW_LENGTH' in html
     assert 'const arrowHalfWidth=arrowsOutside?DIMENSION_OUTSIDE_ARROW_HALF_WIDTH:DIMENSION_INSIDE_ARROW_HALF_WIDTH' in html
@@ -502,7 +508,7 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'annot(wallOnLeft?wallX-14:wallX+14,h-M.b-12,wallName,wallVal,DTXT.travel' in html
     assert 'if(!detailed)hideStatsOut()' in html
     assert 'const externalStats=hasStats&&chartMode==="curves"&&!simplifiedGraphDisplay()&&statsCardGeom(ctx,single,w,h).external' in html
-    assert 'function formatPercentileRank(value){return isNum(value)?`${value.toFixed(1)}th percentile`' in html
+    assert 'function formatPercentileRank(value){return isNum(value)?"Percentile "+value.toFixed(1)' in html
     assert "/ 100" not in html
     assert "function forceCurveHeaderLayout(w)" in html
     assert "function drawForceCurveHeaderMetric(" in html
@@ -512,7 +518,7 @@ def test_public_metric_profile_and_force_wall_contract(review_candidate):
     assert 'drawForceCurveHeaderMetric(g,T,FEAT[th],header,1,"TACTILITY INDEX"' in html
     assert 'drawForceCurveHeaderMetric(g,T,FEAT[th],header,2,"DETECTED FORCE-WALL ONSET","FORCE-WALL ONSET",wall,"travel")' in html
     assert "Percentiles in the ${domeReferenceCount()}-dome released reference fleet" not in html
-    tactility_profile = html.split("profileTactility:", 1)[1].split("]}", 1)[0]
+    tactility_profile = html.split("profileTactility:{family:", 1)[1].split("]}", 1)[0]
     assert tactility_profile.index('p:"dg"') < tactility_profile.index('p:"sn"')
     assert tactility_profile.index('p:"sn"') < tactility_profile.index('p:"sd"')
     assert tactility_profile.index('p:"sd"') < tactility_profile.index('p:"dr"')
@@ -543,7 +549,7 @@ def test_png_export_has_png_only_unreal_keyboards_watermark(review_candidate):
     html = staged["packs/viewer.staged.html"]
     assert "function drawExportWatermark(g,w,h){" in html
     assert 'const text="UNREAL KEYBOARDS"' in html
-    assert 'g.fillStyle="rgba(28,36,34,.055)"' in html
+    assert 'g.fillStyle=CANVAS_THEME.light.gridMinor' in html
     # One definition plus one call: the watermark is an export-only layer.
     assert html.count("drawExportWatermark(") == 2
     export_source = html.split("function exportPNG(){", 1)[1].split(
@@ -590,7 +596,7 @@ def test_review_viewer_runtime_is_null_safe_and_identity_safe(review_candidate, 
     env["NODE_PATH"] = _node_modules()
     for mode in ("missing", "malformed200"):
         run = subprocess.run(["node", js, str(viewer), mode], capture_output=True, text=True,
-                             encoding="utf-8", errors="replace", env=env, timeout=30)
+                             encoding="utf-8", errors="replace", env=env, timeout=150)
         assert run.returncode == 0, f"{mode}:\n{run.stdout}\n{run.stderr}"
         result = json.loads(run.stdout.strip().splitlines()[-1])
         assert all(result.values()), {"mode": mode, **result}

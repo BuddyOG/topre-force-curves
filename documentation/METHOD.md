@@ -1,6 +1,6 @@
 # Force Curve Bench measurement and calculation method
 
-This document describes how the Force Curve Bench fc-3.5 release acquires,
+This document describes how the Force Curve Bench fc-3.5 series acquires,
 checks, calculates, and presents its force-curve results. The fc-3.5 viewer
 update does not change the frozen method, evidence, or index calculations
 established for fc-3.4. It is a public method
@@ -35,7 +35,7 @@ release must be corrected rather than silently choosing one interpretation.
 ## Plain-language overview
 
 For each run, the bench records a complete press-and-return cycle in 0.005 mm
-displacement steps. The intake policy first checks the file, motion, timing,
+commanded displacement steps. The intake policy first checks the file, motion, timing,
 signal, test speed, and completeness of the cycle. It then checks whether a set
 of nominally repeated tests may contain more than one population and whether
 the acceptable repeats agree closely enough in collapse force and collapse
@@ -57,8 +57,11 @@ Every raw CSV is expected to have exactly these five columns, in this order:
 Millis,Steps,Travel (mm),Scale raw,Scale (grams)
 ```
 
-The historical `Scale (grams)` header contains the calibrated force channel.
-Published force values use gram-force (`gf`). The acquisition is a complete
+The historical `Scale (grams)` header contains the recorded force channel.
+Published force values use gram-force (`gf`). Applied weights were used for force
+checks. Commanded motor increments were not independently verified as physical
+displacement; the decimal resolution is not a statement of accuracy.
+The acquisition is a complete
 out-and-back test:
 
 1. The first occurrence of maximum recorded displacement ends the press.
@@ -115,9 +118,9 @@ are excluding. One through nine such gaps are recorded as advisories.
 
 The policy rejects a run for any of these conditions:
 
-- a raw ADC value below `-100000` or calibrated force below `-50 gf`;
-- a negative raw ADC or calibrated-force reading outside the unloaded
-  return-endpoint zone, or calibrated force below `-2 gf` even in that zone;
+- a raw ADC value below `-100000` or recorded force below `-50 gf`;
+- a negative raw ADC or recorded-force reading outside the unloaded
+  return-endpoint zone, or recorded force below `-2 gf` even in that zone;
 - a repeated maximum of at least `500 gf` for five or more samples, treated as
   load-cell saturation;
 - at least 12 unchanged adjacent force steps on the press;
@@ -136,7 +139,7 @@ there is no numeric force-wall onset, the endpoint is `3.4 mm`. The
 adjacent-step check is applied to the press branch; the local-residual check is
 applied to both press and return. The unloaded return-endpoint zone is on the
 post-turnaround return branch at displacement no greater than `0.15 mm`, and it
-only excuses a negative reading when calibrated force is at least `-2 gf`.
+only excuses a negative reading when recorded force is at least `-2 gf`.
 
 ### 3. Speed and cadence
 
@@ -238,7 +241,7 @@ Two force representations have distinct jobs:
   first and last three samples, the window shrinks rather than padding the
   trace. Analysis force supplies Collapse, Valley, RAMP, the Drop family, the
   steepest-drop metric, and force-wall detection.
-- **Raw calibrated force** is not smoothed for mechanical-work integration.
+- **Raw recorded force** is not smoothed for mechanical-work integration.
   Work uses trapezoidal integration with piecewise-linear endpoint
   interpolation.
 
@@ -371,7 +374,7 @@ the method does not shorten or rescale the window.
 
 ### Work calculation
 
-Pre-collapse work is trapezoidal integration of raw calibrated force against
+Pre-collapse work is trapezoidal integration of raw recorded force against
 recorded press displacement, with piecewise-linear interpolation at Collapse.
 The conversion to SI energy is:
 
@@ -437,6 +440,8 @@ perceived-weight rank (`rho = 0.951744545758805`). Force Drop had the strongest
 association with mean tactility-sharpness rank
 (`rho = 0.930200072898408`). Spearman rank association supplied the primary
 input-selection evidence; Pearson correlations were secondary descriptions.
+Close percentiles do not establish a perceptible difference or even a robust
+ordering across repeat measurements. See the [sensitivity checks](research-paper/AUDIT_2026-12-12.md).
 Neither Spearman nor Pearson coefficients are weights in the index equations,
 and neither analysis proves causation.
 
@@ -468,7 +473,8 @@ questions rather than discarded.
 ### Index equations
 
 For dome `i`, let `Ci` be its full-precision cohort Collapse force and let
-`Di = Ci - Vi` be its full-precision force Drop. Let `C_fleet` and `D_fleet` be
+`Di` be the mean of the unrounded per-run force drops (Collapse minus Valley).
+Do not subtract rounded cohort displays. Let `C_fleet` and `D_fleet` be
 the corresponding sorted arrays for the 68 release-eligible dome-baseline
 measurement cohorts in the frozen reference fleet:
 

@@ -1,11 +1,11 @@
 # Force Curve Bench Viewer Guide
 
-> **fc-3.5.1:** Control names and workflows in this guide match the
-> generator-integrated public viewer. The canonical viewer is
+> **fc-3.5.2:** Control names and workflows in this guide match the
+> locally verified package. The canonical viewer is
 > [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/),
-> and the release tag is `fc-3.5.1`. Exact current-package hashes are recorded in
+> and the public tag at audit time is `fc-3.5.1`. Exact current-package hashes are recorded in
 > `SITE_RELEASE_MANIFEST.json`, `SHA256SUMS`, and
-> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`; the latter records the
+> `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json`; the latter records the
 > viewer-specific release boundary.
 
 This guide explains how to select tests, compare curves and measurements, use
@@ -44,8 +44,11 @@ with the manufacturer shown when it differs from the brand. Brands with
 multiple recorded variants or styles can contain a second collapsible level,
 such as the Deskeys T1, V1, V2, and V3 groups.
 
-Select a row to add it to the chart. Its selection box and curve use the same
-color. Select the row again to remove it.
+Select a row to add it to the chart. A single curve uses a neutral line to
+separate it from measurement annotations. Each overlay has a numbered marker.
+Select the row again to remove it. A pending metadata note means one or more
+assembly details are provisional, not that a force measurement failed intake.
+Check the source note before attributing an effect to an individual component.
 
 Expand **Filters** to search by test name and set optional minimum or maximum
 ranges. Domes expose Weight Index, Tactility Index, Collapse force, Ramp,
@@ -114,8 +117,8 @@ treated as independent physical tests.
 
 ## 4. Read one force curve
 
-With one test selected, the viewer shows its averaged press and return traces
-on the force-curve chart.
+With one test selected, the viewer shows its averaged **press** trace.
+Both strokes are recorded and checked; return is not a second plotted line.
 
 - The horizontal axis is absolute press displacement in millimetres.
 - The vertical axis is force in gram-force.
@@ -123,9 +126,13 @@ on the force-curve chart.
   endpoint is 4.0 mm. If a released force-wall marker exceeds 4.0 mm, the
   generator extends the shared endpoint in 0.5 mm steps. This fleet therefore
   uses 0–4.5 mm regardless of the current selection. Recorded turnaround and
-  sample length do not enlarge the axis. It is not a normalized-travel axis.
+  sample length do not enlarge the axis. A part assembly has a 4.04 mm wall.
+  DynaCaps Light’s 4.550–4.555 mm test limit is off scale; its wall is about
+  3.93 mm. The two values answer different questions.
 - The force axis expands as needed for the selected data.
 
+In narrow Detailed views, Ramp and Steepest drop values appear in a row
+above the plot so their text does not cover a short measured segment.
 The header above a single dome curve reports Weight Index, Tactility Index, and
 detected force-wall onset. The default **Simplified** display adds Collapse and
 Drop dimensions directly to the curve and intentionally omits a duplicate
@@ -136,16 +143,17 @@ Ramp, Pre-collapse work, Collapse force, Drop and Snap %, Steepest drop, Drop
 rate, detected force-wall onset, and the separate recorded-turnaround test
 limit. The same menu can show or hide measurement labels and measurement
 visuals independently. The test name, two indices, axes, and force-curve line
-remain visible. Weight-family elements are pink, tactility-family elements are
-blue, travel-related elements are purple, and the force curve is a separate,
-thicker neutral stroke.
+remain visible. Measurement families use named sections with solid, dashed and
+dotted dividers. The press curve uses a thicker neutral stroke. Choose a legend
+entry to pin a trace; choose it again to release it. The first five use solid
+lines and the next five dashed lines, with five repeated marker shapes.
 
 The values come from generated scalar measurements. The viewer does not
 recalculate them from the visible averaged trace.
 
 ### Force-wall marker
 
-When detected, force-wall onset appears as a purple vertical marker and as a
+When detected, force-wall onset appears as a dashed vertical marker and as a
 numeric measurement. In a force-curve comparison, **More columns** includes
 the measured onset.
 
@@ -325,6 +333,17 @@ only as pixels on the canvas.
 
 ## 8. Share a comparison
 
+Use **Copy link** to share the [standalone viewer](https://buddyog.github.io/topre-force-curves/).
+If the browser blocks clipboard access, copy the selected text. A local file
+link works only where the file is available. An integrated store page can also
+mirror the selection after its viewer connection has been confirmed.
+
+A deliberately empty comparison is `sel=none`; use `kind=parts` for assemblies.
+Omitting `sel` on a comparison opens the full matching fleet. The optional
+`mode` values are `curves`, `profileWeight`, `profileTactility`, `profileTravel`
+and `indexScatter`. Group traces use `grp::` and have no independent scalar record.
+Filters, theme, the Tests table and graph detail are not encoded.
+
 The viewer writes the current selection to the `sel` query parameter after
 each add, removal, or record switch. Copy the current address from the browser
 to share the same selection.
@@ -351,7 +370,7 @@ https://buddyog.github.io/topre-force-curves/?sel=Some_Set@bt_0042
 
 The `@record` suffix changes the generated record interpretation, not the raw
 source trace. Copying the address bar is safer than composing a link by hand.
-Unknown tokens are ignored. The viewer updates the current history entry rather
+Unknown tokens and record IDs belonging to a different set are ignored. The viewer updates the current history entry rather
 than creating a new Back-button entry after every selection change.
 
 A valid link whose first recognized selection is a part assembly opens the
@@ -361,10 +380,13 @@ A valid link whose first recognized selection is a part assembly opens the
 
 The viewer has two trace-source states:
 
-1. **Pinned raw read:** the browser fetches retained CSVs from the exact frozen
-   repository commit and averages those traces for display.
-2. **Embedded snapshot:** if a pinned read fails or does not answer within the
-   timeout, the viewer uses its built-in trace snapshot.
+1. **Pinned raw read:** the browser fetches retained CSVs from the frozen
+   repository commit and checks both averaged strokes against the packaged
+   trace points within their rounding precision. This is a consistency check,
+   not a cryptographic proof of the downloaded CSV bytes.
+2. **Embedded snapshot:** fleet comparisons can use the built-in traces
+   directly. The viewer also uses them if a pinned read fails, times out or
+   disagrees with the packaged points.
 
 “Pinned raw read” is not a read from a moving main branch. The commit and
 retained-run list are fixed in the viewer build.
@@ -384,7 +406,8 @@ PNG**.
 
 The export:
 
-- uses the same chart layout and values as the viewer;
+- uses the same values as the viewer, with a minimum layout width for narrow
+  screens to keep labels and the provenance footer readable;
 - uses the same Simplified/Detailed choice and label/visual visibility as the
   screen;
 - places a faint, large **UNREAL KEYBOARDS** watermark behind the chart;
@@ -404,15 +427,12 @@ records and curve packs are under `generated/`.
 
 ## 11. Change the theme
 
-Use **Light mode** or **Dark mode** at the bottom of the page. The preference is
-stored in the browser when storage is available. Where a dome name identifies
-a color, the viewer uses a corresponding semantic curve color; Deskeys V1, V2,
-V3, and T1 variants progress from lighter to more saturated treatments.
-Physical siblings retain a hue family but receive deterministic lightness
-offsets from their stable source identity, so their colors do not depend on
-selection order. Unmapped dome and part records use the distinct fallback
-palette. Colors are adjusted for legibility in each theme, and PNG exports
-remain light for consistent sharing.
+Use the moon or sun in the header to switch between light and dark. The viewer
+starts in light mode and remembers the choice when browser storage is available.
+The PNG background stays light. Numbers, stroke patterns and marker shapes,
+rather than a dome's nominal color, identify each curve.
+
+Use **Inspect exact readings** for an accessible table. With the chart focused, press Enter to reach the displacement control. Its arrow-key step is 0.005 mm. A dash means no measured sample at that position. Other modes expose **Inspect chart values**.
 
 The viewer embeds Inter and IBM Plex Mono, so rendering does not require a
 third-party font request. Both fonts are licensed under the SIL Open Font
@@ -445,9 +465,10 @@ calculation.
 
 ### A selection says snapshot
 
-The pinned raw network read failed or timed out. The viewer is using the
-embedded trace. Generated scalar measurements remain the same. Reload when the
-network is available if you want a fresh read of the same frozen raw bytes.
+This can be normal for fleet views. For a single record, a pinned read may
+have failed, timed out or disagreed with the packaged trace. Generated
+measurements remain unchanged. Retry with a fresh single-test link. If the
+notice persists, record the test, URL and build for investigation.
 
 ### I cannot add a force curve
 

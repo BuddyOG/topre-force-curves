@@ -1,33 +1,60 @@
-# Verifying the published site
+# Verifying the Force Curve Library package
 
-The [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
-uses viewer build `fc-3.5.1`. The package includes the separate `lib-6.1` builder artifact.
+This section covers the `fc-3.5.2` library refresh. The public tag at audit time
+was `fc-3.5.1`. Use each version’s own verifier on its own clean archive.
+`SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` identify the combined package;
+`FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json` records this viewer change.
 
-`SITE_RELEASE_MANIFEST.json` and the published `SHA256SUMS` are the active
-combined-site authority. `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`
-records the current viewer overlay. `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json`
-remains the immutable historical record for fc-3.4.
+## Verify the fc-3.5.2 package
 
-## Verify the fc-3.5.1 download
-
-Extract the source archive to an empty folder. Activate a Python environment
-located outside the extraction so its files stay outside the release inventory.
-From the folder containing `index.html`, install the generator dependencies
-and run the verifier:
+Extract into an empty folder outside a Git checkout. Keep virtual environments,
+dependency folders, caches and logs outside it. Run from the folder containing
+`index.html`; the audit used Python 3.14.3.
 
 ```text
 python -m pip install -r generator/requirements-lock.txt
 python -B generator/tools/build_force_curve_patch.py verify .
 ```
 
-For a fresh build, check out the patch with a clean extraction of tag
-`fc-3.5` in a separate directory. With the generator dependencies installed
-as described above, give the builder that directory and a fresh output path:
+The default check validates package membership, checksums and protected
+evidence and rebuilds the viewer with the sealed JavaScript parity report.
+It does **not** execute a new JavaScript analysis. For a fresh report, use
+Node 22 (audit: 22.24.0) with npm. Example in PowerShell:
+
+```powershell
+$deps = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString()))
+Copy-Item generator/js/package.json,generator/js/package-lock.json -Destination $deps.FullName
+npm ci --ignore-scripts --include=dev --no-audit --no-fund --prefix $deps.FullName
+$env:DOMELAB_NODE_PATH = Join-Path $deps.FullName 'node_modules'
+python -B generator/tools/build_force_curve_patch.py verify . --full
+```
+
+To rebuild, use an unmodified extraction of tag `fc-3.5.1` (commit
+`c4b0a218861ae98488c5344eca591a1b438c29ef`) as the base. Use a new output
+directory outside both packages and the same dependency setup:
 
 ```text
-python -B generator/tools/build_force_curve_patch.py build --base-release PATH_TO_EXTRACTED_FC35 --release-source . --output NEW_PACKAGE_PATH
-python -B generator/tools/build_force_curve_patch.py verify NEW_PACKAGE_PATH
+python -B generator/tools/build_force_curve_patch.py build --base-release PATH_TO_EXTRACTED_FC351 --release-source . --output NEW_PACKAGE_PATH
+python -B generator/tools/build_force_curve_patch.py verify NEW_PACKAGE_PATH --full
 ```
+
+The command above builds both tools. For a package preserving the previous
+Explorer, add `--bench-only` after `build`. Check the indicated scope before
+using a package. The verifier authenticates the permitted Explorer hash,
+but does not regenerate geometry from CAD. The reviewed standalone HTML is
+the distribution source. For both scopes the new Open Graph capture is
+`assets/force-curve-library-fc-3.5.2.png` (2400 × 1260). Reproduction
+uses that asset verbatim, not a device-dependent browser recapture.
+
+The protected predecessor includes the unchanged, separate builder. Check
+package integrity against a trusted archive, not just a checksum delivered by
+the same untrusted source. A local pass is not proof of a live deployment.
+
+## Verify the fc-3.5.1 download
+
+In an extracted tag `fc-3.5.1`, install its locked Python dependencies as above
+and run its own `python -B generator/tools/build_force_curve_patch.py verify .`.
+This predecessor does not implement the new `--full` option.
 
 ## Verify an archived fc-3.5 release
 
@@ -83,7 +110,7 @@ a verification failure.
 Passing this verifier establishes package integrity; it does not independently
 prove that an extracted copy is the tree served by GitHub Pages.
 
-## Current Force Curve Bench release identities
+## Published Force Curve Bench identities at audit time
 
 ```text
 Public build:      fc-3.5.1

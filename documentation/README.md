@@ -1,13 +1,13 @@
 # Unreal Keyboards tool documentation
 
 The [Force Curve Library](https://unrealkeyboards.com/pages/topre-force-curve-library)
-uses Force Curve Bench `fc-3.5.1`. The documentation also covers the repository's
-EC Parts Builder development build. The site inventory is in
+uses Force Curve Bench. This package contains the viewer build `fc-3.5.2`.
+The Bench and EC Switch Explorer are independent applications. The optional combined package includes the refreshed Explorer. Other tools remain on hold. The site inventory is in
 `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS`.
 
 The canonical Force Curve Bench is
-<https://buddyog.github.io/topre-force-curves/> and its release tag is
-`fc-3.5.1`. The component manifest is `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.1.json`.
+<https://buddyog.github.io/topre-force-curves/> and the version in this package is
+`fc-3.5.2`. The component manifest is `FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json`.
 
 ## Documentation set
 
@@ -25,6 +25,8 @@ The canonical Force Curve Bench is
 - [Subjective pilot](subjective-pilot/README.md) — sealed pilot bundle with 75
   session-by-dome observation rows, each containing one weight and one
   tactility score (150 numeric ratings total).
+- [Paper and evidence audit](research-paper/AUDIT_2026-12-12.md) — result checks and corrections to read alongside Preprint 2.1.
+- [fc-3.5.2 notes](RELEASE_NOTES_fc-3.5.2.md) — comparison, mobile, export and metadata fixes.
 - [fc-3.5.1 release notes](RELEASE_NOTES_fc-3.5.1.md) — Library maintenance and operator guidance.
 - [fc-3.5 release notes](RELEASE_NOTES_fc-3.5.md) — earlier Force Curve Bench
   presentation, interaction, verification, and continuity record.

@@ -120,7 +120,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const tipRows=[...document.querySelectorAll("#ptip tr")].map(row=>[...row.cells].map(c=>c.textContent));
   const tipValues=Object.fromEntries(tipRows);
   const assemblyTooltips=document.querySelectorAll("#setlist .pinfo").length===rows.filter(t=>t.k==="part_assembly").length&&
-    tipValues.DOME==="Topre 45g Aged"&&tipValues.SPRING==="DynaCaps Conical Springs";
+    tipValues.DOME==="Topre 45g Aged"&&tipValues.SPRING==="Recorded, provisional: DynaCaps Conical Springs"&&
+    /assumed from set name/i.test(tipValues["PENDING VERIFICATION"])&&tipValues["SILENCING RING"].startsWith("Unconfirmed: ");
   info.dispatchEvent(new w.MouseEvent("mouseleave"));
   document.getElementById("subComp").click();
   w.eval('setTestsMenuOpen(true);testsSort={col:"n",dir:1};');
@@ -341,7 +342,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const cadArrowFitContract=w.eval(`(()=>{
     const tight=verticalDimensionLayout(100,128,true),roomy=verticalDimensionLayout(100,160,true),
       labelOff=verticalDimensionLayout(100,128,false),veryTight=verticalDimensionLayout(100,118,false),
-      simpleOutside=verticalDimensionLayout(100,143.99,true),simpleBoundary=verticalDimensionLayout(100,144,true),
+      simpleOutside=verticalDimensionLayout(100,151.99,true),simpleBoundary=verticalDimensionLayout(100,152,true),
       detailOutside=verticalDimensionLayout(100,119.99,false),detailBoundary=verticalDimensionLayout(100,120,false);
     return tight.arrowsOutside&&tight.lineTop===76&&tight.lineBottom===152&&
       tight.topBaseY===88&&tight.bottomBaseY===140&&tight.arrowHalfWidth===4.8&&
@@ -377,7 +378,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     fontPx(wallValueCall)>fontPx(wallLabelCall)&&weightLabelCall.x>titleCall.x+titleCall.text.length*6&&
     weightLabelCall.x<tactilityLabelCall.x&&tactilityLabelCall.x<wallLabelCall.x&&
     [weightLabelCall,tactilityLabelCall,wallLabelCall].every(call=>call.x>=0&&call.x<1000)&&
-    new Set([weightLabelCall.fillStyle,tactilityLabelCall.fillStyle,wallLabelCall.fillStyle]).size===3;
+    new Set([weightLabelCall.fillStyle,tactilityLabelCall.fillStyle,wallLabelCall.fillStyle]).size===1&&weightLabelCall.fillStyle===w.eval("FEAT[theme].weight");
   const cleanGraphKeepsIdentity=annotationLabels.every(label=>!paintedText.includes(label))&&
     cleanFeatures.every(feature=>["weightIndex","tactilityIndex","travel"].includes(feature))&&
     paintedText.includes("WEIGHT INDEX")&&paintedText.includes("40.3")&&
@@ -392,16 +393,16 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const retiredLabels=["Press work to force-wall","Norm. drop rate","Collapse-to-valley distance",
     "Collapse point","Valley"];
   const lowAssociationStatsRemoved=!normalLines.some(row=>retiredLabels.includes(row[0]));
-  const indicesVisible=normalLines.some(row=>row[0]==="Weight Index"&&/^\d+\.\dth percentile$/.test(row[1]))&&
-    normalLines.some(row=>row[0]==="Tactility Index"&&/^\d+\.\dth percentile$/.test(row[1]));
+  const indicesVisible=normalLines.some(row=>row[0]==="Weight Index"&&/^Percentile \d+\.\d$/.test(row[1]))&&
+    normalLines.some(row=>row[0]==="Tactility Index"&&/^Percentile \d+\.\d$/.test(row[1]));
   const semanticColorContract=w.eval(`(()=>{
     const expected={weight:["weightIndex","collapse","ramp","pcw"],
       tactility:["tactilityIndex","bottom","drop","dropRate","steep"],
       separate:["travel","turnaround","travelGroup"]};
     return ["dark","light"].every(th=>{
       const F=FEAT[th];
-      return F.weight!==F.tactility&&F.travel!==F.weight&&F.travel!==F.tactility&&
-        ![F.weight,F.tactility,F.travel,F.inactive].includes(F.curve)&&
+      return F.weight===F.tactility&&F.travel===F.weight&&F.weight!==F.curve&&
+        F.curve===CANVAS_THEME[th].ink&&shapes.length===5&&strokes[5].join(",")==="9,5"&&
         expected.weight.every(id=>FEATURE_FAMILY[id]==="weight"&&featureColor(F,id,CANVAS_THEME[th])===F.weight)&&
         expected.tactility.every(id=>FEATURE_FAMILY[id]==="tactility"&&featureColor(F,id,CANVAS_THEME[th])===F.tactility)&&
         expected.separate.every(id=>FEATURE_FAMILY[id]==="separate"&&featureColor(F,id,CANVAS_THEME[th])===F.travel);
@@ -412,7 +413,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       setFeatureFocus("weightIndex");
       const weightActive=["weightIndex","collapse","ramp","pcw"].every(id=>featureFocusState(id)==="active")&&
         ["tactilityIndex","bottom","drop","dropRate","steep","travel"].every(id=>featureFocusState(id)==="muted")&&
-        featureFillAlpha("pcw")>0&&featureFillAlpha("pcw")<=.1;
+        featureFocused("pcw")&&featureWidth("pcw",1.3)>1.3;
       const weightDom=[...document.querySelectorAll('#statsOut [data-family="weight"] [data-feature]')].every(node=>node.dataset.focusState==="active")&&
         [...document.querySelectorAll('#statsOut [data-family="tactility"] [data-feature]')].every(node=>node.dataset.focusState==="muted");
       setFeatureFocus("tactilityIndex");
@@ -659,12 +660,12 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     const expectedX=left+(st.weightIndex/100)*(right-left);
     const expectedY=bottom-(st.tactilityIndex/100)*(bottom-top);
     return finitePoint(point)&&Math.abs(point.x-expectedX)<1e-9&&Math.abs(point.y-expectedY)<1e-9&&
-      point.recordId&&point.tip.includes(`Weight Index ${st.weightIndex.toFixed(1)}`)&&
-      point.tip.includes(`Tactility Index ${st.tactilityIndex.toFixed(1)}`)&&
+      point.recordId&&point.tip.includes(`Weight Index Percentile ${st.weightIndex.toFixed(1)}`)&&
+      point.tip.includes(`Tactility Index Percentile ${st.tactilityIndex.toFixed(1)}`)&&
       !/force-wall/i.test(point.tip)&&!/NaN|Infinity/.test(point.tip);
   });
   const scatterLabelsAndAxes=["Weight Index (0–100)","Tactility Index (0–100)",
-    ...scatterPoints.map(point=>point.name)].every(label=>paintedText.includes(label));
+    ...scatterPoints.map((point,i)=>String(i+1)+". "+point.name)].every(label=>paintedText.includes(label));
   const scatterKeepsWallSeparate=!paintedText.some(text=>/force-wall/i.test(text))&&
     normalLines.some(row=>row[0]==="Detected force-wall onset");
   const hoverPoint=scatterPoints[0];
@@ -680,8 +681,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const scatterHoverLinked=w.eval("hoverKey")===hoverPoint.key&&
     !!w.document.querySelector(`#readout tr[data-key="${hoverPoint.key}"]`)?.classList.contains("hl")&&
     scatterTooltip.includes(hoverPoint.name)&&
-    scatterTooltip.includes(`Weight Index ${hoverStats.weightIndex.toFixed(1)}`)&&
-    scatterTooltip.includes(`Tactility Index ${hoverStats.tactilityIndex.toFixed(1)}`)&&
+    scatterTooltip.includes(`Weight Index Percentile ${hoverStats.weightIndex.toFixed(1)}`)&&
+    scatterTooltip.includes(`Tactility Index Percentile ${hoverStats.tactilityIndex.toFixed(1)}`)&&
     !/force-wall/i.test(scatterTooltip);
 
   // Every comparison mode uses the same fixed chart height, independent of
@@ -711,7 +712,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       const expectedX=mobileLeft+(st.weightIndex/100)*(mobileRight-mobileLeft);
       const expectedY=mobileBottom-(st.tactilityIndex/100)*(mobileBottom-mobileTop);
       return Math.abs(point.x-expectedX)<1e-9&&Math.abs(point.y-expectedY)<1e-9;
-    })&&paintedText.includes("Weight vs Tactility Indices")&&
+    })&&paintedText.includes("Weight vs tactility")&&
     paintedText.includes("Weight Index (0–100)")&&
     paintedText.includes("Tactility Index (0–100)");
   Object.defineProperty(w.HTMLCanvasElement.prototype,"clientWidth",{
@@ -751,8 +752,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const wallNullLines=w.eval(`statLines(sets.get(${JSON.stringify(primarySet)}))`);
   const wallNullGroups=w.eval(`statGroups(sets.get(${JSON.stringify(primarySet)}))`);
   const wallNullSafe=wallNullLines.some(row=>row[0]==="Detected force-wall onset"&&row[1]==="Not detected")&&
-    wallNullLines.some(row=>row[0]==="Weight Index"&&/^\d+\.\dth percentile$/.test(row[1]))&&
-    wallNullLines.some(row=>row[0]==="Tactility Index"&&/^\d+\.\dth percentile$/.test(row[1]))&&
+    wallNullLines.some(row=>row[0]==="Weight Index"&&/^Percentile \d+\.\d$/.test(row[1]))&&
+    wallNullLines.some(row=>row[0]==="Tactility Index"&&/^Percentile \d+\.\d$/.test(row[1]))&&
     paintedText.includes("DETECTED FORCE-WALL ONSET")&&paintedText.includes("Not detected");
   const simplifiedNullWallSafe=JSON.stringify(wallNullGroups.flatMap(group=>[
       ...(group.index?[group.index[0]]:[]),...group.rows.map(row=>row[0])]))===JSON.stringify(simplifiedMetricOrder)&&
@@ -804,7 +805,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const partNames=parts.map(row=>w.eval(`selectedName(sets.get(${JSON.stringify(row.set)}))`));
   const partScatterExcluded=partScatterPoints.length===0&&
     paintedText.some(text=>/^Not calibrated:/.test(text)&&partNames.every(name=>text.includes(name)))&&
-    paintedText.some(text=>/not calibrated or available for this selection/i.test(text));
+    paintedText.some(text=>/not calibrated or unavailable/i.test(text));
 
   w.eval('showSub("parts");clearSelectionAll();chartMode="curves";render()');
   w.document.querySelector('#modeToggle [data-m="profileTravel"]').click();
@@ -823,13 +824,91 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   const partsComparisonLoad=partModeAutoLoads&&partLoadAllButton&&
     new URL(w.location.href).searchParams.get("sel")==="all-parts";
 
+  // A matching record id may change the interpretation, never the source set.
+  w.eval('clearSelectionAll();showSub("comp");chartMode="curves";render()');
+  w.history.replaceState(null,"","/?sel=Topre_R2_45g@bt_0075,Topre_R1_45g@bt_0075");
+  await w.eval("applySelParam()");
+  const validBinding=w.eval('selected.length===1&&selected[0]==="Topre_R1_45g"&&sets.get(selected[0]).record_id==="bt_0075"');
+  w.eval('clearSelectionAll()');
+  w.history.replaceState(null,"","/?sel=all-domes");
+  await w.eval("applySelParam()");
+  const fleetRespectsLimit=w.eval('isDerivedComparisonMode()&&selected.length===68')&&
+    !document.getElementById("snapshotNote").textContent.includes("read unavailable");
+  runQuery("#sbFilters","Topre R2");
+  const selectedFilterMatches=[...document.querySelectorAll("#setlist .item:not(.family):not(.filter-hidden)")].length===3&&
+    w.eval("selected.length")===68;
+  runQuery("#sbFilters","");
+  if(!document.querySelector('#readout [data-c="turnaround"]'))document.getElementById("roMore").click();
+  const readoutRange=()=>JSON.stringify([...document.querySelectorAll("#readout tbody tr")].map(tr=>rangeByKey.get(tr.dataset.key)));
+  const sortReadout=()=>document.querySelector('#readout [data-c="turnaround"]').click();
+  document.querySelector("#readout .tblwrap").scrollLeft=117;
+  sortReadout();
+  const readoutAscending=readoutRange()===JSON.stringify(expectedRanges)&&document.querySelector("#readout .tblwrap").scrollLeft===117;
+  sortReadout();
+  const readoutSort=readoutAscending&&readoutRange()===JSON.stringify(expectedRanges.slice().reverse())&&
+    document.activeElement.dataset.c==="turnaround";
+  w.eval('clearSelectionAll();chartMode="curves";GRAPH_DISPLAY.style="detailed";render()');
+  await w.eval('toggleSet("DynaCaps_Light_35g")');
+  paintedCalls.length=0;
+  w.eval('drawScene(ctx,336,520)');
+  const compactSlopes=paintedCalls.filter(c=>/^(RAMP|STEEPEST DROP)  .+ gf\/mm$/.test(c.text));
+  const separateSlopes=compactSlopes.length===2&&compactSlopes[0].x<compactSlopes[1].x&&
+    compactSlopes.every(c=>c.y>w.eval('forceCurveHeaderLayout(336).headerBottom')&&c.y<w.eval('forceCurveHeaderLayout(336).plotTop')-10);
+  w.eval("render()");
+  paintedText.length=0;
+  w.eval("exportPNG()");
+  const offScaleTurnaround=w.eval('XMAX===4.5&&!ANNOT_HITS.some(hit=>hit.feature==="turnaround")')&&
+    document.getElementById("statsOut").textContent.includes("Off-scale turnaround")&&
+    paintedText.some(t=>t.includes("Off-scale turnaround"))&&document.getElementById("chartSummary").textContent.includes("3.93 mm");
+  document.getElementById("subTests").click();
+  await w.eval('toggleSet("Topre_R1_45g")');
+  const testsIsolated=document.getElementById("statsOut").style.display==="none"&&
+    document.querySelector(".readout").style.display==="none"&&
+    document.getElementById("subTests").getAttribute("aria-pressed")==="true"&&
+    [...document.querySelectorAll("#filtPanel input[data-r]")].every(x=>x.step==="any"&&x.getAttribute("aria-label"));
+  const pendingDomes=document.querySelectorAll("#testsView .assembly-flag").length;
+  document.querySelector('#testsView [data-k="part_assembly"]').click();
+  const pendingParts=document.querySelectorAll("#testsView .assembly-flag").length;
+  w.eval('showSub("parts");clearSelectionAll()');
+  await w.eval('toggleSet("DynaCaps_Parts")');
+  const annotation=document.getElementById("assemblyCaution");
+  const pendingShown=!annotation.hidden&&annotation.textContent.includes("Full DynaCaps assembly assumed");
+  paintedText.length=0;w.eval("exportPNG()");
+  const metadataCaveats=pendingDomes===3&&pendingParts===7&&pendingShown&&paintedText.includes(annotation.textContent);
+  w.eval('showSub("comp");clearSelectionAll();GRAPH_DISPLAY.style="simplified"');
+  await w.eval('toggleSet("DynaCaps_Medium_45g")');
+  const neutralSwatch=w.eval('getColor(sets.get(selected[0]))===FEAT[theme].curve');
+  const traceChecks=w.eval(`(()=>{
+    const sample=EMBEDDED[selected[0]].p,stroke=unpackStroke(sample);
+    if(!matchesPackedStroke(stroke,sample))return false;
+    const wrong={x:stroke.x.slice(),F:stroke.F.slice()};
+    wrong.F[42]+=.006;
+    if(matchesPackedStroke(wrong,sample))return false;
+    wrong.F[42]=stroke.F[42];wrong.x[42]+=.005;
+    return !matchesPackedStroke(wrong,sample)&&!matchesPackedStroke({x:stroke.x.slice(1),F:stroke.F.slice(1)},sample);
+  })()`);
+  await w.eval('toggleSet("Astro_Domes_Pepper_50g")');
+  const distinctSeries=neutralSwatch&&w.eval('["dark","light"].every(t=>new Set(displayList().map(s=>getColorT(s,t))).size===1)&&new Set(displayList().map(seriesName)).size===2&&shapes[0]!==shapes[1]&&byId("keyList").children.length===2');
+  Object.defineProperty(w.HTMLCanvasElement.prototype,"clientWidth",{configurable:true,get(){return 336;}});
+  Object.defineProperty(w.HTMLCanvasElement.prototype,"clientHeight",{configurable:true,get(){return 520;}});
+  w.eval('chartMode="profileTravel";render()');
+  const livePoints=w.eval("JSON.stringify(TRAVEL_PTS)");
+  paintedCalls.length=0;w.eval("exportPNG()");
+  const narrowExport=livePoints===w.eval("JSON.stringify(TRAVEL_PTS)")&&
+    paintedCalls.some(call=>call.text.includes("exported ")&&call.x+call.text.length*6<=920);
+  w.eval('chartMode="curves";render()');paintedCalls.length=0;w.eval("exportPNG()");
+  const separateLegend=paintedCalls.some(call=>call.text==="DynaCaps Medium 45g"&&call.y>600)&&
+    paintedCalls.some(call=>call.text==="Astro Domes Pepper 50g"&&call.y>600);
+
   const releasedWalls=rows.map(row=>row.tv).filter(Number.isFinite);
   const furthestWall=Math.max(4.0,...releasedWalls);
   const expectedAxis=furthestWall<=4.0+1e-9?4.0:Math.ceil(furthestWall*2-1e-9)/2;
   const noRetiredCanvasValues=!paintedText.some(text=>/PRESS WORK|NORM\. DROP|COLLAPSE-TO-VALLEY|^VALLEY$|gf\s*@\s*\d/i.test(text));
   const out={
     sharedNameSearch,turnaroundSort,tableComparisonRepaints,assemblyTooltips,
-    reviewBanner:build.mode==="review"&&build.bench_build==="fc-3.5.1-review.1"&&
+    validBinding,fleetRespectsLimit,selectedFilterMatches,readoutSort,offScaleTurnaround,testsIsolated,
+    metadataCaveats,distinctSeries,narrowExport,separateLegend,traceChecks,separateSlopes,
+    reviewBanner:build.mode==="review"&&build.bench_build==="fc-3.5.2-review.1"&&
       dom.window.document.getElementById("reviewBanner").textContent.includes("complete frozen retest fleet")&&
       dom.window.document.getElementById("reviewBanner").textContent.includes("not deployed"),
     identitiesVisible:dom.window.document.getElementById("identityGrid").textContent.includes(build.data_identity),
