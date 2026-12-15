@@ -1240,7 +1240,6 @@ function dismissPoint(){
   canvas.focus({preventScroll:true});
 }
 function startProof(){
-  if(self!==top)document.querySelector(".title h1").textContent="Force Curve Bench";
   byId("subTests").addEventListener("click",()=>{
     if(testsKind!==benchKind){testsKind=benchKind;renderFilters();renderTests();}
   });

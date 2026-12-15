@@ -5,7 +5,7 @@
       "bench_build": "fc-3.5.2",
       "package_id": "force-curve-bench-fc-3.5.2",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "eb2f50466db1481c8b0bdb8d7517119446f29d5b689b3821e8e99f64c0eceda9"
+      "sha256": "798858dae0e7d6dd00ce86461ebfd985b8711ef1290c07ef94eba0a7e0f5d603"
     },
     "historical_fc34": {
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST.json",
@@ -799,10 +799,10 @@
       "sha256": "c00db353a4f1587a4a4e3d7df67bec1c8861301cc60c265972f8e8694960a81a"
     },
     {
-      "bytes": 7493,
+      "bytes": 8888,
       "component": "force_curve_component_manifest",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "eb2f50466db1481c8b0bdb8d7517119446f29d5b689b3821e8e99f64c0eceda9"
+      "sha256": "798858dae0e7d6dd00ce86461ebfd985b8711ef1290c07ef94eba0a7e0f5d603"
     },
     {
       "bytes": 10389,
@@ -3853,10 +3853,10 @@
       "sha256": "1431206bbf3bbf64c7671dc542b5f7829d029f7bc7c915f66ad8e5b3660c1236"
     },
     {
-      "bytes": 211877,
-      "component": "parts_library_preserved",
+      "bytes": 289134,
+      "component": "parts_library_style_only",
       "path": "dome-lab-parts.html",
-      "sha256": "9fca852ce2a50a9c5aaa5dcd089c639846e41d8298dd90b4b597321e01c198ec"
+      "sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd"
     },
     {
       "bytes": 27343,
@@ -3910,13 +3910,13 @@
       "bytes": 327,
       "component": "force_curve_generated",
       "path": "generated/exclusion_manifest.json",
-      "sha256": "9d9c092d28e7a4c9722ab045d9ce20a4dcdc2c9ef5ad33f6a42cc37b37ff793e"
+      "sha256": "5a30a450e145a902b288a1f32d34f28ad07c27e3b9b8046dc8c9345588ad3489"
     },
     {
       "bytes": 11701,
       "component": "force_curve_generated",
       "path": "generated/generated_manifest.json",
-      "sha256": "6c2f9fd498ceff68c17c1e4b4d36b59a6ef9cae0ed837850d8b036e8a1d5e749"
+      "sha256": "cf5337ac074543b70c8256caf2ebf75c2b485d8fd7ce5bd649215076158e6361"
     },
     {
       "bytes": 450124,
@@ -4405,10 +4405,10 @@
       "sha256": "0756e49091dfc725574b4e75f5a2b0a8dc5d2bcee277dfea3ce33c2fa1e6cb0b"
     },
     {
-      "bytes": 211877,
-      "component": "parts_library_preserved",
+      "bytes": 289134,
+      "component": "parts_library_style_only",
       "path": "generated/packs/picker.staged.html",
-      "sha256": "9fca852ce2a50a9c5aaa5dcd089c639846e41d8298dd90b4b597321e01c198ec"
+      "sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd"
     },
     {
       "bytes": 46917,
@@ -4429,10 +4429,10 @@
       "sha256": "397580319dae678006bd5214510a6cfaad64d15fd72b281bbe83790f2e9c56b1"
     },
     {
-      "bytes": 830530,
+      "bytes": 830445,
       "component": "force_curve_generated",
       "path": "generated/packs/viewer.staged.html",
-      "sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447"
+      "sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39"
     },
     {
       "bytes": 375264,
@@ -4486,7 +4486,7 @@
       "bytes": 29115,
       "component": "force_curve_generated",
       "path": "generated/schema_meta.staged.json",
-      "sha256": "40454cece4996e9e6ffb9d3295d6216be8bd7484172ca25e1ec0578f3de10d86"
+      "sha256": "06841e730c32803151d640d9aa5324e9de08b75a56e409e2a14cf27fa65a9313"
     },
     {
       "bytes": 21781,
@@ -4747,10 +4747,10 @@
       "sha256": "99b5077b9e1379f891ab55ada9d182c3eff8ea0d41d7339fe2bb720c8e94a382"
     },
     {
-      "bytes": 713351,
+      "bytes": 713266,
       "component": "force_curve_overlay",
       "path": "generator/domelab_pipeline/release_reference/index.release.html",
-      "sha256": "4974ff2ac5f124d0b002af94d38fb75999c1615214d8e0dce2696a8f770d3abf"
+      "sha256": "437fb5eebca55ec257415912804de960c363a6c48ce5aba7ccb73d2580a546f2"
     },
     {
       "bytes": 737,
@@ -5053,10 +5053,10 @@
       "sha256": "5259abe5a69d427c3c401dd8f0ae4f176ff19c1046f152d756cf77a3dc73aca0"
     },
     {
-      "bytes": 830530,
+      "bytes": 830445,
       "component": "force_curve_entrypoint",
       "path": "index.html",
-      "sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447"
+      "sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39"
     },
     {
       "bytes": 49426,
@@ -5067,14 +5067,12 @@
   ],
   "generation_attestation": {
     "artifact_count": 104,
-    "bytes": 4231316,
-    "config_hash": "7affa20bd45df305480c0d45c2efe8e1a88b757e51c0395c3c9de986eff51a88",
-    "exclusion_manifest_sha256": "9d9c092d28e7a4c9722ab045d9ce20a4dcdc2c9ef5ad33f6a42cc37b37ff793e",
+    "bytes": 4231231,
+    "config_hash": "9b3ceacd9ef4f4ac8562dced7ebd394d386df4b115cae26f819975b6991f4708",
+    "exclusion_manifest_sha256": "5a30a450e145a902b288a1f32d34f28ad07c27e3b9b8046dc8c9345588ad3489",
     "generator_source_hash": "1abdbced0557d28b577d166c075e041f5054fedd6bcdf7d0d6b66355678bdd8c",
     "parity_report_sha256": "de0b33578837a01efa4885310dded23a50c85b1878b80fecd7e901e7ce5a3bbc",
-    "preserved_from_lib61_base": [
-      "packs/picker.staged.html"
-    ],
+    "preserved_from_lib61_base": [],
     "published_from_stage": [
       "exclusion_manifest.json",
       "packs/viewer.staged.html",
@@ -5082,12 +5080,15 @@
       "schema_meta.staged.json"
     ],
     "published_generated_tree": "composed_hybrid",
-    "release_reference_hash": "7b84b26f668a616d060dc327245c0da3c96b8b21b21eb9574e89833c6d4286b1",
-    "schema_meta_sha256": "40454cece4996e9e6ffb9d3295d6216be8bd7484172ca25e1ec0578f3de10d86",
-    "sealed_generated_manifest_sha256": "edd4d21fd6393fc6c9cb5b3e1099975fb15eab000620eda20786a2e3cee16813",
-    "tree_sha256": "11f4df9cc0246663bb0d9df857fe5c9d8d79565e4c27450675e296f30e30d3a2",
+    "release_reference_hash": "ee5cbbb9af01f69939a0d218c2b2ece4cf95738c30b1bf073e92c25f7e436eee",
+    "schema_meta_sha256": "06841e730c32803151d640d9aa5324e9de08b75a56e409e2a14cf27fa65a9313",
+    "sealed_generated_manifest_sha256": "58e6dbfce8b23c5e059e79ab415f2fe3c1a003b78f14220ff26614d684dc560f",
+    "styled_from_lib61_base": [
+      "packs/picker.staged.html"
+    ],
+    "tree_sha256": "a6170f91850b55af4920cdb63982983f506a78aeaabe7b7c48444cbeca350491",
     "validation": "byte_identical_full_regeneration_from_declared_source_and_cache",
-    "viewer_sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447",
+    "viewer_sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39",
     "viewer_vtests_sha256": "cca1c3da726f97d2853c8369f7b3562b5ac10081535d839538f93327cd62d42a"
   },
   "inventory": {
@@ -5115,9 +5116,11 @@
       "documentation/research-paper/README.md",
       "documentation/subjective-pilot/SHA256SUMS.json",
       "documentation/subjective-pilot/index.html",
+      "dome-lab-parts.html",
       "ec-switch-explorer.html",
       "generated/exclusion_manifest.json",
       "generated/generated_manifest.json",
+      "generated/packs/picker.staged.html",
       "generated/packs/viewer.staged.html",
       "generated/packs/viewer_vtests.json",
       "generated/schema_meta.staged.json",
@@ -5141,6 +5144,23 @@
     "package_id": "force-curve-bench-site-fc-3.5.1",
     "sha256sums_sha256": "dc67f2bbb02dcabeb79645a6e04cecf134aa1f18d37d873a5c2d515bf3b6e62e"
   },
+  "presentation_overlay": {
+    "added_css_sha256": "07d9eb94dac790bb6d993b722666919906b1e1a70f762c78f65c2ed0b71d5edf",
+    "base_commit": "d49d527f7424d3eac351c569a987ea2612d7f70d",
+    "base_manifest_sha256": "8a51ffc38993719167a54d5a1bda42ad6e6008a68b301cb85f842e6684fe238c",
+    "change": "Library: remove the embedded title override. Builder: one CSS-only insertion; no script, markup or data changes.",
+    "id": "R5",
+    "intermediate_sha256sums": "d388f7c864f37da3bb7681457e1265ec30c4aa00ecbb28ae8545ba4a5c496b42",
+    "intermediate_site_sha256": "aca9001854e636673b4f5eaf0927e909362cd65aa379d6cda44ad5884491f04f",
+    "parts_html_sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd",
+    "paths": [
+      "dome-lab-parts.html",
+      "generated/packs/picker.staged.html"
+    ],
+    "pre_style_sha256": "9fca852ce2a50a9c5aaa5dcd089c639846e41d8298dd90b4b597321e01c198ec",
+    "scope": "Presentation only. Generation attestation describes the underlying release stage before the CSS overlay.",
+    "verification": "Regenerate fc-3.5.2 with the shipped Library template and verify that clean intermediate using build_force_curve_patch.py. Then apply the exact marked inline R5 style addition immediately before the closing style tag in the two listed files. The original verifier rejects the installed visual layer by design."
+  },
   "protection_contract": {
     "canonical_evidence": {
       "bytes": 25783815,
@@ -5151,9 +5171,9 @@
     "ec_switch_explorer_sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03",
     "historical_force_manifest_sha256": "a829b373765b914decd1c7a99ebe0781a22769542fa1df92e99bd4a748588478",
     "parts_library": {
-      "bytes": 423754,
+      "bytes": 578268,
       "file_count": 2,
-      "sha256": "64d061863d0dd133e6b4396b2ec58dd2edfab648ff9485e43e048b75f5ca613b"
+      "sha256": "f666ba0f889815eda31c7ccfc78413bbfb236874bcf4d4d6580186b32b6fa70e"
     },
     "raw_csv_paths": {
       "bytes": 10926489,
@@ -5175,7 +5195,7 @@
       "path": "dome-lab-parts.html",
       "presentation_role": "public_release",
       "release_eligible": true,
-      "sha256": "9fca852ce2a50a9c5aaa5dcd089c639846e41d8298dd90b4b597321e01c198ec"
+      "sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd"
     },
     "ec_switch_explorer": {
       "build": "cad-04.2",
@@ -5191,7 +5211,7 @@
       "path": "index.html",
       "presentation_role": "public_release",
       "release_eligible": true,
-      "sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447"
+      "sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39"
     }
   }
 }

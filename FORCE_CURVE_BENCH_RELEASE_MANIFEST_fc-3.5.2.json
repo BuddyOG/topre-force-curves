@@ -100,17 +100,17 @@
     {
       "bytes": 327,
       "path": "generated/exclusion_manifest.json",
-      "sha256": "9d9c092d28e7a4c9722ab045d9ce20a4dcdc2c9ef5ad33f6a42cc37b37ff793e"
+      "sha256": "5a30a450e145a902b288a1f32d34f28ad07c27e3b9b8046dc8c9345588ad3489"
     },
     {
       "bytes": 11701,
       "path": "generated/generated_manifest.json",
-      "sha256": "6c2f9fd498ceff68c17c1e4b4d36b59a6ef9cae0ed837850d8b036e8a1d5e749"
+      "sha256": "cf5337ac074543b70c8256caf2ebf75c2b485d8fd7ce5bd649215076158e6361"
     },
     {
-      "bytes": 830530,
+      "bytes": 830445,
       "path": "generated/packs/viewer.staged.html",
-      "sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447"
+      "sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39"
     },
     {
       "bytes": 85002,
@@ -120,7 +120,7 @@
     {
       "bytes": 29115,
       "path": "generated/schema_meta.staged.json",
-      "sha256": "40454cece4996e9e6ffb9d3295d6216be8bd7484172ca25e1ec0578f3de10d86"
+      "sha256": "06841e730c32803151d640d9aa5324e9de08b75a56e409e2a14cf27fa65a9313"
     },
     {
       "bytes": 98819,
@@ -128,9 +128,9 @@
       "sha256": "f6526677c6ff15e9ea005ebd3bbf76be0ebf04ce06d2edfb62920e0aa01747b7"
     },
     {
-      "bytes": 713351,
+      "bytes": 713266,
       "path": "generator/domelab_pipeline/release_reference/index.release.html",
-      "sha256": "4974ff2ac5f124d0b002af94d38fb75999c1615214d8e0dce2696a8f770d3abf"
+      "sha256": "437fb5eebca55ec257415912804de960c363a6c48ce5aba7ccb73d2580a546f2"
     },
     {
       "bytes": 11084,
@@ -153,21 +153,19 @@
       "sha256": "3aa90138bb8c059c9f4a62e1addc524927b3e9f693c2e7130428c0e4e7ee9a93"
     },
     {
-      "bytes": 830530,
+      "bytes": 830445,
       "path": "index.html",
-      "sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447"
+      "sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39"
     }
   ],
   "generation_attestation": {
     "artifact_count": 104,
-    "bytes": 4231316,
-    "config_hash": "7affa20bd45df305480c0d45c2efe8e1a88b757e51c0395c3c9de986eff51a88",
-    "exclusion_manifest_sha256": "9d9c092d28e7a4c9722ab045d9ce20a4dcdc2c9ef5ad33f6a42cc37b37ff793e",
+    "bytes": 4231231,
+    "config_hash": "9b3ceacd9ef4f4ac8562dced7ebd394d386df4b115cae26f819975b6991f4708",
+    "exclusion_manifest_sha256": "5a30a450e145a902b288a1f32d34f28ad07c27e3b9b8046dc8c9345588ad3489",
     "generator_source_hash": "1abdbced0557d28b577d166c075e041f5054fedd6bcdf7d0d6b66355678bdd8c",
     "parity_report_sha256": "de0b33578837a01efa4885310dded23a50c85b1878b80fecd7e901e7ce5a3bbc",
-    "preserved_from_lib61_base": [
-      "packs/picker.staged.html"
-    ],
+    "preserved_from_lib61_base": [],
     "published_from_stage": [
       "exclusion_manifest.json",
       "packs/viewer.staged.html",
@@ -175,12 +173,15 @@
       "schema_meta.staged.json"
     ],
     "published_generated_tree": "composed_hybrid",
-    "release_reference_hash": "7b84b26f668a616d060dc327245c0da3c96b8b21b21eb9574e89833c6d4286b1",
-    "schema_meta_sha256": "40454cece4996e9e6ffb9d3295d6216be8bd7484172ca25e1ec0578f3de10d86",
-    "sealed_generated_manifest_sha256": "edd4d21fd6393fc6c9cb5b3e1099975fb15eab000620eda20786a2e3cee16813",
-    "tree_sha256": "11f4df9cc0246663bb0d9df857fe5c9d8d79565e4c27450675e296f30e30d3a2",
+    "release_reference_hash": "ee5cbbb9af01f69939a0d218c2b2ece4cf95738c30b1bf073e92c25f7e436eee",
+    "schema_meta_sha256": "06841e730c32803151d640d9aa5324e9de08b75a56e409e2a14cf27fa65a9313",
+    "sealed_generated_manifest_sha256": "58e6dbfce8b23c5e059e79ab415f2fe3c1a003b78f14220ff26614d684dc560f",
+    "styled_from_lib61_base": [
+      "packs/picker.staged.html"
+    ],
+    "tree_sha256": "a6170f91850b55af4920cdb63982983f506a78aeaabe7b7c48444cbeca350491",
     "validation": "byte_identical_full_regeneration_from_declared_source_and_cache",
-    "viewer_sha256": "e325657b1272c946a0bd78e47422d3a32dcd2d7407c91d20f96acd91c97fc447",
+    "viewer_sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39",
     "viewer_vtests_sha256": "cca1c3da726f97d2853c8369f7b3562b5ac10081535d839538f93327cd62d42a"
   },
   "manifest_version": 1,
@@ -191,6 +192,23 @@
     "manifest_sha256": "0865792ce03e24f0765f832ace81e2e85c2676f4aeefdb112458d5ea78b128d8",
     "package_id": "force-curve-bench-site-fc-3.5.1",
     "sha256sums_sha256": "dc67f2bbb02dcabeb79645a6e04cecf134aa1f18d37d873a5c2d515bf3b6e62e"
+  },
+  "presentation_overlay": {
+    "added_css_sha256": "07d9eb94dac790bb6d993b722666919906b1e1a70f762c78f65c2ed0b71d5edf",
+    "base_commit": "d49d527f7424d3eac351c569a987ea2612d7f70d",
+    "base_manifest_sha256": "8a51ffc38993719167a54d5a1bda42ad6e6008a68b301cb85f842e6684fe238c",
+    "change": "Library: remove the embedded title override. Builder: one CSS-only insertion; no script, markup or data changes.",
+    "id": "R5",
+    "intermediate_sha256sums": "d388f7c864f37da3bb7681457e1265ec30c4aa00ecbb28ae8545ba4a5c496b42",
+    "intermediate_site_sha256": "aca9001854e636673b4f5eaf0927e909362cd65aa379d6cda44ad5884491f04f",
+    "parts_html_sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd",
+    "paths": [
+      "dome-lab-parts.html",
+      "generated/packs/picker.staged.html"
+    ],
+    "pre_style_sha256": "9fca852ce2a50a9c5aaa5dcd089c639846e41d8298dd90b4b597321e01c198ec",
+    "scope": "Presentation only. Generation attestation describes the underlying release stage before the CSS overlay.",
+    "verification": "Regenerate fc-3.5.2 with the shipped Library template and verify that clean intermediate using build_force_curve_patch.py. Then apply the exact marked inline R5 style addition immediately before the closing style tag in the two listed files. The original verifier rejects the installed visual layer by design."
   },
   "publication": {
     "canonical_public_url": "https://buddyog.github.io/topre-force-curves/",
