@@ -105,7 +105,7 @@
     {
       "bytes": 11701,
       "path": "generated/generated_manifest.json",
-      "sha256": "cf5337ac074543b70c8256caf2ebf75c2b485d8fd7ce5bd649215076158e6361"
+      "sha256": "344ab4155c0389bd875e3ca9122b49d090b725631c54748baf86667d99dc0024"
     },
     {
       "bytes": 830445,
@@ -183,6 +183,21 @@
     "validation": "byte_identical_full_regeneration_from_declared_source_and_cache",
     "viewer_sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39",
     "viewer_vtests_sha256": "cca1c3da726f97d2853c8369f7b3562b5ac10081535d839538f93327cd62d42a"
+  },
+  "iframe_height_overlay": {
+    "base_commit": "41c03af37d29405285f3743470a6d0c47935d40d",
+    "base_manifest_sha256": "61f10c4bea76c83865bf5f56f73b77b04956b143ac0c098b8e40671eb594be48",
+    "change": "EC Parts Builder: measure natural body height, rounded up, instead of the larger of body and viewport scroll heights. Iframe only.",
+    "from": "var raw=Math.max(document.body.scrollHeight||0,document.documentElement.scrollHeight||0);",
+    "id": "R6",
+    "parts_html_sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c",
+    "paths": [
+      "dome-lab-parts.html",
+      "generated/packs/picker.staged.html"
+    ],
+    "previous_sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd",
+    "to": "var raw=Math.ceil(document.body.getBoundingClientRect().height);",
+    "verification": "Apply this one substitution once per named R5 file. All other app bytes, origin rules and 400 to 20000 px bounds stay identical."
   },
   "manifest_version": 1,
   "package_id": "force-curve-bench-fc-3.5.2",

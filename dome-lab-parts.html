@@ -1937,7 +1937,7 @@ function requestEmbedHeight(){
   }catch(_error){}
   sendHeight=function(){
     if(!embedOrigin)return;
-    var raw=Math.max(document.body.scrollHeight||0,document.documentElement.scrollHeight||0);
+    var raw=Math.ceil(document.body.getBoundingClientRect().height);
     var height=Math.max(400,Math.min(20000,raw));
     try{parent.postMessage({type:"ukdl-height",h:height},embedOrigin);}catch(_error){}
   };

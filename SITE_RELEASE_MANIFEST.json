@@ -5,7 +5,7 @@
       "bench_build": "fc-3.5.2",
       "package_id": "force-curve-bench-fc-3.5.2",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "798858dae0e7d6dd00ce86461ebfd985b8711ef1290c07ef94eba0a7e0f5d603"
+      "sha256": "1db377eff20e08957b2ecd4676ed9565341c75bfe4bd5b581cc50b3cce8bbf0c"
     },
     "historical_fc34": {
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST.json",
@@ -799,10 +799,10 @@
       "sha256": "c00db353a4f1587a4a4e3d7df67bec1c8861301cc60c265972f8e8694960a81a"
     },
     {
-      "bytes": 8888,
+      "bytes": 9857,
       "component": "force_curve_component_manifest",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "798858dae0e7d6dd00ce86461ebfd985b8711ef1290c07ef94eba0a7e0f5d603"
+      "sha256": "1db377eff20e08957b2ecd4676ed9565341c75bfe4bd5b581cc50b3cce8bbf0c"
     },
     {
       "bytes": 10389,
@@ -3853,10 +3853,10 @@
       "sha256": "1431206bbf3bbf64c7671dc542b5f7829d029f7bc7c915f66ad8e5b3660c1236"
     },
     {
-      "bytes": 289134,
-      "component": "parts_library_style_only",
+      "bytes": 289109,
+      "component": "parts_library_presentation",
       "path": "dome-lab-parts.html",
-      "sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd"
+      "sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c"
     },
     {
       "bytes": 27343,
@@ -3916,7 +3916,7 @@
       "bytes": 11701,
       "component": "force_curve_generated",
       "path": "generated/generated_manifest.json",
-      "sha256": "cf5337ac074543b70c8256caf2ebf75c2b485d8fd7ce5bd649215076158e6361"
+      "sha256": "344ab4155c0389bd875e3ca9122b49d090b725631c54748baf86667d99dc0024"
     },
     {
       "bytes": 450124,
@@ -4405,10 +4405,10 @@
       "sha256": "0756e49091dfc725574b4e75f5a2b0a8dc5d2bcee277dfea3ce33c2fa1e6cb0b"
     },
     {
-      "bytes": 289134,
-      "component": "parts_library_style_only",
+      "bytes": 289109,
+      "component": "parts_library_presentation",
       "path": "generated/packs/picker.staged.html",
-      "sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd"
+      "sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c"
     },
     {
       "bytes": 46917,
@@ -5091,6 +5091,21 @@
     "viewer_sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39",
     "viewer_vtests_sha256": "cca1c3da726f97d2853c8369f7b3562b5ac10081535d839538f93327cd62d42a"
   },
+  "iframe_height_overlay": {
+    "base_commit": "41c03af37d29405285f3743470a6d0c47935d40d",
+    "base_manifest_sha256": "61f10c4bea76c83865bf5f56f73b77b04956b143ac0c098b8e40671eb594be48",
+    "change": "EC Parts Builder: measure natural body height, rounded up, instead of the larger of body and viewport scroll heights. Iframe only.",
+    "from": "var raw=Math.max(document.body.scrollHeight||0,document.documentElement.scrollHeight||0);",
+    "id": "R6",
+    "parts_html_sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c",
+    "paths": [
+      "dome-lab-parts.html",
+      "generated/packs/picker.staged.html"
+    ],
+    "previous_sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd",
+    "to": "var raw=Math.ceil(document.body.getBoundingClientRect().height);",
+    "verification": "Apply this one substitution once per named R5 file. All other app bytes, origin rules and 400 to 20000 px bounds stay identical."
+  },
   "inventory": {
     "manifest_path": "SITE_RELEASE_MANIFEST.json",
     "manifest_scope": "all regular files except SITE_RELEASE_MANIFEST.json and SHA256SUMS",
@@ -5171,9 +5186,9 @@
     "ec_switch_explorer_sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03",
     "historical_force_manifest_sha256": "a829b373765b914decd1c7a99ebe0781a22769542fa1df92e99bd4a748588478",
     "parts_library": {
-      "bytes": 578268,
+      "bytes": 578218,
       "file_count": 2,
-      "sha256": "f666ba0f889815eda31c7ccfc78413bbfb236874bcf4d4d6580186b32b6fa70e"
+      "sha256": "4c96a6e34e89e7d21ac95abfe2b4255665c1805f0bc1adb8756b6624d08e69c1"
     },
     "raw_csv_paths": {
       "bytes": 10926489,
@@ -5195,7 +5210,7 @@
       "path": "dome-lab-parts.html",
       "presentation_role": "public_release",
       "release_eligible": true,
-      "sha256": "c2e205a4095b42a036f820569b6c250f3a4741339180c290bfc7e58b5e3cd1fd"
+      "sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c"
     },
     "ec_switch_explorer": {
       "build": "cad-04.2",
