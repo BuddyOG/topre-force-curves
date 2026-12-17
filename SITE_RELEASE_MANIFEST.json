@@ -5,7 +5,7 @@
       "bench_build": "fc-3.5.2",
       "package_id": "force-curve-bench-fc-3.5.2",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "1db377eff20e08957b2ecd4676ed9565341c75bfe4bd5b581cc50b3cce8bbf0c"
+      "sha256": "9f059d8d48295c2dec3bf6babf376aa6cfc8e78ee6124990c8b468bf4dc3f46a"
     },
     "historical_fc34": {
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST.json",
@@ -799,10 +799,10 @@
       "sha256": "c00db353a4f1587a4a4e3d7df67bec1c8861301cc60c265972f8e8694960a81a"
     },
     {
-      "bytes": 9857,
+      "bytes": 11129,
       "component": "force_curve_component_manifest",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "1db377eff20e08957b2ecd4676ed9565341c75bfe4bd5b581cc50b3cce8bbf0c"
+      "sha256": "9f059d8d48295c2dec3bf6babf376aa6cfc8e78ee6124990c8b468bf4dc3f46a"
     },
     {
       "bytes": 10389,
@@ -877,10 +877,10 @@
       "sha256": "842d16a868e8df394899ee3f75666bdfd799769c65be5de95b18bc5e0ed071bd"
     },
     {
-      "bytes": 21071,
+      "bytes": 20259,
       "component": "force_curve_overlay",
       "path": "README.md",
-      "sha256": "24a0f7fa21f6e6f99188f95df3d88ff0c71020640c7c8fd2848b5d5ecd945295"
+      "sha256": "ef35900233402828cb3388090a256a75cc79d8b143e56a7f02ec2163d3de7a70"
     },
     {
       "bytes": 221191,
@@ -3469,10 +3469,10 @@
       "sha256": "ac6975e6837bc067c7a9c4b5766a67bd15a62bfa1c263395a26a65a46434d379"
     },
     {
-      "bytes": 11026,
+      "bytes": 14234,
       "component": "force_curve_overlay",
       "path": "documentation/EC_PARTS_LIBRARY.md",
-      "sha256": "339d8fbdd1037a5e9ceea88b2cfefb57319119247ffce08772be4d455026dcfc"
+      "sha256": "c5bc634e5bfaad220a6099ab82dd1a584d9fb27de8dccd085bc6798e64768d6f"
     },
     {
       "bytes": 13153,
@@ -3499,10 +3499,10 @@
       "sha256": "fa0a60c52ac0f675df7d9b52bf22ec69c8b2f21f212fd40e36cfff83402727d3"
     },
     {
-      "bytes": 6015,
+      "bytes": 6343,
       "component": "force_curve_overlay",
       "path": "documentation/PUBLIC_RELEASE.md",
-      "sha256": "6c05767bae4aa37bbd545f659afe6bbaac75d65d0a4fb86b8f20d80fda50cdd1"
+      "sha256": "fd99ddd24270a2298be09a979fbba5460132cc7a30a0d054d49a4ff8e156201a"
     },
     {
       "bytes": 19026,
@@ -3511,10 +3511,10 @@
       "sha256": "a03ff1251769c1b652c7590e28554734eca0027a36e1cabf5bfd866e64e3e7f3"
     },
     {
-      "bytes": 6106,
+      "bytes": 5197,
       "component": "force_curve_overlay",
       "path": "documentation/README.md",
-      "sha256": "a059eb34e9f24a37c7e3e925becf20e32869f46382eefa8622800c3785871ce3"
+      "sha256": "756fb59d23822738d15f76bb7fb11fdb31191c9851d33b988cec679ea43a2ce4"
     },
     {
       "bytes": 2252,
@@ -3589,10 +3589,10 @@
       "sha256": "9953ccc393b71ecba59f0f0f4e8556e8189ef238685fc3427dcfe4c4f8e8422a"
     },
     {
-      "bytes": 6235,
+      "bytes": 6271,
       "component": "force_curve_overlay",
       "path": "documentation/SHOPIFY_EMBED.md",
-      "sha256": "85254a717f8352ec5be9c3ef085c6a8580b1a0fc4591c8eaf41fbd575a0effee"
+      "sha256": "71b0c73aaadb8a59f6138e23082e1d80ac8ef0685d39b44fdd70481b35e86c44"
     },
     {
       "bytes": 964,
@@ -3607,10 +3607,10 @@
       "sha256": "d2a1e8431996af863bee5f50d10cd6baa99754a1e761d5b6e4f9a1d6d8086a81"
     },
     {
-      "bytes": 10943,
+      "bytes": 10951,
       "component": "force_curve_overlay",
       "path": "documentation/index.html",
-      "sha256": "06ecc7e8b6d8a08bf8e41bfe58bd6eb81e4398774cc342381fcf569bc5096a17"
+      "sha256": "d36f91c6fa6eee726760181aec3c003b4fd0891e78e610a6c689fa21b1ab5aab"
     },
     {
       "bytes": 4456,
@@ -3853,10 +3853,10 @@
       "sha256": "1431206bbf3bbf64c7671dc542b5f7829d029f7bc7c915f66ad8e5b3660c1236"
     },
     {
-      "bytes": 289109,
-      "component": "parts_library_presentation",
+      "bytes": 314507,
+      "component": "parts_library",
       "path": "dome-lab-parts.html",
-      "sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c"
+      "sha256": "b273be666b278e5e900252f221b4b8ed7fa1bae5d4eeb73adad165d2466e362b"
     },
     {
       "bytes": 27343,
@@ -3916,7 +3916,7 @@
       "bytes": 11701,
       "component": "force_curve_generated",
       "path": "generated/generated_manifest.json",
-      "sha256": "344ab4155c0389bd875e3ca9122b49d090b725631c54748baf86667d99dc0024"
+      "sha256": "2ba13c598fb7378373fc0bdde45ab0738145a6fb1deb66ef7a87cc4ed8a00cc8"
     },
     {
       "bytes": 450124,
@@ -4405,10 +4405,10 @@
       "sha256": "0756e49091dfc725574b4e75f5a2b0a8dc5d2bcee277dfea3ce33c2fa1e6cb0b"
     },
     {
-      "bytes": 289109,
-      "component": "parts_library_presentation",
+      "bytes": 314507,
+      "component": "parts_library",
       "path": "generated/packs/picker.staged.html",
-      "sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c"
+      "sha256": "b273be666b278e5e900252f221b4b8ed7fa1bae5d4eeb73adad165d2466e362b"
     },
     {
       "bytes": 46917,
@@ -5059,6 +5059,24 @@
       "sha256": "b74ff3ab9dff369d2c8e1783971d6d04eac1575b281085552847f6ce0a4b0d39"
     },
     {
+      "bytes": 3949,
+      "component": "parts_library_source",
+      "path": "tools/ec-parts-builder/build.cjs",
+      "sha256": "8a275d3c0c5f36ae4fa203256139c78a6f261e68a2e05297a0a74959475acec1"
+    },
+    {
+      "bytes": 203448,
+      "component": "parts_library_source",
+      "path": "tools/ec-parts-builder/page.html.in",
+      "sha256": "826469c444d28bcf6265245524e67e6505edb33a79975ddc6cc0eb7f702ab01a"
+    },
+    {
+      "bytes": 21667,
+      "component": "parts_library_source",
+      "path": "tools/ec-parts-builder/test.cjs",
+      "sha256": "a2aaeb52af25e6d6e5077862d9c3917110ffcbffb6129423dff743690b18930a"
+    },
+    {
       "bytes": 49426,
       "component": "base_site_preserved",
       "path": "tools/generate_catalog_config.py",
@@ -5152,6 +5170,32 @@
     "root_viewer_source": "generated/packs/viewer.staged.html"
   },
   "package_id": "force-curve-bench-site-fc-3.5.2-combined",
+  "parts_builder_overlay": {
+    "base_commit": "9c100ec482064c83fda25bf096aeee308651fb77",
+    "base_site_manifest_sha256": "a2a0a51005b0db2f2d6436d045f69b9dbf401c974d9b0fcf5e405b6e7cd82d35",
+    "builder_sha256": "b273be666b278e5e900252f221b4b8ed7fa1bae5d4eeb73adad165d2466e362b",
+    "documentation": [
+      "README.md",
+      "documentation/EC_PARTS_LIBRARY.md",
+      "documentation/PUBLIC_RELEASE.md",
+      "documentation/README.md",
+      "documentation/SHOPIFY_EMBED.md",
+      "documentation/index.html"
+    ],
+    "id": "lib-6.2",
+    "paths": [
+      "dome-lab-parts.html",
+      "generated/packs/picker.staged.html"
+    ],
+    "previous_builder_sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c",
+    "scope": "EC Parts Builder only. Active selection, fit rules, travel estimates, measured references and responsive UI; historical generation attestations retained for the base. No change to the Library, Explorer, measurement records or the iframe messaging contract.",
+    "source": [
+      "tools/ec-parts-builder/build.cjs",
+      "tools/ec-parts-builder/test.cjs",
+      "tools/ec-parts-builder/page.html.in"
+    ],
+    "verification": "node tools/ec-parts-builder/build.cjs --check && node tools/ec-parts-builder/test.cjs"
+  },
   "predecessor_site_release": {
     "git_tag": "fc-3.5.1",
     "manifest_path": "SITE_RELEASE_MANIFEST_PRE_FC352.json",
@@ -5186,9 +5230,9 @@
     "ec_switch_explorer_sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03",
     "historical_force_manifest_sha256": "a829b373765b914decd1c7a99ebe0781a22769542fa1df92e99bd4a748588478",
     "parts_library": {
-      "bytes": 578218,
+      "bytes": 629014,
       "file_count": 2,
-      "sha256": "4c96a6e34e89e7d21ac95abfe2b4255665c1805f0bc1adb8756b6624d08e69c1"
+      "sha256": "8011255adcb5e39e6e3df71f90355c39121d7248daf270ab76ab049cba3ce71a"
     },
     "raw_csv_paths": {
       "bytes": 10926489,
@@ -5204,13 +5248,14 @@
   "release_eligible": true,
   "tool_builds": {
     "ec_parts_library": {
-      "build": "lib-6.1",
+      "base_parts_library_source_identity": "2459dde416057d7b51bc209f13548ff9f488360be0ca3cc10ad54c8ecc5d36b3",
+      "build": "lib-6.2",
       "data_repo_commit": "6e86ac1955a0c566c7aae521705e51371992ba8a",
-      "parts_library_source_identity": "2459dde416057d7b51bc209f13548ff9f488360be0ca3cc10ad54c8ecc5d36b3",
+      "parts_library_source_identity": "6c6c82514a4566d24bfdb3da87c250390f119b825f4a508f0f05e43aefee58b7",
       "path": "dome-lab-parts.html",
       "presentation_role": "public_release",
       "release_eligible": true,
-      "sha256": "6296df3f26955aa19267ba79b0be101f01632ef8884b04ccbbc7cc178699c68c"
+      "sha256": "b273be666b278e5e900252f221b4b8ed7fa1bae5d4eeb73adad165d2466e362b"
     },
     "ec_switch_explorer": {
       "build": "cad-04.2",

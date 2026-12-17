@@ -5,7 +5,7 @@ shows measured force curves. This repository contains its viewer, Force Curve
 Bench (`fc-3.5.2`; predecessor `fc-3.5.1`), the measurement evidence, and the research behind the two indices.
 The [EC Switch Explorer](https://buddyog.github.io/topre-force-curves/ec-switch-explorer.html)
 shows how the switch fits together. Its animation is a teaching model, not a measurement.
-Development of the separate EC Parts Builder and other Dome Lab tools is on hold. `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` identify
+The [EC Parts Builder](https://unrealkeyboards.com/pages/topre-ec-parts-library-builder) checks switch and stabilizer combinations. Other Dome Lab development remains on hold. `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS` identify
 the files that belong to this version.
 
 ## Force Curve Bench
@@ -29,7 +29,7 @@ result.
 | Canonical public viewer | [https://buddyog.github.io/topre-force-curves/](https://buddyog.github.io/topre-force-curves/) |
 | Generator integration and regeneration parity | Complete |
 | Force Curve package | `fc-3.5.2` |
-| EC Parts Builder release | `lib-6.1`; tag `ec-parts-lib-6.1`; `release_eligible: true` |
+| EC Parts Builder release | `lib-6.2`; [guide and verification](documentation/EC_PARTS_LIBRARY.md) |
 | EC Parts Builder prepublication record | `lib-6.1-review.1`; completed and superseded by `lib-6.1` |
 | This package’s authority | `SITE_RELEASE_MANIFEST.json` and its `SHA256SUMS` |
 | Protected predecessor authority | `FORCE_CURVE_BENCH_RELEASE_MANIFEST.json`, bound to tag `fc-3.4` |
@@ -52,8 +52,8 @@ frozen scientific payload, run membership, measurements, method, and index
 equations did not change.
 
 The `fc-3.5` site overlay replaces only the Force Curve Bench and its declared
-supporting files. The published `lib-6.1` EC Parts Builder, every raw CSV, and
-the complete canonical-evidence tree remain byte-identical to the preceding
+supporting files. At that release, the `lib-6.1` EC Parts Builder, every raw CSV, and
+the complete canonical-evidence tree remained byte-identical to the preceding
 combined-site release. The deterministic site builder rejects undeclared or
 protected-path changes.
 
@@ -67,29 +67,13 @@ scientific evidence.
 
 ## EC Parts Builder
 
-The repository's `lib-6.1` build is one row-based assembly tool. Its catalog feeds
-contextual part choosers rather than a separate library page. It exposes 11
-component rows, including a top-level 2u stabilizer assembly and an
-independently selectable 2u silencing ring. It has 28 keyboard starters, 4
-manufacturer-parts shortcuts, 10 recorded 2u assemblies, and 68 exact
-dome-specimen measurement mappings. Eligible measured domes carry collapse
-force, Weight Index, Tactility Index, and detected Force-Wall onset.
-
-The starting-point defaults reflect the owner's September 3, 2026 review.
-Manufacturer shortcuts intentionally load no dome, and the Realforce 106U,
-108U, 89U, and 91U intentionally load no separate spacebar stabilizer because
-their short spacebars use the selected 2u assembly. Starting-point defaults
-are assembly aids, not compatibility verdicts.
-
-The lib-6.1 consumer payload contains 241 decision-changing pair edges after
-generic matrix-expanded edges for three part-scoped conical-spring findings
-are suppressed. The affected spring is flagged once on its own row, unrelated
-parts are not blamed, and the whole-build status inherits the finding; genuine
-pair-specific findings remain. The complete 3,570-edge configuration remains
-the audit authority outside the browser. Public results use **Works**, **Works
-with conditions**, **Does not work**, **Not verified**, and the declared
-**Manufacturer matched** fallback. Dome compatibility is outside this engine
-and is labeled **Not evaluated**.
+[Open the standalone Builder](dome-lab-parts.html) or use the [storefront](https://unrealkeyboards.com/pages/topre-ec-parts-library-builder).
+The `lib-6.2` release has 28 keyboard starters, 3 parts kits, 9 recorded 2u
+assemblies, and 68 measured dome references. Each assembly checks its own
+slider, housing and ring. A shared manufacturer is not proof of fit.
+The Builder shows 1u geometric travel and measured force-wall onset separately.
+The [guide](documentation/EC_PARTS_LIBRARY.md) explains the RC1 plunger swap,
+housing-specific clearances, spring exclusions, and measurement limits.
 
 The historical lib-6.0 release exposed 9 component rows, 13 keyboard starters,
 and 338 decision-changing browser edges against its 3,403-edge audit closure.
@@ -304,7 +288,7 @@ tolerances, formal instrument-uncertainty bounds, or perceptual thresholds.
   predecessor viewer and publication identity.
 - [EC Parts Builder guide](documentation/EC_PARTS_LIBRARY.md) — standalone
   workflow, contextual catalog, Evidence-beta labels, and interpretation limits.
-- [lib-6.1 release notes](documentation/RELEASE_NOTES_lib-6.1.md) — current
+- [lib-6.1 release notes](documentation/RELEASE_NOTES_lib-6.1.md) — previous
   Parts Builder changes, release identity, and scientific-continuity boundary.
 - [lib-6.1 prepublication acceptance record](documentation/EC_PARTS_LIBRARY_LIB61_REVIEW.md)
   — completed 2u-assembly, starter, catalog, and acceptance scope.

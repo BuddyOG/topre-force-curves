@@ -5,33 +5,89 @@ electrostatic-capacitive keyboard parts. It presents one build as component
 rows, opens the relevant catalog category when a row is selected, and reports
 the compatibility evidence recorded for the resulting assembly.
 
-## Publication status
+## EC Parts Builder lib-6.2 · 17 December 2026
 
-The repository publishes Force Curve Bench `fc-3.5` and EC Parts Builder
-`lib-6.1`. The builder is release-eligible and bound to Git tag
-`ec-parts-lib-6.1` by `SITE_RELEASE_MANIFEST.json`.
+[Open on Unreal Keyboards](https://unrealkeyboards.com/pages/topre-ec-parts-library-builder) ·
+[Open standalone](https://buddyog.github.io/topre-force-curves/dome-lab-parts.html)
 
-The hosted path remains
-<https://buddyog.github.io/topre-force-curves/dome-lab-parts.html> for URL
-continuity. The Shopify wrapper is
-<https://unrealkeyboards.com/pages/topre-ec-parts-library-builder>.
+Start blank or choose one of 28 keyboards or three parts kits. A preset loads
+parts, not a promise that they work together. The 11 component rows include
+a 2u assembly chooser with nine setups. You can edit individual parts afterward.
+The three kits start without a dome. Realforce 106U, 108U, 89U and 91U use a
+2u assembly instead of a separate spacebar stabilizer.
 
-The completed `lib-6.1-review.1` prepublication build was promoted to this
-release after deterministic regeneration, automated acceptance, owner review,
-and explicit publication authorization. Its acceptance history is preserved in
-[EC_PARTS_LIBRARY_LIB61_REVIEW.md](EC_PARTS_LIBRARY_LIB61_REVIEW.md).
+### Reading the checks
 
-## Product architecture
+- Check the 1u and 2u assemblies independently. An MX mount specifies the
+  keycap interface, not the fit between the slider legs and housing rails.
+  Shared manufacturer and manufacturer data are not independent test results.
+- A missed press or dead key fails the registration requirement. Deskeys
+  and KLC conical springs failed on Topre and Cipulot PCBs. The exclusion
+  does not apply to original Topre or DynaCaps springs.
+- On both sizes, DynaCaps housings interfere with non-DynaCaps sliders.
+  Even the matching slider feels scratchy. Changing a ring cannot correct
+  rail interference. The 1u travel estimate is suppressed for this conflict.
+- Deskeys 1u adds 0.20 mm to the usual ring thickness. Its 2u housing
+  has no verified slider fits. Both Deskeys 2u seat depths are catalog
+  estimates, including the 0.70 mm preset total.
+- KLC and NovaTouch 2u housings take all eight listed sliders, but Topre
+  keycaps may hit their removable crowns. Check keycap clearance separately.
+  Standard and Silenced Topre housings need extra stem holes for MX 2u keys.
+  The Silenced housing requires 1.00 mm **plus** the slider seat: a Type-S
+  slider needs 1.50 mm total. Combined choices describe two rings, not a new SKU.
+- HHKB (including Type-S) and Realforce RC1 molded housings follow standard
+  Topre 1u and non-silenced 2u rules. MX 2u conversions need stem clearance.
+  **RC1 only:** take the plungers from an MX spacebar stabilizer assembly
+  and swap them into the RC1 housings. Retain the unique RC1 stabilizer bar.
+  Choosing a donor does not remove the RC1 shell. Restore stock reverts
+  the plungers. Other spacebar stabilizers are selected by stem type.
 
-Shopify owns the Dome Lab landing page, header, and navigation. The generated
-HTML is only EC Parts Builder. It has no Dome Lab home, no tab for a master
-parts list, no tab or link for another tool, and no future-tool placeholder.
+### Travel and measured references
 
-The catalog is data for contextual choosers, not a separate consumer page.
-Opening a component row shows only candidates for that slot; returning from the
-chooser returns the customer to the same build.
+The 1u estimate subtracts positive ring preload from nominal slider travel.
+Preload is the ring thickness minus the combined slider and housing seats,
+floored at zero. A missing or unsupported dimension is not an estimate.
+Ring checks do not establish diameter, material behavior or production tolerances.
 
-## Historical lib-6.0 scope
+Force-wall onset is a separate measurement from the reference assembly,
+not a physical stop or a cap on geometric travel. All 68 specimen records
+retain their full precision. The four Pro 2 presets use the same HHKB Pro 2
+45g library sample; Japanese and Type-S variants are not separate tests.
+Realforce R2 uses the R2 45g sample. No other generic weight is automatically
+matched to a test. No known dome fit exclusions are recorded, which does
+not certify a complete build. Unverified fits are not treated as successful tests.
+
+### Reproduction and checks
+
+From a checkout with the predecessor commit available and Node.js 22 or later:
+
+```sh
+node tools/ec-parts-builder/build.cjs --check
+node tools/ec-parts-builder/test.cjs
+```
+
+The Builder-only source is in `tools/ec-parts-builder/`. The build reads
+the hash-checked predecessor `9c100ec482064c83fda25bf096aeee308651fb77`
+from Git history. Use `--write` instead of `--check` to regenerate both pages
+locally. It does not publish or regenerate scientific evidence. Prior generators,
+attestations and tests describe their historical releases; the current overlay
+is identified in `SITE_RELEASE_MANIFEST.json` and `SHA256SUMS`.
+
+The release candidate passed the 31 starter checks, 48 loose 2u pairs,
+30 molded housing/slider checks and all 68 reference mappings. Local Chromium
+checks used embedded widths 320, 390, 844 and 1440 and standalone widths 390
+and 1440. These are not physical device or hardware tests.
+See the [Shopify embed contract](SHOPIFY_EMBED.md).
+
+---
+
+## Historical lib-6.0 and lib-6.1 records
+
+The remaining sections document older versions. In particular, the old
+minimum-of-two-limits calculation and positive same-brand fallback do **not**
+apply to lib-6.2.
+
+### Historical lib-6.0 scope
 
 The preceding lib-6.0 release contained:
 
@@ -54,7 +110,7 @@ not exposed as unfinished consumer choices.
 
 ## Released lib-6.1 scope
 
-The current release expands the build to 11 rows. A top-level **2u
+The lib-6.1 release expanded the build to 11 rows. A top-level **2u
 stabilizer assembly** can load its 2u housing, slider, and separate 2u
 silencing ring together; customers can then change those constituent parts
 individually, which marks the assembly as modified. Shell-integrated HHKB,
@@ -215,6 +271,6 @@ See [SHOPIFY_EMBED.md](SHOPIFY_EMBED.md) for the iframe contract,
 completed historical `lib-6.0` review record,
 [EC_PARTS_LIBRARY_LIB61_REVIEW.md](EC_PARTS_LIBRARY_LIB61_REVIEW.md) for the
 completed lib-6.1 prepublication acceptance record,
-[RELEASE_NOTES_lib-6.1.md](RELEASE_NOTES_lib-6.1.md) for the current release,
+[RELEASE_NOTES_lib-6.1.md](RELEASE_NOTES_lib-6.1.md) for the historical lib-6.1 release,
 and [RELEASE_NOTES_lib-6.0.md](RELEASE_NOTES_lib-6.0.md) for the historical
 lib-6.0 release.

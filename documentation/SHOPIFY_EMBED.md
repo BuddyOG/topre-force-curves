@@ -1,13 +1,12 @@
 # Shopify embed contract
 
-The Shopify page owns the Dome Lab header and navigation. It embeds only the
+The Shopify page owns the storefront header and navigation. It embeds only the
 standalone EC Parts Builder:
 
 - Shopify wrapper: <https://unrealkeyboards.com/pages/topre-ec-parts-library-builder>
 - Hosted builder: <https://buddyog.github.io/topre-force-curves/dome-lab-parts.html>
 
-The hosted path serves EC Parts Builder `lib-6.1`; this production contract is
-active for that release. The embedded builder has no Home or library tabs and
+EC Parts Builder `lib-6.2` retains the production bridge. In the iframe, details expand inline; the standalone page uses a native dialog. The embedded builder has no Home or library tabs and
 no links to other tools.
 
 The parent page and iframe have different origins. The bridge has one purpose:

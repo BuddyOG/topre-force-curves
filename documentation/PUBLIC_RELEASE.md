@@ -10,6 +10,11 @@ Force Curve Bench fc-3.5 update: 2026-09-04
 
 Repository: <https://github.com/BuddyOG/topre-force-curves>
 
+**17 December 2026 · EC Parts Builder lib-6.2.** [Builder release and verification](EC_PARTS_LIBRARY.md).
+The Shopify host and standalone GitHub Pages address are unchanged. The
+current Builder is a separate update to the December combined package.
+Earlier version and tag references below describe their respective releases.
+
 **15 December 2026 · combined package.** The refreshed Library and the EC
 Switch Explorer are independent applications. The Library keeps the same
 scientific epoch and standalone route. Read the current site manifest for the
