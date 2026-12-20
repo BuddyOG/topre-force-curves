@@ -5,7 +5,7 @@
       "bench_build": "fc-3.5.2",
       "package_id": "force-curve-bench-fc-3.5.2",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "9f059d8d48295c2dec3bf6babf376aa6cfc8e78ee6124990c8b468bf4dc3f46a"
+      "sha256": "9fa0abe20d5afab849187c007bd8acc7d63da85c928969904a60e000023c6f09"
     },
     "historical_fc34": {
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST.json",
@@ -799,10 +799,10 @@
       "sha256": "c00db353a4f1587a4a4e3d7df67bec1c8861301cc60c265972f8e8694960a81a"
     },
     {
-      "bytes": 11129,
+      "bytes": 11130,
       "component": "force_curve_component_manifest",
       "path": "FORCE_CURVE_BENCH_RELEASE_MANIFEST_fc-3.5.2.json",
-      "sha256": "9f059d8d48295c2dec3bf6babf376aa6cfc8e78ee6124990c8b468bf4dc3f46a"
+      "sha256": "9fa0abe20d5afab849187c007bd8acc7d63da85c928969904a60e000023c6f09"
     },
     {
       "bytes": 10389,
@@ -3865,10 +3865,10 @@
       "sha256": "56bb9f9f08a2fec6c3ab2274a6cb767b2334c70bee5be6306e620e3460c81cd6"
     },
     {
-      "bytes": 901909,
+      "bytes": 1107649,
       "component": "ec_switch_explorer_entrypoint",
       "path": "ec-switch-explorer.html",
-      "sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03"
+      "sha256": "d7c4cec8c2795c2722d802001de78976feb0cbbc49dfaec89541411e080cb313"
     },
     {
       "bytes": 149736,
@@ -5227,7 +5227,7 @@
       "sha256": "f35b6b8a999128b29c6b15e640cedcce2ccebafdb84b600a02b592845d1e5671"
     },
     "dome_lab_legacy_sha256": "56bb9f9f08a2fec6c3ab2274a6cb767b2334c70bee5be6306e620e3460c81cd6",
-    "ec_switch_explorer_sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03",
+    "ec_switch_explorer_sha256": "d7c4cec8c2795c2722d802001de78976feb0cbbc49dfaec89541411e080cb313",
     "historical_force_manifest_sha256": "a829b373765b914decd1c7a99ebe0781a22769542fa1df92e99bd4a748588478",
     "parts_library": {
       "bytes": 629014,
@@ -5258,10 +5258,10 @@
       "sha256": "b273be666b278e5e900252f221b4b8ed7fa1bae5d4eeb73adad165d2466e362b"
     },
     "ec_switch_explorer": {
-      "build": "cad-04.2",
+      "build": "cad-05b",
       "path": "ec-switch-explorer.html",
-      "predecessor_sha256": "b795ee43de2697a52bb9992fd251118124140f7efc931ccaec58ddc32822603f",
-      "sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03",
+      "predecessor_sha256": "9c859d45c6b85c5e0be48e0324dbbe424740fe63f36a39b72e0e19f916945c03",
+      "sha256": "d7c4cec8c2795c2722d802001de78976feb0cbbc49dfaec89541411e080cb313",
       "status": "updated"
     },
     "force_curve_bench": {
